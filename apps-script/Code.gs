@@ -14,8 +14,12 @@ var CU_RE = /^[a-z0-9]{6,16}$/;
 // Status app -> status ClickUp (list CONTENT PIPELINE). Reset tak sentuh ClickUp.
 var CU_STATUS = { shoot: 'approval to edit (hq)', settle: 'published' };
 
+function token_() {
+  return String(PropertiesService.getScriptProperties().getProperty('CLICKUP_TOKEN') || '').replace(/[\s"']/g, '');
+}
+
 function clickup_(taskId, s) {
-  var token = PropertiesService.getScriptProperties().getProperty('CLICKUP_TOKEN');
+  var token = token_();
   var target = CU_STATUS[s];
   if (!token || !target || !CU_RE.test(taskId || '')) return 'skip';
   try {
@@ -29,8 +33,9 @@ function clickup_(taskId, s) {
 
 /** Jalankan sekali dari editor untuk minta izin sambungan luar dan uji token (tak ubah apa-apa task). */
 function ujiClickup() {
-  var token = PropertiesService.getScriptProperties().getProperty('CLICKUP_TOKEN');
+  var token = token_();
   if (!token) { Logger.log('CLICKUP_TOKEN belum diisi dalam Script Properties'); return; }
+  Logger.log('Token bermula ' + token.slice(0, 3) + ', panjang ' + token.length + ' aksara');
   var res = UrlFetchApp.fetch('https://api.clickup.com/api/v2/user', { headers: { Authorization: token }, muteHttpExceptions: true });
   Logger.log('ClickUp ' + res.getResponseCode() + ': ' + (res.getResponseCode() === 200 ? JSON.parse(res.getContentText()).user.username : res.getContentText()));
 }
