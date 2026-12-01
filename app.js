@@ -199,6 +199,7 @@ const SKINS = [['biru', 'Biru'], ['putih', 'Putih bersih'], ['lembut', 'Lembut']
 const curSkin = () => document.documentElement.getAttribute('data-mode') || 'biru';
 function setSkin(k) {
   const r = document.documentElement; r.setAttribute('data-mode', k); r.setAttribute('data-theme', k === 'gelap' ? 'dark' : 'light');
+  const m = document.querySelector('meta[name=color-scheme]'); if (m) m.content = k === 'gelap' ? 'dark' : 'light only';
   LSS('kskTema', k); renderGuide(); route(); toast('Tema ' + SKINS.find((x) => x[0] === k)[1]);
 }
 

@@ -24,7 +24,7 @@
   --date-bg:linear-gradient(160deg,var(--navy-hi),var(--navy) 52%,var(--navy-lo)); --date-fg:var(--on-accent); --date-soft:rgba(255,255,255,.85);
   --display:Inter,system-ui,-apple-system,sans-serif; --body:Inter,system-ui,-apple-system,sans-serif;
   --barH:64px; --tabH:64px;
-  color-scheme:light;
+  color-scheme:light only;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061833;--card:#0C2447;--fg:#EAF2FF;--muted:#9FB3D1;--line:#1D3A66;--chip:#123566;--soft:#0A1E3D;--flag-bg:#4A3A00;--flag-fg:#FFE38A;--tab-on:#8CC6FF;--shadow:rgba(0,0,0,.25);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#061833;--card:#0C2447;--fg:#EAF2FF;--muted:#9FB3D1;--line:#1D3A66;--chip:#123566;--soft:#0A1E3D;--flag-bg:#4A3A00;--flag-fg:#FFE38A;--tab-on:#8CC6FF;--shadow:rgba(0,0,0,.25);color-scheme:dark}
