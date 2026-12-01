@@ -1,0 +1,2617 @@
+{
+ "id": "2026-12",
+ "label": "Disember 2026",
+ "title": "Talking head Disember 2026",
+ "targets": {
+  "mix": {
+   "Educational": 10,
+   "Trend": 5,
+   "Review": 5,
+   "Promo": 5
+  },
+  "subject": {
+   "Buyback": 9,
+   "Repair": 8,
+   "Trade-in": 5,
+   "Phone": 3
+  },
+  "output": {
+   "strategic": 25,
+   "pov": 25,
+   "total": 50
+  }
+ },
+ "offDays": [
+  3
+ ],
+ "notes": [
+  "Hos cuti hari Rabu. Base di SP. Turun padang AS, Pendang dan Kelang Lama sebulan sekali, tarikh sementara hujung minggu."
+ ],
+ "sessions": [
+  {
+   "label": "Turun padang Alor Setar",
+   "date": "2026-12-05",
+   "outlet": "AOR",
+   "tips": "Sebut papan tanda Pro Mobile Fix. Crop kedai jiran di kiri."
+  },
+  {
+   "label": "Turun padang Pendang",
+   "date": "2026-12-06",
+   "outlet": "PDG",
+   "tips": "Tiada repair. Logo KLIKI besar, jangan tunjuk papan tanda kedai lain."
+  },
+  {
+   "label": "Turun padang Kelang Lama",
+   "date": "2026-12-12",
+   "outlet": "KUL",
+   "tips": "Sahkan promo Disember sebelum shoot."
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-01",
+   "name": "Buyback 1 (Edu) - 3 Benda Sebelum Tolak Phone",
+   "title": "3 benda sebelum tolak phone",
+   "post": "2026-12-01",
+   "shoot": "2026-12-01",
+   "mix": "Educational",
+   "sub": "Buyback",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Spesifik + gelung terbuka",
+     "say": "Tiga benda kena buat sebelum tolak phone. Nombor dua paling ramai lupa.",
+     "screen": "3 benda sebelum tolak phone"
+    },
+    {
+     "mech": "Kesilapan",
+     "say": "Ramai dah tolak phone, baru teringat gambar anak tak backup.",
+     "screen": "Jangan tolak phone dulu"
+    },
+    {
+     "mech": "Taruhan",
+     "say": "Tolak phone tanpa logout iCloud, phone tu boleh terkunci.",
+     "screen": "Phone boleh terkunci"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Hos angkat satu jari, phone lama di tangan",
+     "screen": "1. Backup",
+     "line": "Satu, backup gambar dan WhatsApp. Lepas phone bertukar tangan, data tu tak boleh ambil balik.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Close-up skrin Settings",
+     "screen": "2. Logout iCloud / Google",
+     "line": "Dua, yang ramai lupa: logout iCloud atau akaun Google. Kalau tak, phone terkunci dan proses tersangkut.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kotak dan charger atas meja",
+     "screen": "3. Bawa kotak & charger",
+     "line": "Tiga, bawa kotak dan charger kalau masih ada. Senang kami nilai.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos di kaunter KLIKI",
+     "screen": "Dibayar hari yang sama",
+     "line": "Siap tiga ni, datang KLIKI. Tolak phone dibayar hari yang sama.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos angkat phone macam frame pertama",
+     "screen": "WhatsApp untuk anggaran",
+     "line": "Nak tahu harga dulu, WhatsApp model phone anda. Dan nombor dua tu, jangan lupa.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp untuk anggaran",
+   "note": "",
+   "script": [
+    "Hangpa nak tolak phone lama? Tunggu sat. Ada tiga benda kena buat dulu, dan nombor dua tu ramai sangat lupa.",
+    "Satu, backup. Gambaq, video, contact, semua. WhatsApp kena backup asing: masuk WhatsApp, Settings, Chats, Chat backup. iPhone simpan dalam iCloud, Android simpan dalam Google Drive. Bila phone dah tukar tangan, data tu tak boleh ambik balik dah.",
+    "Dua, yang ramai lupa: logout akaun. iPhone, tutup Find My dan sign out iCloud. Android, buang akaun Google. Kalau tak buat, phone tu terkunci, proses pun tersangkut, hangpa kena balik rumah cari password.",
+    "Tiga, kosong dan lengkapkan. Keluaq SIM card dengan memory card. Kotak dengan charger kalau ada lagi, bawak sekali. Senang kami nak nilai.",
+    "Dah siap tiga benda ni, mai KLIKI. Staff check depan hangpa, bagi nilai, dibayar hari tu jugak.",
+    "Nak tau anggaran harga dulu? WhatsApp model phone hangpa. Nombor dua tu, jangan lupa noh."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-02",
+   "name": "Repair 1 (Trend) - Expectation vs Reality Phone Jatuh",
+   "title": "Expectation vs reality: phone jatuh",
+   "post": "2026-12-02",
+   "shoot": "2026-12-01",
+   "mix": "Trend",
+   "sub": "Repair",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Cerita (format trend)",
+     "say": "Phone jatuh. Okay je kot.",
+     "screen": "Expectation"
+    },
+    {
+     "mech": "Kesilapan",
+     "say": "Phone jatuh, kaca tak retak, terus rasa selamat?",
+     "screen": "Kaca elok, phone elok?"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Phone anda pernah jatuh, nampak okay, seminggu lepas tu buat hal?",
+     "screen": "Lepas jatuh, buat hal?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Hos senyum, belek phone prop",
+     "screen": "Expectation",
+     "line": "Tengok, calar pun tak ada.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Cut: skrin berkelip, hos panik (SFX)",
+     "screen": "Reality",
+     "line": "Eh. Eh, kenapa ni?",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera, nada tenang",
+     "screen": "Kaca elok, LCD belum tentu",
+     "line": "Kaca nampak elok, tapi LCD dalam boleh dah rosak. Ramai tak tahu.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "B-roll technician tukar skrin",
+     "screen": "Tukar LCD siap hari yang sama",
+     "line": "Kalau lepas jatuh skrin berkelip atau touch lari, bawa ke KLIKI. Tukar LCD siap hari yang sama.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos jatuhkan phone sekali lagi (loop)",
+     "screen": "WhatsApp untuk sebut harga",
+     "line": "WhatsApp dulu untuk harga. Lain kali jatuh, jangan terus cakap okay je.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp sebut harga repair",
+   "note": "Guna phone prop, jangan phone customer.",
+   "script": [
+    "[Expectation] Phone jatuh. Takpa kot. Tengok, calaq pun takdak.",
+    "[Reality] Eh. Eh, awat ni?",
+    "Kaca nampak elok, tapi LCD kat dalam tu mungkin dah rosak. Ramai tak tau.",
+    "Kalau lepas jatuh skrin dok berkelip ka, touch lari ka, bawak mai KLIKI. Tukar LCD siap hari tu jugak.",
+    "WhatsApp dulu nak tau harga. Lain kali phone jatuh, jangan dok kata takpa ja."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-03",
+   "name": "Phone 1 (Review) - Review iPhone Terpakai",
+   "title": "Review iPhone terpakai dari rak KLIKI",
+   "post": "2026-12-03",
+   "shoot": "2026-12-03",
+   "mix": "Review",
+   "sub": "Phone",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Spesifik + gelung terbuka",
+     "say": "Saya buka battery health iPhone terpakai ni depan anda. Jom tengok berapa.",
+     "screen": "Battery health: ?"
+    },
+    {
+     "mech": "Soalan",
+     "say": "iPhone terpakai ni berbaloi atau tak? Saya test depan kamera.",
+     "screen": "Berbaloi atau tak?"
+    },
+    {
+     "mech": "Identiti",
+     "say": "Untuk yang nak iPhone tapi bajet tak sampai harga baru.",
+     "screen": "iPhone, bajet terpakai"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Close-up bucu dan skrin phone",
+     "screen": "[MODEL]",
+     "line": "Ni [MODEL IKUT STOK] terpakai dari rak KLIKI. Jom tengok luar dulu.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Screen recording Settings > Battery",
+     "screen": "Battery health: [%]",
+     "line": "Battery health [% SEBENAR]. Untuk phone terpakai, [REAKSI JUJUR HOS].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos snap gambar dalam kedai, tunjuk hasil",
+     "screen": "Test kamera",
+     "line": "Kamera, saya snap terus dalam kedai. Ni hasilnya.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Sesuai untuk: [ISI]",
+     "line": "Phone ni sesuai untuk [ISI IKUT MODEL].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos pegang phone macam frame pertama",
+     "screen": "Warranty 1 bulan · WhatsApp check stok",
+     "line": "iPhone terpakai di KLIKI ada warranty 1 bulan. Harga [PERLU SAHKAN], WhatsApp untuk check stok.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp check stok",
+   "note": "Elak tunjuk label IMEI di belakang phone.",
+   "script": [
+    "Saya nak bukak battery health iPhone terpakai ni depan hangpa. Jom tengok berapa.",
+    "Ni [MODEL] terpakai dari rak KLIKI. Tengok luaq dulu: bucu, skrin, belakang. [KEADAAN SEBENAR].",
+    "Battery health dia [% SEBENAR]. Untuk phone terpakai, [REAKSI JUJUR].",
+    "Lepas tu saya test benda yang orang selalu lupa: Face ID, speaker, mic, dengan port cas. Semua [HASIL TEST].",
+    "Kamera pulak, saya snap teruih dalam kedai. Ni hasil dia.",
+    "Phone ni sesuai untuk [ISI IKUT MODEL].",
+    "iPhone terpakai kat KLIKI ada warranty sebulan, dan hangpa boleh test sendiri sebelum bayaq. Harga [PERLU SAHKAN], WhatsApp kami nak check stok."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-04",
+   "name": "Trade-in 1 (Promo) - Upgrade Sebelum 2026 Habis",
+   "title": "Upgrade sebelum 2026 habis",
+   "post": "2026-12-04",
+   "shoot": "2026-12-04",
+   "mix": "Promo",
+   "sub": "Trade-in",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Masa (emosi)",
+     "say": "Lagi 27 hari 2026 habis. Phone ni masih yang lembap tu?",
+     "screen": "27 hari lagi 2026"
+    },
+    {
+     "mech": "Transformasi",
+     "say": "Masuk dengan phone ni, keluar dengan phone ni.",
+     "screen": "Lama ke baru"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Nak tunggu 2027 baru tukar phone?",
+     "screen": "Tunggu 2027?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "CU tangan Athirah pegang phone lama, scroll tersekat (handheld)",
+     "screen": "27 hari lagi 2026",
+     "line": "Lagi 27 hari 2026 habis. Phone ni masih yang sama, lembap, bateri tak tahan.",
+     "seiuwtoa": "S"
+    },
+    {
+     "visual": "MS Athirah cuba ambil gambar, kamera lambat buka",
+     "screen": "Gambar cuti pun tersangkut",
+     "line": "Nak ambil gambar keluarga cuti ni pun tersangkut.",
+     "seiuwtoa": "E"
+    },
+    {
+     "visual": "WS kaunter KLIKI SP, staff sambut",
+     "screen": "Trade-in di KLIKI",
+     "line": "Trade-in di KLIKI. Bawa phone lama, kami nilai, terus tolak harga phone baru.",
+     "seiuwtoa": "I"
+    },
+    {
+     "visual": "CU staff check skrin dan bateri",
+     "screen": "Rosak pun boleh, asal boleh hidup",
+     "line": "Phone rosak pun boleh, asalkan masih boleh hidup.",
+     "seiuwtoa": "U"
+    },
+    {
+     "visual": "MS Athirah ke kamera",
+     "screen": "Phone lembap, sayang nak buang?",
+     "line": "Untuk yang phone dah lembap tapi tak tahu phone lama nak buat apa.",
+     "seiuwtoa": "W"
+    },
+    {
+     "visual": "Over-shoulder staff terangkan nilai pada Yana",
+     "screen": "Nilai diterang dulu",
+     "line": "Staff check depan anda dan terangkan nilai dulu. Phone baru ada warranty 1 tahun.",
+     "seiuwtoa": "T"
+    },
+    {
+     "visual": "Pill promo atas footage rak phone",
+     "screen": "[SAHKAN: promo Disember]",
+     "line": "Bulan ni ada [SAHKAN: promo Disember].",
+     "seiuwtoa": "O"
+    },
+    {
+     "visual": "Logo KLIKI, visual WhatsApp, tagline",
+     "screen": "WhatsApp untuk anggaran",
+     "line": "WhatsApp model phone lama anda, kami bagi anggaran dulu.",
+     "seiuwtoa": "A"
+    }
+   ],
+   "cta": "WhatsApp anggaran trade-in",
+   "note": "",
+   "script": [
+    "Lagi 27 hari ja 2026 nak habih. Phone hangpa masih yang sama, lembab, bateri tak tahan?",
+    "Nak ambik gambaq family masa cuti pun tersangkut.",
+    "Trade-in kat KLIKI. Bawak phone lama, kami nilai, teruih tolak harga phone baru.",
+    "Phone rosak pun boleh, asai boleh hidup lagi.",
+    "Ni untuk hangpa yang phone dah lembab, tapi tak tau nak buat apa dengan phone lama tu.",
+    "Staff check depan hangpa, habaq nilai dulu. Phone baru ada warranty setahun.",
+    "Bulan ni ada [SAHKAN: promo Disember].",
+    "WhatsApp model phone lama hangpa, kami bagi anggaran dulu."
+   ],
+   "ad": {
+    "angle": "Dream",
+    "teknik": "Sell The Dream",
+    "talent": "Athirah (hos), Yana (customer)",
+    "thumb": "Dua phone sebelah-menyebelah (lama retak, baru berkilat). Teks: \"Upgrade sebelum 2027\".",
+    "ctas": [
+     "WhatsApp model phone lama, kami bagi anggaran dulu.",
+     "Tekan WhatsApp, tanya nilai trade-in phone anda."
+    ],
+    "shots": [
+     "CU phone lama scroll tersekat",
+     "MS kamera phone lambat buka",
+     "WS kaunter SP dengan staff",
+     "CU staff check skrin dan bateri",
+     "Over-shoulder staff terang nilai pada Yana",
+     "B-roll rak phone baru",
+     "Props: phone lama retak (prop), phone baru dari stok"
+    ],
+    "primary": "Lagi 27 hari 2026 habis.\nPhone masih yang sama dari dulu?\n\nLembap, bateri tak tahan, gambar cuti pun tersangkut.\n\nTrade-in di KLIKI:\n• Nilai phone lama tolak terus harga phone baru\n• Rosak pun boleh, asalkan masih boleh hidup\n• Phone baru warranty 1 tahun\n\n[SAHKAN: promo Disember]\n\nKlik link WhatsApp di bawah dan hantar model phone lama. Kami bagi anggaran dulu.",
+    "headline": "Upgrade phone sebelum 2027",
+    "pretext": "Nak tahu nilai trade-in phone saya",
+    "test": "Uji 3 hook, RM20 sehari setiap satu, 2 hingga 3 hari. Off jika CTR All bawah 4% atau kos setiap WhatsApp atas RM5. Rujukan KLIKI: trade-in RM3.98 setiap conversation (Okt).",
+    "semak": [
+     "Idea: buka dengan rasa tak puas hati pada phone lama, bukan harga.",
+     "Skrip & footage: 8 scene, semua footage sebenar SP. Crop kedai repair di kanan dan kedai alat tulis di kiri.",
+     "Host: tenaga tinggi di S, perlahan dan yakin di T.",
+     "Editing: tukar visual setiap 2 hingga 4 saat, teks skrin 6 perkataan ke bawah, logo dan tagline di akhir."
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05",
+   "name": "Repair 2 (Edu) - 4 Tanda Bateri Kena Tukar",
+   "title": "4 tanda bateri kena tukar",
+   "post": "2026-12-05",
+   "shoot": "2026-12-04",
+   "mix": "Educational",
+   "sub": "Repair",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Identiti + gelung terbuka",
+     "say": "Cas penuh pagi, tengah hari dah separuh? Tu tanda pertama. Yang keempat paling bahaya.",
+     "screen": "4 tanda bateri dah lemah"
+    },
+    {
+     "mech": "Kesilapan",
+     "say": "Ramai salahkan app, padahal bateri yang dah lemah.",
+     "screen": "Bukan app, bateri"
+    },
+    {
+     "mech": "Taruhan",
+     "say": "Kalau belakang phone anda terangkat, berhenti guna dulu.",
+     "screen": "Belakang terangkat?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Hos tunjuk peratus bateri",
+     "screen": "1. Cepat habis",
+     "line": "Satu, cas penuh pagi, tengah hari dah separuh.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Phone mati tiba-tiba",
+     "screen": "2. Mati sendiri",
+     "line": "Dua, phone mati sendiri walaupun masih ada bateri.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos pegang phone, muka berkerut",
+     "screen": "3. Panas",
+     "line": "Tiga, panas masa cas atau masa guna biasa.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Gambar contoh phone belakang terangkat",
+     "screen": "4. Kembung: bahaya",
+     "line": "Empat, belakang phone terangkat atau skrin macam tertolak. Ni bateri kembung, jangan tunggu.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kaunter KLIKI",
+     "screen": "Lebih kurang 30 minit · dari RM99 · ada warranty",
+     "line": "Tukar bateri di KLIKI lebih kurang 30 minit, dari RM99, ada warranty.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Phone anda tanda nombor berapa?",
+     "line": "Phone anda ada tanda nombor berapa? Komen.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Soalan komen",
+   "note": "",
+   "script": [
+    "Cas penuh pagi, tengah hari dah tinggai separuh? Tu tanda pertama. Yang keempat paling bahaya.",
+    "Satu, cas penuh pagi, tengah hari dah separuh, padahal guna macam biasa ja.",
+    "Dua, phone mati sendiri, padahal bateri ada lagi 20, 30 peratus.",
+    "Tiga, panas masa cas, atau masa guna biasa ja, bukan masa main game.",
+    "Empat, belakang phone terangkat, skrin macam kena tolak. Ni bateri kembung. Dia boleh tolak skrin sampai retak, dan bateri kembung ada risiko terbakaq. Yang ni jangan tunggu dah.",
+    "Nak tau pasti? iPhone, masuk Settings, Battery, Battery Health. Kalau bawah 80 peratus, Apple sendiri sarankan tukar. Android, tengok dalam Settings bahagian bateri, ikut model.",
+    "Tukar bateri kat KLIKI lebih kurang 30 minit, harga dari RM99, ada warranty.",
+    "Phone hangpa ada tanda nombor berapa? Komen kat bawah."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-06",
+   "name": "Buyback 2 (Edu) PDG - Phone Rosak Boleh Tolak",
+   "title": "Phone rosak boleh tolak, dengan satu syarat",
+   "post": "2026-12-06",
+   "shoot": "2026-12-06",
+   "mix": "Educational",
+   "sub": "Buyback",
+   "outlet": "PDG",
+   "loc": "Pendang",
+   "hooks": [
+    {
+     "mech": "Soalan + gelung terbuka",
+     "say": "Phone rosak boleh jual ke? Boleh, dengan satu syarat.",
+     "screen": "Phone rosak boleh jual?"
+    },
+    {
+     "mech": "Kontra",
+     "say": "Phone skrin pecah dalam laci tu masih ada nilai.",
+     "screen": "Skrin pecah ada nilai"
+    },
+    {
+     "mech": "Identiti",
+     "say": "Yang simpan phone rosak sebab sayang nak buang, ni untuk anda.",
+     "screen": "Sayang nak buang?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Hos pegang phone retak",
+     "screen": "Rosak pun KLIKI terima",
+     "line": "Skrin retak, bateri lemah, kamera kabur. KLIKI masih terima.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos tekan power, phone hidup",
+     "screen": "Syarat: masih boleh hidup",
+     "line": "Syaratnya satu: phone masih boleh hidup.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Phone lain, skrin gelap",
+     "screen": "Mati terus: tak boleh",
+     "line": "Kalau mati terus, langsung tak boleh on, yang tu kami tak ambil.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kaunter Pendang, logo KLIKI besar",
+     "screen": "Dibayar hari yang sama",
+     "line": "Yang lain kami check dan bagi nilai. Dibayar hari yang sama, KLIKI Pendang pun terima.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos tunjuk phone retak macam frame pertama",
+     "screen": "WhatsApp gambar phone",
+     "line": "Ambil gambar phone tu, WhatsApp kami. Satu syarat je, ingat.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp gambar phone",
+   "note": "Pendang tiada signboard KLIKI. Besarkan logo, jangan tunjuk papan tanda kedai lain.",
+   "script": [
+    "Phone rosak boleh jual ka? Boleh, tapi ada satu syarat.",
+    "Skrin retak, bateri lemah, kamera kabuq, butang tak jalan. KLIKI ambik lagi.",
+    "Syarat dia satu ja: phone tu masih boleh hidup.",
+    "Kalau dah mati teruih, langsung tak boleh on, yang tu kami tak ambik.",
+    "Nilai dia ikut model dengan berapa teruk rosak. Skrin retak sikit lain nilai, skrin hitam lain nilai. Tu pasai kami kena tengok dulu baru boleh habaq harga.",
+    "Sebelum mai, logout akaun dulu, iCloud ka Google ka, supaya proses tak tersangkut.",
+    "Lepas check, kami bagi nilai, dibayar hari tu jugak. KLIKI Pendang pun terima.",
+    "Ambik gambaq phone tu, WhatsApp kami untuk anggaran. Satu syarat ja, ingat noh."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-07",
+   "name": "Buyback 3 (Trend) - Laci Phone Lama",
+   "title": "Laci phone lama orang Malaysia",
+   "post": "2026-12-07",
+   "shoot": "2026-12-07",
+   "mix": "Trend",
+   "sub": "Buyback",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Identiti (format trend)",
+     "say": "Tell me you're Malaysian without telling me.",
+     "screen": "Tell me you're Malaysian…"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Berapa phone lama ada dalam laci rumah anda?",
+     "screen": "Laci anda ada berapa?"
+    },
+    {
+     "mech": "Spesifik",
+     "say": "Saya kira, laci rumah saya ada [JUMLAH SEBENAR] phone lama.",
+     "screen": "[JUMLAH] phone dalam laci"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Buka laci, keluar phone satu-satu",
+     "screen": "Laci phone lama",
+     "line": "Ni phone 2019. Ni phone abang. Ni tak tahu siapa punya.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Susun phone atas meja",
+     "screen": "Semua rumah ada laci ni",
+     "line": "Semua rumah ada laci macam ni kan?",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Phone lama jadi cash",
+     "line": "Phone dalam laci ni boleh jadi duit. KLIKI terima tolak phone, rosak pun boleh asalkan masih hidup.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kaunter",
+     "screen": "Dibayar hari yang sama",
+     "line": "Dibayar hari yang sama.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Masukkan phone balik, tutup laci",
+     "screen": "Phone paling lama anda?",
+     "line": "Komen, phone paling lama yang anda masih simpan.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Soalan komen",
+   "note": "",
+   "script": [
+    "Tell me you're Malaysian without telling me.",
+    "Ni phone 2019. Ni phone abang. Ni... tak tau phone sapa.",
+    "Semua rumah ada laci lagu ni, kan?",
+    "Phone dalam laci ni boleh jadi duit. KLIKI terima tolak phone, rosak pun boleh asai boleh hidup lagi.",
+    "Dibayar hari tu jugak.",
+    "Komen, phone paling lama yang hangpa dok simpan lagi."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-08",
+   "name": "Repair 3 (Review) AOR - Proses Tukar Skrin",
+   "title": "Proses tukar skrin dari serah sampai siap",
+   "post": "2026-12-08",
+   "shoot": "2026-12-05",
+   "mix": "Review",
+   "sub": "Repair",
+   "outlet": "AOR",
+   "loc": "Alor Setar",
+   "hooks": [
+    {
+     "mech": "Rasa ingin tahu",
+     "say": "Ni apa jadi pada phone anda lepas serah dekat kaunter repair.",
+     "screen": "Lepas serah phone…"
+    },
+    {
+     "mech": "Kontra",
+     "say": "Kedai repair yang betul tak terus buka phone anda.",
+     "screen": "Jangan terus buka"
+    },
+    {
+     "mech": "Spesifik",
+     "say": "Empat langkah tukar skrin di KLIKI, dari serah sampai test.",
+     "screen": "4 langkah tukar skrin"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Tangan customer serah phone",
+     "screen": "1. Check & terang",
+     "line": "Mula-mula technician check dan terangkan masalah. Belum buka apa-apa.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Technician tunjuk harga",
+     "screen": "2. Setuju harga",
+     "line": "Customer setuju harga, baru kami buka.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "B-roll pasang skrin",
+     "screen": "3. Pasang & test",
+     "line": "Pasang skrin baru, test touch, warna, Face ID atau fingerprint.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Customer test sendiri",
+     "screen": "4. Anda test dulu",
+     "line": "Customer test sendiri sebelum bayar.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos di kaunter",
+     "screen": "Siap hari yang sama · warranty 1 hingga 3 bulan",
+     "line": "Tukar LCD siap hari yang sama, warranty 1 hingga 3 bulan ikut jenis repair. WhatsApp untuk sebut harga.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp sebut harga skrin",
+   "note": "Minta izin customer. Jangan tunjuk muka, data atau label IMEI.",
+   "script": [
+    "Ni apa jadi kat phone hangpa lepas serah kat kaunter repair.",
+    "Mula-mula technician check, habaq masalah dia. Belum bukak apa pun lagi.",
+    "Customer setuju harga, baru kami bukak.",
+    "Pasang skrin baru, test touch, warna, Face ID ka fingerprint.",
+    "Customer test sendiri dulu, baru bayaq.",
+    "Tukar LCD siap hari tu jugak, warranty sebulan sampai tiga bulan ikut jenis repair. WhatsApp kami untuk sebut harga."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-09",
+   "name": "Trade-in 2 (Edu) - Jual Online vs Trade-in",
+   "title": "Jual online vs trade-in",
+   "post": "2026-12-09",
+   "shoot": "2026-12-08",
+   "mix": "Educational",
+   "sub": "Trade-in",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Identiti (relatable)",
+     "say": "Iklan phone online, yang datang semua tanya \"last berapa\".",
+     "screen": "\"Last berapa bos?\""
+    },
+    {
+     "mech": "Soalan",
+     "say": "Jual phone sendiri online atau trade-in? Saya bandingkan.",
+     "screen": "Jual sendiri vs trade-in"
+    },
+    {
+     "mech": "Masa",
+     "say": "Nak settle jual phone minggu ni juga?",
+     "screen": "Settle minggu ni"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Hos scroll chat, muka letih",
+     "screen": "Jual sendiri",
+     "line": "Jual sendiri: ambil gambar, balas mesej, tunggu, tawar-menawar, jumpa orang tak kenal.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kaunter KLIKI",
+     "screen": "Trade-in",
+     "line": "Trade-in di KLIKI: bawa phone, kami check, nilai terus tolak harga phone baru.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "MG timbang dua belah",
+     "screen": "Tak jumpa orang asing",
+     "line": "Tak perlu jumpa orang asing, tak perlu tunggu berminggu.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Pilih ikut anda",
+     "line": "Ada masa dan sabar, jual sendiri. Nak settle hari ni, trade-in.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos tunjuk chat \"last berapa\" lagi (loop)",
+     "screen": "WhatsApp anggaran",
+     "line": "WhatsApp model phone anda, kami bagi anggaran. Tak payah jawab \"last berapa\" lagi.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp anggaran trade-in",
+   "note": "",
+   "script": [
+    "Iklan phone online, yang mai semua tanya 'last berapa'.",
+    "Jual sendiri: kena ambik gambaq, tulis iklan, balas mesej, tunggu, tawar-menawar. Ada yang janji nak mai, last-last hilang. Ada yang nak jumpa kat tempat sunyi. Ada yang hantar resit bayaran yang hangpa tak pasti betul ka dak.",
+    "Trade-in kat KLIKI: bawak phone, kami check depan hangpa, nilai teruih tolak harga phone baru. Phone rosak pun boleh, asai boleh hidup.",
+    "Tak payah jumpa orang asing, tak payah tunggu berminggu, tak payah risau kena tipu.",
+    "Kalau hangpa ada masa dengan sabaq, jual sendiri pun takpa. Kalau nak settle hari ni dan nak selamat, trade-in.",
+    "WhatsApp model phone hangpa, kami bagi anggaran dulu. Tak payah dah jawab 'last berapa'."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-10",
+   "name": "Buyback 4 (Promo) - Nak Jual Bukan Upgrade",
+   "title": "Nak jual phone, bukan nak upgrade",
+   "post": "2026-12-10",
+   "shoot": "2026-12-10",
+   "mix": "Promo",
+   "sub": "Buyback",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Direct",
+     "say": "Nak jual phone lama, bukan nak tukar phone? Boleh.",
+     "screen": "Nak jual, bukan upgrade?"
+    },
+    {
+     "mech": "Masa (emosi)",
+     "say": "Disember ni belanja banyak. Cuba buka laci dulu.",
+     "screen": "Buka laci dulu"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Phone dalam laci tu, bila kali terakhir anda guna?",
+     "screen": "Bila last guna?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "CU laci dibuka, tangan Athirah keluarkan phone lama",
+     "screen": "Nak jual, bukan upgrade?",
+     "line": "Nak jual phone lama, bukan nak tukar phone? Boleh.",
+     "seiuwtoa": "S"
+    },
+    {
+     "visual": "MS Athirah tulis senarai belanja hujung tahun",
+     "screen": "Hujung tahun, belanja banyak",
+     "line": "Hujung tahun ni cuti, sekolah, tahun baru. Phone dalam laci tu makin lama disimpan, makin kurang nilainya.",
+     "seiuwtoa": "E"
+    },
+    {
+     "visual": "WS kaunter KLIKI SP",
+     "screen": "Tolak phone di KLIKI",
+     "line": "Tolak phone di KLIKI. Jual terus, dapat duit.",
+     "seiuwtoa": "I"
+    },
+    {
+     "visual": "CU staff check fungsi kamera dan skrin",
+     "screen": "Dibayar hari yang sama",
+     "line": "Kami check model dan keadaan, bagi nilai, dan dibayar hari yang sama. Rosak pun boleh, asalkan masih hidup.",
+     "seiuwtoa": "U"
+    },
+    {
+     "visual": "MS Athirah ke kamera",
+     "screen": "Phone simpanan? Phone lama keluarga?",
+     "line": "Sesuai untuk phone simpanan, phone lama keluarga yang tak guna, atau yang baru dapat phone baru.",
+     "seiuwtoa": "W"
+    },
+    {
+     "visual": "Over-shoulder staff terangkan nilai pada Yana",
+     "screen": "Semakan depan mata",
+     "line": "Proses semakan buat depan anda, nilai diterangkan sebelum jual.",
+     "seiuwtoa": "T"
+    },
+    {
+     "visual": "Pill promo",
+     "screen": "[SAHKAN: promo Disember]",
+     "line": "Bulan ni ada [SAHKAN: promo Disember].",
+     "seiuwtoa": "O"
+    },
+    {
+     "visual": "Logo KLIKI, visual WhatsApp, tagline",
+     "screen": "WhatsApp gambar phone",
+     "line": "WhatsApp gambar dan model phone, kami bagi anggaran dulu.",
+     "seiuwtoa": "A"
+    }
+   ],
+   "cta": "WhatsApp anggaran",
+   "note": "",
+   "script": [
+    "Nak jual phone lama ja, tak mau tukar phone? Boleh.",
+    "Hujung tahun ni cuti, sekolah, tahun baru. Phone dalam laci tu, lagi lama simpan, lagi kurang nilai dia.",
+    "Tolak phone kat KLIKI. Jual teruih, dapat duit.",
+    "Kami check model dengan keadaan, bagi nilai, dibayar hari tu jugak. Rosak pun boleh, asai boleh hidup.",
+    "Sesuai untuk phone simpanan, phone lama family yang dah tak guna, atau hangpa yang baru dapat phone baru.",
+    "Semakan buat depan hangpa, nilai kami habaq dulu sebelum jual.",
+    "Bulan ni ada [SAHKAN: promo Disember].",
+    "WhatsApp gambaq dengan model phone, kami bagi anggaran dulu."
+   ],
+   "ad": {
+    "angle": "Direct Offer",
+    "teknik": "Offer/Promo",
+    "talent": "Athirah (hos), Yana (customer)",
+    "thumb": "Tangan pegang phone lama keluar dari laci. Teks: \"Phone lama jadi duit\".",
+    "ctas": [
+     "WhatsApp gambar dan model phone, kami bagi anggaran dulu.",
+     "Tekan WhatsApp, tanya nilai phone lama anda."
+    ],
+    "shots": [
+     "CU laci dibuka, phone dikeluarkan",
+     "MS senarai belanja",
+     "WS kaunter SP",
+     "CU staff check kamera dan skrin",
+     "Over-shoulder staff terang nilai pada Yana",
+     "Props: 2 hingga 3 phone lama, kertas senarai belanja"
+    ],
+    "primary": "Nak jual phone lama, bukan nak tukar phone?\nBoleh.\n\nHujung tahun ni belanja banyak. Phone dalam laci tu boleh jadi duit.\n\nTolak phone di KLIKI:\n• Check model dan keadaan depan anda\n• Rosak pun boleh, asalkan masih boleh hidup\n• Dibayar hari yang sama (dalam 24 jam, tertakluk syarat)\n\nSesuai untuk phone simpanan atau phone lama keluarga yang dah tak guna.\n\n[SAHKAN: promo Disember]\n\nKlik link WhatsApp di bawah, hantar gambar dan model phone.",
+    "headline": "Phone lama jadi duit hari yang sama",
+    "pretext": "Nak tahu nilai phone lama saya",
+    "test": "Uji hook Direct lawan hook Masa, RM20 sehari, 2 hingga 3 hari. Off jika CTR All bawah 4%. Kalau CTR link WhatsApp bawah 0.5%, tukar bahagian U, T atau O.",
+    "semak": [
+     "Idea: jual, bukan trade-in. Jangan sebut upgrade dalam iklan ni.",
+     "Skrip & footage: 8 scene, footage kaunter dan semakan sebenar.",
+     "Host: nada santai dan terus di S, jelas di U.",
+     "Editing: harga dalam MG guna RM ???, tiada angka rekaan. Logo dan tagline di akhir."
+    ]
+   }
+  },
+  {
+   "id": "2026-12-11",
+   "name": "Repair 4 (Edu) - Phone Masuk Air",
+   "title": "Phone masuk air: 3 benda jangan buat",
+   "post": "2026-12-11",
+   "shoot": "2026-12-11",
+   "mix": "Educational",
+   "sub": "Repair",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Kesilapan",
+     "say": "Phone masuk air, terus tanam dalam beras? Tunggu dulu.",
+     "screen": "Beras? Tunggu dulu"
+    },
+    {
+     "mech": "Spesifik",
+     "say": "Tiga benda jangan buat bila phone masuk air.",
+     "screen": "3 jangan bila masuk air"
+    },
+    {
+     "mech": "Taruhan",
+     "say": "Benda pertama ramai buat bila phone basah, tu yang boleh rosakkan board.",
+     "screen": "Jangan buat ni"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Phone basah dekat charger, X merah",
+     "screen": "1. Jangan cas",
+     "line": "Satu, jangan cas. Air dengan arus elektrik boleh rosakkan board.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Phone dalam beras, X merah",
+     "screen": "2. Jangan harap beras",
+     "line": "Dua, jangan tanam dalam beras berhari-hari. Air dalam phone masih ada.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Jari tekan power berulang",
+     "screen": "3. Jangan on banyak kali",
+     "line": "Tiga, jangan cuba on berkali-kali.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos matikan phone, lap dengan kain",
+     "screen": "Matikan · lap · bawa ke kedai",
+     "line": "Matikan, lap luar, dan bawa ke kedai repair cepat.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos tunjuk beras semula",
+     "screen": "Save video ni",
+     "line": "Tempoh repair masuk air ikut kerosakan, jadi WhatsApp KLIKI dulu. Save video ni sebelum anda cari beras.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Save video, WhatsApp dulu",
+   "note": "",
+   "script": [
+    "Phone masuk ayaq, teruih tanam dalam beras? Tunggu sat.",
+    "Satu, jangan cas. Ayaq dengan arus elektrik boleh rosakkan board.",
+    "Dua, jangan harap beras sampai berhari-hari. Beras cuma kering kat luaq, ayaq dalam phone tu ada lagi, dan karat makin lama makin teruk.",
+    "Tiga, jangan dok cuba on banyak kali. Jangan goncang kuat-kuat, dan jangan guna hair dryer panas, haba boleh rosakkan part dalam.",
+    "Buat lagu ni: matikan, keluaq SIM tray, lap luaq, letak phone menegak, pastu bawak pi kedai repair cepat-cepat. Lagi cepat, lagi tinggi peluang selamat.",
+    "Satu lagi: phone yang kata kalis ayaq pun tak kalis selama-lamanya. Lama-lama seal dia lemah, lagi-lagi kalau pernah jatuh atau pernah repair.",
+    "Tempoh repair masuk ayaq ikut kerosakan, jadi WhatsApp KLIKI dulu. Save video ni sebelum hangpa pi cari beras."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-12",
+   "name": "Phone 2 (Trend) - POV Checkout 12.12",
+   "title": "POV: checkout phone 12.12",
+   "post": "2026-12-12",
+   "shoot": "2026-12-11",
+   "mix": "Trend",
+   "sub": "Phone",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Cerita + masa",
+     "say": "POV: 12.12, anda checkout phone sebab murah.",
+     "screen": "POV: 12.12"
+    },
+    {
+     "mech": "Soalan",
+     "say": "12.12 ni nak beli phone online? Tengok ni dulu.",
+     "screen": "Beli phone 12.12?"
+    },
+    {
+     "mech": "Kesilapan",
+     "say": "Beli phone 12.12 tanpa pegang dulu.",
+     "screen": "Tak pegang dulu"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Skit: hos tekan checkout, gembira",
+     "screen": "12.12 checkout",
+     "line": "Murahnya!",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Skit: tunggu parcel, jam berpusing",
+     "screen": "Hari ke-5…",
+     "line": "(tiada dialog)",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Buka kotak, muka keliru",
+     "screen": "Eh, bukan yang ni…",
+     "line": "Eh, warna lain pula.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera di kedai",
+     "screen": "Pegang & test dulu",
+     "line": "Beli online tak salah. Tapi phone barang mahal, jadi pegang dan test dulu. Di KLIKI boleh test sebelum bayar.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Phone baru di rak",
+     "screen": "Phone baru: warranty 1 tahun",
+     "line": "Phone baru warranty 1 tahun. Bayar tunai, debit, kredit, DuitNow atau e-wallet.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos pegang phone, jari atas butang checkout",
+     "screen": "Datang test dulu",
+     "line": "Sebelum tekan checkout, datang test dulu.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Datang test di kedai",
+   "note": "Jangan sebut atau tunjuk nama platform online.",
+   "script": [
+    "POV: 12.12, hangpa checkout phone pasai murah.",
+    "Murahnya!",
+    "[Hari ke-5, tunggu parcel, tiada dialog]",
+    "Eh, warna lain pulak.",
+    "Beli online tak salah. Tapi phone ni barang mahai, pegang dengan test dulu. Kat KLIKI boleh test dulu sebelum bayaq.",
+    "Phone baru warranty setahun. Bayaq tunai, debit, kredit, DuitNow atau e-wallet.",
+    "Sebelum tekan checkout, mai test dulu."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-13",
+   "name": "Buyback 5 (Edu) - Cara Logout iCloud dan Google",
+   "title": "Cara logout iCloud dan Google",
+   "post": "2026-12-13",
+   "shoot": "2026-12-13",
+   "mix": "Educational",
+   "sub": "Buyback",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Spesifik",
+     "say": "Sebelum jual iPhone, buat empat tekan ni.",
+     "screen": "4 tekan sebelum jual"
+    },
+    {
+     "mech": "Taruhan",
+     "say": "Lupa logout iCloud, pembeli tak boleh guna phone tu langsung.",
+     "screen": "Phone terkunci"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Tahu cara buang akaun Google dari phone lama?",
+     "screen": "Buang akaun Google"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Screen recording iPhone",
+     "screen": "iPhone: Settings > nama > Sign Out",
+     "line": "iPhone: Settings, tekan nama anda, scroll bawah, Sign Out, masukkan password Apple ID.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Screen recording Android",
+     "screen": "Android: Settings > Accounts > Remove",
+     "line": "Android: Settings, Accounts, pilih akaun Google, Remove account.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Skrin reset",
+     "screen": "Lepas tu: reset kilang",
+     "line": "Lepas tu buat reset kilang.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Data selamat, phone tak terkunci",
+     "line": "Data anda selamat, dan phone tak terkunci untuk pemilik baru.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos di kaunter",
+     "screen": "Tak pasti? Staff KLIKI tunjuk",
+     "line": "Tak pasti cara? Bawa ke KLIKI, staff tunjuk. Tolak phone dibayar hari yang sama.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Save dan share",
+   "note": "Rakam skrin guna phone demo.",
+   "script": [
+    "Sebelum jual iPhone, tekan empat benda ni.",
+    "iPhone: Settings, tekan nama hangpa, scroll bawah, Sign Out, masukkan password Apple ID. Pastikan Find My dah tutup.",
+    "Android: Settings, Accounts, pilih akaun Google, Remove account. Kalau Samsung, buang akaun Samsung sekali.",
+    "Sebelum tu jangan lupa backup WhatsApp dengan gambaq. Lepas logout, buat reset kilang.",
+    "Nak tau dah bersih ka belum? Lepas reset, phone tu tak tanya akaun lama hangpa langsung. Kalau dia tanya password lama, maksudnya akaun belum keluaq.",
+    "Data hangpa selamat, phone pun tak terkunci untuk orang baru.",
+    "Tak reti? Bawak mai KLIKI, staff tunjuk. Tolak phone dibayar hari tu jugak."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-14",
+   "name": "Buyback 6 (Review) AOR - Hos Tolak Phone Sendiri",
+   "title": "Hos tolak phone sendiri",
+   "post": "2026-12-14",
+   "shoot": "2026-12-05",
+   "mix": "Review",
+   "sub": "Buyback",
+   "outlet": "AOR",
+   "loc": "Alor Setar",
+   "hooks": [
+    {
+     "mech": "Spesifik + gelung terbuka",
+     "say": "Saya tolak phone saya sendiri di KLIKI. Timer mula sekarang.",
+     "screen": "Timer: 00:00"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Berapa KLIKI bayar untuk phone [UMUR] tahun saya?",
+     "screen": "Berapa dapat?"
+    },
+    {
+     "mech": "Cerita",
+     "say": "Phone ni teman saya [UMUR] tahun. Hari ni saya lepaskan.",
+     "screen": "Last day phone ni"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Hos masuk kedai, timer di sudut",
+     "screen": "Timer: 00:00",
+     "line": "Ni phone saya, [MODEL], dah [UMUR] tahun.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Staff check phone",
+     "screen": "Check: skrin, bateri, kamera, butang",
+     "line": "Staff check skrin, bateri, kamera dan butang.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Staff tunjuk harga",
+     "screen": "Nilai: [RM SEBENAR]",
+     "line": "Dia bagi harga [NILAI SEBENAR].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Setuju harga, timer berhenti",
+     "screen": "Timer: [MASA SEBENAR]",
+     "line": "Setuju, dibayar hari yang sama. Proses di kaunter ambil masa [MASA SEBENAR].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "WhatsApp anggaran",
+     "line": "[REAKSI JUJUR HOS]. Nak cuba? WhatsApp dulu untuk anggaran.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp anggaran",
+   "note": "Rakam proses sebenar. Semua angka dari hari rakam.",
+   "script": [
+    "Saya nak tolak phone saya sendiri kat KLIKI. Timer mula la ni.",
+    "Ni phone saya, [MODEL], dah [UMUR] tahun.",
+    "Staff check skrin, bateri, kamera dengan butang.",
+    "Dia bagi harga [NILAI SEBENAR].",
+    "Setuju, dibayar hari tu jugak. Proses kat kaunter ambik masa [MASA SEBENAR].",
+    "[REAKSI JUJUR]. Hangpa nak cuba? WhatsApp dulu untuk anggaran."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-15",
+   "name": "Repair 5 (Trend) - Red Flag Kedai Repair",
+   "title": "Red flag dan green flag kedai repair",
+   "post": "2026-12-15",
+   "shoot": "2026-12-15",
+   "mix": "Trend",
+   "sub": "Repair",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Kontra",
+     "say": "Kedai repair buka phone anda tanpa bagi harga dulu? Red flag.",
+     "screen": "Red flag kedai repair"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Macam mana nak tahu kedai repair tu boleh percaya?",
+     "screen": "Boleh percaya ke?"
+    },
+    {
+     "mech": "Identiti",
+     "say": "Pernah repair phone, lepas tu rosak benda lain pula?",
+     "screen": "Repair satu, rosak lain"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Bendera merah",
+     "screen": "Red flag: buka dulu, harga kemudian",
+     "line": "Red flag: buka phone dulu, harga cakap kemudian.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bendera hijau",
+     "screen": "Green flag: check, terang, harga, baru buat",
+     "line": "Green flag: check, terangkan, bagi harga, baru buat.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bendera merah",
+     "screen": "Red flag: tiada warranty",
+     "line": "Red flag: tak ada warranty.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bendera hijau",
+     "screen": "Green flag: warranty 1 hingga 3 bulan",
+     "line": "Green flag: ada warranty. Di KLIKI 1 hingga 3 bulan ikut jenis repair.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bendera merah",
+     "screen": "Red flag: semua siap 10 minit",
+     "line": "Red flag: janji semua siap 10 minit.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bendera hijau",
+     "screen": "Green flag: jujur pasal masa",
+     "line": "Green flag: jujur pasal masa. LCD dan bateri siap hari yang sama, yang lain ikut kerosakan.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Red flag anda?",
+     "line": "Anda pernah jumpa red flag apa? Komen.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Soalan komen",
+   "note": "Potong laju, bendera bertukar setiap ayat.",
+   "script": [
+    "Kedai repair bukak phone hangpa tanpa habaq harga dulu? Red flag.",
+    "Red flag: bukak phone dulu, harga habaq kemudian.",
+    "Green flag: check, terangkan, bagi harga, baru buat.",
+    "Red flag: takdak warranty.",
+    "Green flag: ada warranty. Kat KLIKI sebulan sampai tiga bulan ikut jenis repair.",
+    "Red flag: janji semua siap 10 minit.",
+    "Green flag: jujur pasai masa. LCD dengan bateri siap hari tu jugak, yang lain ikut kerosakan.",
+    "Hangpa pernah jumpa red flag apa? Komen."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-16",
+   "name": "Repair 6 (Edu) - Skrin Retak Sikit",
+   "title": "Skrin retak sikit, biar je?",
+   "post": "2026-12-16",
+   "shoot": "2026-12-15",
+   "mix": "Educational",
+   "sub": "Repair",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Kesilapan",
+     "say": "\"Retak sikit je, guna je lah.\" Ayat ni selalu habis dengan tukar LCD.",
+     "screen": "Retak sikit je?"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Skrin retak sikit, perlu tukar sekarang ke?",
+     "screen": "Tukar sekarang?"
+    },
+    {
+     "mech": "Taruhan",
+     "say": "Retak kecil ni boleh merebak sampai touch tak jalan.",
+     "screen": "Retak merebak"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Lens zoom pada retakan",
+     "screen": "Retak merebak",
+     "line": "Retak kecil boleh merebak, lagi-lagi bila phone panas atau tertekan dalam poket.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Close-up jari atas kaca",
+     "screen": "Serpih kaca",
+     "line": "Serpih kaca boleh luka jari.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "MG titik air masuk retakan",
+     "screen": "Air & habuk masuk",
+     "line": "Air dan habuk lagi senang masuk ikut retakan.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Skrin berkelip, touch lari",
+     "screen": "Sampai LCD: touch lari, skrin hitam",
+     "line": "Kalau sampai LCD, touch jadi gila atau skrin hitam.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos di kaunter",
+     "screen": "Tukar LCD siap hari yang sama",
+     "line": "Lagi awal tukar, lagi kurang risiko. Tukar LCD di KLIKI siap hari yang sama. WhatsApp model phone untuk harga.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp sebut harga",
+   "note": "",
+   "script": [
+    "'Retak sikit ja, guna ja la.' Ayat ni selalu habih dengan kena tukar LCD.",
+    "Tapi check dulu: yang retak tu skrin ka, screen protector ja? Sapu jari atas retak tu. Kalau terasa retak kat lapisan atas dan bucu protector terangkat, tukar protector ja, murah.",
+    "Kalau skrin betul-betul retak, ni yang jadi. Retak kecik boleh merebak, lagi-lagi bila phone panas atau tertekan dalam poket.",
+    "Serpih kaca boleh luka jari.",
+    "Ayaq dengan habuk lagi senang masuk ikut retak tu.",
+    "Kalau dah sampai LCD, touch jadi gila, skrin jadi hitam, dan masa tu kos lagi tinggi.",
+    "Lagi awai tukar, lagi kurang risiko. Tukar LCD kat KLIKI siap hari tu jugak. WhatsApp model phone hangpa nak tau harga."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-17",
+   "name": "Repair 7 (Promo) - Tukar Bateri Sebelum Balik Kampung",
+   "title": "Tukar bateri sebelum balik kampung",
+   "post": "2026-12-17",
+   "shoot": "2026-12-17",
+   "mix": "Promo",
+   "sub": "Repair",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Taruhan + masa",
+     "say": "GPS tengah jalan, bateri tinggal 5%.",
+     "screen": "GPS on, bateri 5%"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Nak balik kampung cuti ni? Bateri phone tahan ke?",
+     "screen": "Balik kampung?"
+    },
+    {
+     "mech": "Spesifik",
+     "say": "Tukar bateri sementara minum kopi, lebih kurang 30 minit.",
+     "screen": "Siap sebelum kopi habis"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "POV dashboard kereta, phone 5% dengan GPS",
+     "screen": "GPS on, bateri 5%",
+     "line": "GPS tengah jalan, bateri tinggal 5%.",
+     "seiuwtoa": "S"
+    },
+    {
+     "visual": "CU skrin gelap, Athirah di tepi jalan, muka risau",
+     "screen": "Jalan mana ni?",
+     "line": "Tak tahu simpang mana, nak call keluarga pun tak boleh.",
+     "seiuwtoa": "E"
+    },
+    {
+     "visual": "WS kaunter KLIKI SP",
+     "screen": "Tukar bateri di KLIKI",
+     "line": "Sebelum balik kampung, tukar bateri di KLIKI.",
+     "seiuwtoa": "I"
+    },
+    {
+     "visual": "CU technician tukar bateri (B-roll)",
+     "screen": "Lebih kurang 30 minit · dari RM99",
+     "line": "Lebih kurang 30 minit, siap hari yang sama. Bateri dari RM99.",
+     "seiuwtoa": "U"
+    },
+    {
+     "visual": "MS Athirah ke kamera",
+     "screen": "Cepat habis? Cepat panas?",
+     "line": "Untuk phone yang cas pagi, petang dah habis, atau cepat panas.",
+     "seiuwtoa": "W"
+    },
+    {
+     "visual": "CU technician terang harga, kad warranty",
+     "screen": "Ada warranty",
+     "line": "Technician check dulu dan bagi harga sebelum buat. Ada warranty.",
+     "seiuwtoa": "T"
+    },
+    {
+     "visual": "MS Athirah minum kopi di kedai",
+     "screen": "Siap sebelum kopi habis",
+     "line": "Minum kopi sekejap, phone siap. [SAHKAN: promo bateri jika ada]",
+     "seiuwtoa": "O"
+    },
+    {
+     "visual": "Logo KLIKI, visual WhatsApp, pill SP · AS · Kelang Lama",
+     "screen": "WhatsApp untuk harga",
+     "line": "WhatsApp KLIKI untuk harga ikut model phone anda.",
+     "seiuwtoa": "A"
+    }
+   ],
+   "cta": "WhatsApp harga bateri",
+   "note": "",
+   "script": [
+    "GPS tengah jalan, bateri tinggai 5%.",
+    "Tak tau simpang mana, nak call family pun tak boleh.",
+    "Sebelum balik kampung, tukar bateri kat KLIKI.",
+    "Lebih kurang 30 minit, siap hari tu jugak. Bateri dari RM99.",
+    "Untuk phone hangpa yang cas pagi, petang dah habih, atau cepat panas.",
+    "Technician check dulu, habaq harga sebelum buat. Ada warranty.",
+    "Minum kopi sat, phone dah siap. [SAHKAN: promo bateri kalau ada]",
+    "WhatsApp KLIKI nak tau harga ikut model phone hangpa."
+   ],
+   "ad": {
+    "angle": "Problem",
+    "teknik": "Drama",
+    "talent": "Athirah (hos)",
+    "thumb": "Skrin phone 5% atas dashboard kereta. Teks: \"Bateri 5%, GPS on\".",
+    "ctas": [
+     "WhatsApp KLIKI untuk harga ikut model phone.",
+     "Tekan WhatsApp, tanya harga tukar bateri."
+    ],
+    "shots": [
+     "POV dashboard dengan phone 5%",
+     "CU skrin gelap, MS Athirah tepi jalan",
+     "WS kaunter SP",
+     "CU technician tukar bateri",
+     "CU kad warranty",
+     "MS Athirah minum kopi",
+     "Props: kereta, phone prop dengan skrin 5%, cawan kopi"
+    ],
+    "primary": "GPS tengah jalan, bateri tinggal 5%.\nJangan sampai jadi macam ni cuti ni.\n\nTukar bateri di KLIKI sebelum balik kampung:\n• Lebih kurang 30 minit, siap hari yang sama\n• Bateri dari RM99\n• Harga diberi sebelum kerja dibuat\n• Ada warranty\n\nAda di KLIKI Sungai Petani, Alor Setar dan Kelang Lama.\n\nKlik link WhatsApp di bawah, beritahu model phone anda.",
+    "headline": "Tukar bateri, lebih kurang 30 minit",
+    "pretext": "Nak tanya harga tukar bateri",
+    "test": "Uji hook Taruhan lawan Spesifik, RM20 sehari, 2 hingga 3 hari. Jangan target Pendang. Rujukan KLIKI: repair RM9.09 setiap conversation (Okt), jadi ni iklan penting untuk uji hook video.",
+    "semak": [
+     "Idea: drama kecil yang semua orang pernah rasa, bukan menakut-nakutkan.",
+     "Skrip & footage: babak kereta mesti selamat, rakam masa kereta berhenti.",
+     "Host: panik yang lucu di E, tenang di T.",
+     "Editing: SFX notifikasi bateri lemah, potong laju di S dan E, logo dan tagline di akhir."
+    ]
+   }
+  },
+  {
+   "id": "2026-12-18",
+   "name": "Phone 3 (Edu) - 5 Check iPhone Terpakai",
+   "title": "5 check sebelum beli iPhone terpakai",
+   "post": "2026-12-18",
+   "shoot": "2026-12-18",
+   "mix": "Educational",
+   "sub": "Phone",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Spesifik + gelung terbuka",
+     "say": "Lima benda saya check sebelum beli iPhone terpakai. Nombor tiga paling penting.",
+     "screen": "5 check iPhone terpakai"
+    },
+    {
+     "mech": "Kesilapan",
+     "say": "Beli iPhone terpakai tanpa check iCloud, boleh dapat phone berkunci.",
+     "screen": "Phone berkunci"
+    },
+    {
+     "mech": "Identiti",
+     "say": "Untuk yang nak beli iPhone terpakai pertama kali.",
+     "screen": "iPhone terpakai pertama"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Screen Settings > Battery",
+     "screen": "1. Battery health",
+     "line": "Satu, battery health dalam Settings.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos test Face ID",
+     "screen": "2. Face ID / Touch ID",
+     "line": "Dua, Face ID atau Touch ID jalan.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Screen Settings > nama",
+     "screen": "3. Tiada iCloud orang lain",
+     "line": "Tiga, paling penting: tiada akaun iCloud orang lain. Kalau ada, phone boleh terkunci.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Jari sapu bucu skrin",
+     "screen": "4. Skrin & touch semua bucu",
+     "line": "Empat, skrin dan touch smooth sampai bucu.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kad warranty",
+     "screen": "5. Warranty",
+     "line": "Lima, ada warranty. iPhone terpakai di KLIKI ada warranty 1 bulan.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos di rak phone",
+     "screen": "Pindah data untuk pembeli KLIKI",
+     "line": "Datang test sendiri sebelum bayar. Beli di KLIKI, kami tolong pindah data.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Datang test",
+   "note": "",
+   "script": [
+    "Lima benda saya check sebelum beli iPhone terpakai. Nombor tiga paling penting.",
+    "Satu, battery health. Settings, Battery, Battery Health. Lagi tinggi, lagi baik.",
+    "Dua, Face ID ka Touch ID. Daftar muka atau jari hangpa sendiri, test betul-betul jalan.",
+    "Tiga, paling penting: takdak akaun iCloud orang lain. Masuk Settings, tengok kat atas ada nama orang lain ka dak. Kalau ada, phone tu boleh terkunci dan hangpa tak boleh guna.",
+    "Empat, skrin dengan part. Sapu touch sampai ke bucu. Lepas tu masuk Settings, General, About. Kalau ada part yang bukan asli, iPhone baru-baru ni akan tunjuk kat situ.",
+    "Lima, warranty. iPhone terpakai kat KLIKI ada warranty sebulan.",
+    "Mai test sendiri sebelum bayaq. Beli kat KLIKI, kami tolong pindah data."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-19",
+   "name": "Buyback 7 (Trend) PDG - Kemas Rumah Jumpa Phone Lama",
+   "title": "Kemas rumah, jumpa phone lama",
+   "post": "2026-12-19",
+   "shoot": "2026-12-06",
+   "mix": "Trend",
+   "sub": "Buyback",
+   "outlet": "PDG",
+   "loc": "Pendang",
+   "hooks": [
+    {
+     "mech": "Cerita",
+     "say": "Kemas rumah hujung tahun, dan jumpa kotak ni.",
+     "screen": "Kemas rumah, jumpa ni"
+    },
+    {
+     "mech": "Identiti",
+     "say": "Tag kawan yang simpan semua phone lama dalam kotak.",
+     "screen": "Tag kawan ni"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Hujung tahun ni kemas rumah, phone lama nak buat apa?",
+     "screen": "Phone lama nak buat apa?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Vlog kemas almari",
+     "screen": "Kemas rumah hujung tahun",
+     "line": "(tiada dialog, bunyi kemas)",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Buka kotak, ada beberapa phone",
+     "screen": "Eh…",
+     "line": "Phone ni dah [UMUR] tahun saya tak sentuh.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Jangan buang dulu",
+     "line": "Sebelum buang atau biar berhabuk, bawa ke KLIKI.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kaunter Pendang, logo KLIKI besar",
+     "screen": "Rosak pun boleh, asal boleh hidup",
+     "line": "Rosak pun boleh, asalkan masih hidup. Dibayar hari yang sama, KLIKI Pendang pun terima.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos tutup kotak",
+     "screen": "Tag kawan",
+     "line": "Tag kawan yang ada kotak macam ni.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Tag kawan",
+   "note": "Babak kemas rumah boleh dirakam di rumah hos.",
+   "script": [
+    "Kemas rumah hujung tahun, pastu jumpa kotak ni.",
+    "[Bunyi kemas, tiada dialog]",
+    "Phone ni dah [UMUR] tahun saya tak usik.",
+    "Sebelum buang atau biaq berhabuk, bawak mai KLIKI.",
+    "Rosak pun boleh, asai boleh hidup lagi. Dibayar hari tu jugak, KLIKI Pendang pun terima.",
+    "Tag member yang ada kotak lagu ni."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-20",
+   "name": "Trade-in 3 (Review) - Ikut Satu Trade-in",
+   "title": "Ikut satu trade-in sampai siap",
+   "post": "2026-12-20",
+   "shoot": "2026-12-20",
+   "mix": "Review",
+   "sub": "Trade-in",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Transformasi",
+     "say": "Masuk dengan phone ni. Keluar dengan phone ni.",
+     "screen": "Masuk / keluar"
+    },
+    {
+     "mech": "Spesifik",
+     "say": "Saya ikut satu trade-in dari mula sampai bawa balik.",
+     "screen": "Satu trade-in, penuh"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Trade-in di kedai sebenarnya macam mana?",
+     "screen": "Trade-in macam mana?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Phone lama di tangan",
+     "screen": "Phone lama: [MODEL]",
+     "line": "Ni phone lama: [MODEL].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Staff check phone",
+     "screen": "1. Nilai trade-in: [RM]",
+     "line": "Staff check dan bagi nilai trade-in [NILAI SEBENAR].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Pilih phone di rak",
+     "screen": "2. Tolak terus harga",
+     "line": "Pilih phone baru, nilai tadi tolak terus.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Pindah data",
+     "screen": "3. Pindah data",
+     "line": "Pindah data sekali, sebab beli di KLIKI.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Phone baru dalam beg",
+     "screen": "4. Bawa balik + warranty",
+     "line": "Bawa balik dengan warranty.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos pegang dua phone",
+     "screen": "WhatsApp anggaran",
+     "line": "[REAKSI HOS]. WhatsApp untuk anggaran trade-in phone anda.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp anggaran",
+   "note": "Rakam proses sebenar dengan izin customer, atau hos sendiri yang trade-in.",
+   "script": [
+    "Masuk dengan phone ni. Keluaq dengan phone ni.",
+    "Ni phone lama: [MODEL].",
+    "Staff check, bagi nilai trade-in [NILAI SEBENAR].",
+    "Pilih phone baru, nilai tadi tolak teruih.",
+    "Pindah data sekali, pasai beli kat KLIKI.",
+    "Bawak balik dengan warranty.",
+    "[REAKSI HOS]. WhatsApp kami untuk anggaran trade-in phone hangpa."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-21",
+   "name": "Repair 8 (Edu) AOR - Phone Panas Biasa atau Rosak",
+   "title": "Phone panas: biasa atau rosak",
+   "post": "2026-12-21",
+   "shoot": "2026-12-05",
+   "mix": "Educational",
+   "sub": "Repair",
+   "outlet": "AOR",
+   "loc": "Alor Setar",
+   "hooks": [
+    {
+     "mech": "Soalan",
+     "say": "Phone panas ni biasa atau dah rosak? Ni cara nak beza.",
+     "screen": "Biasa atau rosak?"
+    },
+    {
+     "mech": "Kesilapan",
+     "say": "Ramai terus nak tukar phone, padahal tutup app je mungkin dah cukup.",
+     "screen": "Cuba ni dulu"
+    },
+    {
+     "mech": "Taruhan",
+     "say": "Panas walaupun tak buat apa-apa? Yang tu jangan tunggu.",
+     "screen": "Panas tanpa sebab"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "MG termometer rendah",
+     "screen": "Biasa",
+     "line": "Biasa: panas sikit masa main game lama atau cas laju. Rehat sekejap, okay.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Screen tutup app",
+     "screen": "Cuba dulu",
+     "line": "Cuba dulu: tutup app belakang, kosongkan storan, update software.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "MG termometer merah",
+     "screen": "Serius",
+     "line": "Serius: panas walaupun tak buat apa-apa, mati sendiri, atau belakang terangkat.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Bateri atau board",
+     "line": "Yang ni boleh jadi bateri atau board. Jangan tunggu.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kaunter",
+     "screen": "WhatsApp tanya dulu",
+     "line": "Bawa ke KLIKI, technician check dan terangkan dulu. WhatsApp kalau nak tanya.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp tanya",
+   "note": "",
+   "script": [
+    "Phone panas ni biasa ka, dah rosak? Ni cara nak beza.",
+    "Biasa: panas sikit masa main game lama, video call lama, atau cas laju. Rehat sat, okay la.",
+    "Cuba dulu: tutup app belakang, kosongkan storan, update software. Jangan cas sambil main game, dan jangan tinggai phone dalam kereta panas atau bawah bantal.",
+    "Serius: panas padahal tak buat apa pun, mati sendiri, bateri jatuh mendadak, atau belakang terangkat.",
+    "Yang ni mungkin bateri atau board. Jangan tunggu, lagi lama lagi teruk.",
+    "Bawak mai KLIKI, technician check dan habaq dulu apa masalah dia. WhatsApp kalau nak tanya."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-22",
+   "name": "Buyback 8 (Promo) KUL - Duit Sekolah dari Phone Lama",
+   "title": "Duit sekolah dari phone lama",
+   "post": "2026-12-22",
+   "shoot": "2026-12-12",
+   "mix": "Promo",
+   "sub": "Buyback",
+   "outlet": "KUL",
+   "loc": "Kelang Lama",
+   "hooks": [
+    {
+     "mech": "Emosi (situasi hidup)",
+     "say": "Kasut, beg, buku, yuran. Sekolah nak buka, belanja menimbun.",
+     "screen": "Sekolah buka, belanja menimbun"
+    },
+    {
+     "mech": "Identiti",
+     "say": "Mak ayah yang tengah kira bajet sekolah, ni untuk anda.",
+     "screen": "Kira bajet sekolah?"
+    },
+    {
+     "mech": "Masa",
+     "say": "Sekolah nak buka. Duit kasut boleh datang dari laci.",
+     "screen": "Duit kasut dari laci"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "CU tangan susun kasut, beg dan buku sekolah",
+     "screen": "Sekolah buka, belanja menimbun",
+     "line": "Kasut, beg, buku, yuran. Sekolah nak buka, belanja menimbun.",
+     "seiuwtoa": "S"
+    },
+    {
+     "visual": "MS Athirah kira duit, muka risau",
+     "screen": "Bajet tak cukup?",
+     "line": "Kira punya kira, bajet tak cukup juga.",
+     "seiuwtoa": "E"
+    },
+    {
+     "visual": "CU buka laci, jumpa phone lama, cut ke WS kaunter Kelang Lama",
+     "screen": "Phone lama jadi duit",
+     "line": "Rupanya phone lama dalam laci boleh tolak di KLIKI.",
+     "seiuwtoa": "I"
+    },
+    {
+     "visual": "CU staff check phone",
+     "screen": "Dibayar hari yang sama",
+     "line": "Kami check model dan keadaan, bagi nilai, dibayar hari yang sama. Rosak pun boleh, asalkan masih hidup.",
+     "seiuwtoa": "U"
+    },
+    {
+     "visual": "MS Athirah ke kamera",
+     "screen": "Ada phone tak guna di rumah?",
+     "line": "Sesuai untuk mak ayah yang ada phone lama tak guna di rumah.",
+     "seiuwtoa": "W"
+    },
+    {
+     "visual": "Over-shoulder staff terangkan nilai pada Yana",
+     "screen": "Semakan depan mata",
+     "line": "Semakan buat depan anda, nilai diterangkan sebelum jual.",
+     "seiuwtoa": "T"
+    },
+    {
+     "visual": "Pill promo, footage kedai Kelang Lama",
+     "screen": "[SAHKAN: promo] · buka setiap hari",
+     "line": "[SAHKAN: promo Disember]. Kelang Lama buka setiap hari.",
+     "seiuwtoa": "O"
+    },
+    {
+     "visual": "Logo KLIKI, visual WhatsApp, tagline",
+     "screen": "WhatsApp untuk anggaran",
+     "line": "WhatsApp model phone, kami bagi anggaran dulu.",
+     "seiuwtoa": "A"
+    }
+   ],
+   "cta": "WhatsApp anggaran",
+   "note": "",
+   "script": [
+    "Kasut, beg, buku, yuran. Sekolah nak bukak, belanja bertimbun.",
+    "Kira punya kira, bajet tak cukup jugak.",
+    "Rupanya phone lama dalam laci boleh tolak kat KLIKI.",
+    "Kami check model dengan keadaan, bagi nilai, dibayar hari tu jugak. Rosak pun boleh, asai boleh hidup.",
+    "Sesuai untuk mak ayah yang ada phone lama tak guna kat rumah.",
+    "Semakan buat depan hangpa, nilai kami habaq dulu sebelum jual.",
+    "[SAHKAN: promo Disember]. KLIKI Kelang Lama bukak hari-hari.",
+    "WhatsApp model phone, kami bagi anggaran dulu."
+   ],
+   "ad": {
+    "angle": "Dream + Emotional (situasi hidup)",
+    "teknik": "Storytelling",
+    "talent": "Athirah (watak ibu), Yana (customer)",
+    "thumb": "Kasut sekolah sebelah phone lama atas meja. Teks: \"Duit sekolah dari laci\".",
+    "ctas": [
+     "WhatsApp model phone, kami bagi anggaran dulu.",
+     "Tekan WhatsApp, tanya nilai phone lama anda."
+    ],
+    "shots": [
+     "CU susun kasut, beg, buku",
+     "MS kira duit",
+     "CU laci dan phone lama",
+     "WS kaunter Kelang Lama",
+     "CU staff check phone",
+     "Over-shoulder staff dan Yana",
+     "Props: kasut dan beg sekolah, buku, duit, phone lama"
+    ],
+    "primary": "Kasut, beg, buku, yuran.\nSekolah nak buka, belanja menimbun.\n\nPhone lama dalam laci tu boleh bantu.\n\nTolak phone di KLIKI:\n• Check model dan keadaan depan anda\n• Rosak pun boleh, asalkan masih boleh hidup\n• Dibayar hari yang sama (dalam 24 jam, tertakluk syarat)\n\nKLIKI Kelang Lama buka setiap hari.\n\n[SAHKAN: promo Disember]\n\nKlik link WhatsApp di bawah, hantar model phone untuk anggaran.",
+    "headline": "Duit sekolah dari phone lama",
+    "pretext": "Nak tahu nilai phone lama saya",
+    "test": "Uji angle Emosi (hari 22) lawan Direct Offer (hari 10) untuk buyback, RM20 sehari setiap satu. Iklan yang menang naik ke RM60, kemudian RM150.",
+    "semak": [
+     "Idea: situasi sebenar mak ayah, tiada janji nilai tertentu.",
+     "Skrip & footage: footage kaunter Kelang Lama sebenar.",
+     "Host: Athirah main watak ibu dengan nada lembut di S dan E.",
+     "Editing: muzik upbeat bermula di I, teks skrin pendek, logo dan tagline di akhir."
+    ]
+   }
+  },
+  {
+   "id": "2026-12-23",
+   "name": "Trade-in 4 (Edu) - 4 Tanda Masa Upgrade",
+   "title": "4 tanda dah sampai masa upgrade",
+   "post": "2026-12-23",
+   "shoot": "2026-12-22",
+   "mix": "Educational",
+   "sub": "Trade-in",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Spesifik",
+     "say": "Kalau phone anda ada dua daripada empat tanda ni, dah sampai masa upgrade.",
+     "screen": "2 dari 4 tanda"
+    },
+    {
+     "mech": "Kesilapan",
+     "say": "Ramai repair berkali-kali sampai kos dah hampir harga phone.",
+     "screen": "Repair lagi?"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Phone anda patut repair atau tukar terus?",
+     "screen": "Repair atau tukar?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Screen storan penuh",
+     "screen": "1. Storan sentiasa penuh",
+     "line": "Satu, storan sentiasa penuh walaupun dah padam.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Notis app tak support",
+     "screen": "2. App tak boleh update",
+     "line": "Dua, app penting dah tak boleh update.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "MG timbang kos repair vs nilai phone",
+     "screen": "3. Kos repair hampir nilai phone",
+     "line": "Tiga, kos repair dah hampir sama dengan nilai phone.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Gambar kabur dari phone lama",
+     "screen": "4. Kamera tak cukup",
+     "line": "Empat, kamera dah tak cukup untuk kerja atau bisnes.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kaunter",
+     "screen": "Trade-in: nilai tolak terus",
+     "line": "Ada dua, jangan buang phone tu. Trade-in di KLIKI, nilai tolak terus harga phone baru. WhatsApp untuk anggaran.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp anggaran",
+   "note": "",
+   "script": [
+    "Kalau phone hangpa ada dua daripada empat tanda ni, dah sampai masa upgrade.",
+    "Satu, storan selalu penuh walaupun dah padam gambaq dengan app. Phone jadi lambat, nak ambik gambaq pun kena padam benda lain dulu.",
+    "Dua, app penting dah tak boleh update. Bila sistem dah tak disokong, app bank atau app kerja boleh berhenti jalan.",
+    "Tiga, kos repair dah dekat sama dengan nilai phone. Bayaq mahal untuk phone lama, baik tambah sikit dapat yang baru.",
+    "Empat, kamera dah tak cukup untuk kerja atau bisnes. Gambaq produk kabuq, video goyang.",
+    "Kalau ada dua, jangan buang phone tu. Trade-in kat KLIKI, phone lama dinilai dan tolak teruih harga phone baru. Rosak pun boleh, asai boleh hidup.",
+    "WhatsApp model phone hangpa, kami bagi anggaran dulu."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-24",
+   "name": "Repair 9 (Edu) - 5 Soalan Repair",
+   "title": "5 soalan repair setiap hari",
+   "post": "2026-12-24",
+   "shoot": "2026-12-24",
+   "mix": "Educational",
+   "sub": "Repair",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Spesifik",
+     "say": "Lima soalan ni kami dengar setiap hari di kaunter repair.",
+     "screen": "5 soalan setiap hari"
+    },
+    {
+     "mech": "Gelung terbuka",
+     "say": "Soalan nombor empat paling ramai risau.",
+     "screen": "Soalan nombor 4"
+    },
+    {
+     "mech": "Identiti",
+     "say": "Kalau ni kali pertama anda hantar phone repair, tengok ni.",
+     "screen": "Pertama kali repair?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Bubble chat soalan",
+     "screen": "\"Berapa lama siap?\"",
+     "line": "Berapa lama siap? Tukar LCD dan bateri siap hari yang sama. Repair lain ikut kerosakan.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bubble chat",
+     "screen": "\"Ada warranty?\"",
+     "line": "Ada warranty? Ada, 1 hingga 3 bulan ikut jenis repair.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bubble chat",
+     "screen": "\"Boleh tahu harga dulu?\"",
+     "line": "Boleh tahu harga dulu? Boleh, WhatsApp model dan masalah.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bubble chat",
+     "screen": "\"Data hilang tak?\"",
+     "line": "Data hilang tak? [JAWAPAN TECHNICIAN, PERLU SAHKAN].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bubble chat",
+     "screen": "\"Bayar guna apa?\"",
+     "line": "Bayar guna apa? Tunai, debit, kredit, DuitNow, e-wallet.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Soalan anda?",
+     "line": "Ada soalan lain? Tulis di komen, kami jawab dalam video seterusnya.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Soalan komen",
+   "note": "",
+   "script": [
+    "Lima soalan ni kami dengar hari-hari kat kaunter repair.",
+    "Berapa lama siap? Tukar LCD dengan bateri siap hari tu jugak. Repair lain ikut kerosakan.",
+    "Ada warranty ka? Ada, sebulan sampai tiga bulan ikut jenis repair.",
+    "Boleh tau harga dulu? Boleh, WhatsApp model dengan masalah.",
+    "Data hilang ka? [JAWAPAN TECHNICIAN, PERLU SAHKAN].",
+    "Bayaq guna apa? Tunai, debit, kredit, DuitNow, e-wallet.",
+    "Ada soalan lain? Tulis kat komen, kami jawab dalam video lepas ni."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-25",
+   "name": "Phone 4 (Promo) KUL - Phone untuk Mak Ayah",
+   "title": "Phone baru untuk mak ayah",
+   "post": "2026-12-25",
+   "shoot": "2026-12-12",
+   "mix": "Promo",
+   "sub": "Phone",
+   "outlet": "KUL",
+   "loc": "Kelang Lama",
+   "hooks": [
+    {
+     "mech": "Identiti",
+     "say": "Mak ayah masih tunggu lama nak buka WhatsApp?",
+     "screen": "Buka WhatsApp pun lama"
+    },
+    {
+     "mech": "Masa",
+     "say": "Hadiah hujung tahun yang mak ayah guna setiap hari.",
+     "screen": "Hadiah hujung tahun"
+    },
+    {
+     "mech": "Transformasi",
+     "say": "Dari phone lembap ke phone baru, gambar dan WhatsApp semua ikut.",
+     "screen": "Lama ke baru, data ikut"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "CU phone lama mak ayah, roda loading WhatsApp",
+     "screen": "Buka WhatsApp pun lama",
+     "line": "Buka WhatsApp pun tunggu lama.",
+     "seiuwtoa": "S"
+    },
+    {
+     "visual": "MS Yana (watak mak) dekatkan phone ke muka, gambar tak keluar",
+     "screen": "Gambar cucu tak keluar",
+     "line": "Nak tengok gambar cucu pun tersangkut.",
+     "seiuwtoa": "E"
+    },
+    {
+     "visual": "WS rak phone KLIKI Kelang Lama",
+     "screen": "Hadiah phone hujung tahun",
+     "line": "Hujung tahun ni, hadiahkan phone dari KLIKI. Ada phone baru dan terpakai, iPhone dan Android.",
+     "seiuwtoa": "I"
+    },
+    {
+     "visual": "CU staff pindah data, split phone lama dan baru",
+     "screen": "Pindah data untuk pembeli KLIKI",
+     "line": "Beli di KLIKI, kami tolong pindah gambar dan WhatsApp dari phone lama.",
+     "seiuwtoa": "U"
+    },
+    {
+     "visual": "MS Athirah ke kamera",
+     "screen": "Untuk mak ayah",
+     "line": "Sesuai untuk mak ayah yang nak WhatsApp, video call dan tengok gambar dengan senang.",
+     "seiuwtoa": "W"
+    },
+    {
+     "visual": "CU kad warranty, mesin bayaran",
+     "screen": "Phone baru: warranty 1 tahun",
+     "line": "Phone baru warranty 1 tahun. Bayar tunai, debit, kredit, DuitNow atau e-wallet.",
+     "seiuwtoa": "T"
+    },
+    {
+     "visual": "Pill promo",
+     "screen": "[SAHKAN: promo phone Disember]",
+     "line": "Bulan ni ada [SAHKAN: promo phone Disember].",
+     "seiuwtoa": "O"
+    },
+    {
+     "visual": "Logo KLIKI, visual WhatsApp, tagline",
+     "screen": "WhatsApp bajet anda",
+     "line": "WhatsApp KLIKI, beritahu bajet anda, staff cadangkan phone yang sesuai.",
+     "seiuwtoa": "A"
+    }
+   ],
+   "cta": "WhatsApp bajet",
+   "note": "",
+   "script": [
+    "Mak ayah hangpa masih tunggu lama nak bukak WhatsApp?",
+    "Nak tengok gambaq cucu pun tersangkut.",
+    "Hujung tahun ni, hadiahkan phone dari KLIKI. Ada phone baru dengan terpakai, iPhone dengan Android.",
+    "Beli kat KLIKI, kami tolong pindah gambaq dengan WhatsApp dari phone lama.",
+    "Sesuai untuk mak ayah yang nak WhatsApp, video call, tengok gambaq dengan senang.",
+    "Phone baru warranty setahun. Bayaq tunai, debit, kredit, DuitNow atau e-wallet.",
+    "Bulan ni ada [SAHKAN: promo phone Disember].",
+    "WhatsApp KLIKI, habaq bajet hangpa, staff cadangkan phone yang sesuai."
+   ],
+   "ad": {
+    "angle": "Comparison (phone lama vs baru)",
+    "teknik": "Showcase Product",
+    "talent": "Athirah (hos), Yana (watak mak)",
+    "thumb": "Split skrin: phone lama loading lawan phone baru buka gambar cucu. Teks: \"Hadiah untuk mak ayah\".",
+    "ctas": [
+     "WhatsApp KLIKI, beritahu bajet anda.",
+     "Tekan WhatsApp, tanya phone sesuai untuk mak ayah."
+    ],
+    "shots": [
+     "CU phone lama loading",
+     "MS Yana sebagai mak",
+     "WS rak phone Kelang Lama",
+     "CU pindah data, split lama dan baru",
+     "CU kad warranty dan mesin bayaran",
+     "Props: phone lama, 2 hingga 3 phone dari stok, kotak hadiah"
+    ],
+    "primary": "Mak ayah masih tunggu lama nak buka WhatsApp?\nNak tengok gambar cucu pun tersangkut.\n\nHujung tahun ni, hadiahkan phone dari KLIKI:\n• Phone baru dan terpakai, iPhone dan Android\n• Kami tolong pindah gambar dan WhatsApp (untuk pembeli KLIKI)\n• Phone baru warranty 1 tahun\n• Bayar tunai, debit, kredit, DuitNow atau e-wallet\n\n[SAHKAN: promo phone Disember]\n\nKlik link WhatsApp di bawah dan beritahu bajet anda.",
+    "headline": "Hadiah phone untuk mak ayah",
+    "pretext": "Nak cari phone untuk mak ayah",
+    "test": "Uji hook Identiti lawan Transformasi, RM20 sehari, 2 hingga 3 hari. Rujukan KLIKI: beli phone RM4.71 setiap conversation (Okt).",
+    "semak": [
+     "Idea: satu subjek sahaja (beli phone). Trade-in tak disebut dalam iklan ni.",
+     "Skrip & footage: guna phone sebenar dari stok, sahkan model sebelum rakam.",
+     "Host: hangat dan mesra, bukan jual keras.",
+     "Editing: split skrin di U, muzik lembut, logo dan tagline di akhir."
+    ]
+   }
+  },
+  {
+   "id": "2026-12-26",
+   "name": "Buyback 9 (Edu) - Kenapa Nilai Tolak Lain-lain",
+   "title": "Kenapa nilai tolak phone lain-lain",
+   "post": "2026-12-26",
+   "shoot": "2026-12-26",
+   "mix": "Educational",
+   "sub": "Buyback",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Rasa ingin tahu",
+     "say": "Dua phone model sama, harga tolak lain. Kenapa?",
+     "screen": "Model sama, harga lain"
+    },
+    {
+     "mech": "Spesifik",
+     "say": "Lima benda yang tentukan harga tolak phone anda.",
+     "screen": "5 benda tentukan harga"
+    },
+    {
+     "mech": "Kesilapan",
+     "say": "Ramai ingat model je yang tentukan harga.",
+     "screen": "Bukan model je"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Dua phone sama sebelah-menyebelah",
+     "screen": "Luaran",
+     "line": "Keadaan luaran: calar, retak, kemek.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Screen battery health",
+     "screen": "Battery health",
+     "line": "Battery health.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Test kamera dan speaker",
+     "screen": "Semua fungsi",
+     "line": "Semua fungsi jalan ke tak: kamera, speaker, Face ID.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Label storan",
+     "screen": "Storan",
+     "line": "Storan: 128GB dan 256GB lain harga.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kotak dan charger",
+     "screen": "Kotak & aksesori",
+     "line": "Kotak dan aksesori lengkap atau tak.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Dua phone semula, price tag RM ???",
+     "screen": "WhatsApp gambar & model",
+     "line": "Nak tahu nilai phone anda? WhatsApp gambar dan model, kami bagi anggaran.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp gambar",
+   "note": "Price tag guna RM ???, tiada angka rekaan.",
+   "script": [
+    "Dua phone model sama, harga tolak lain. Awat?",
+    "Satu, keadaan luaq. Calaq halus lain, retak lain, kemek lain. Lagi elok, lagi tinggi nilai.",
+    "Dua, battery health. Bateri yang dah lemah kena tukar, jadi nilai turun sikit.",
+    "Tiga, semua fungsi jalan ka dak: kamera, speaker, mic, Face ID. Satu tak jalan pun dah bagi kesan.",
+    "Empat, storan. 128GB dengan 256GB lain harga, walaupun model sama.",
+    "Lima, kotak dengan aksesori lengkap ka dak.",
+    "Tu pasai kami kena tengok phone tu dulu baru boleh habaq harga tepat.",
+    "Nak tau nilai phone hangpa? WhatsApp gambaq dengan model, kami bagi anggaran dulu."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-27",
+   "name": "Repair 10 (Review) - Before After Repair",
+   "title": "Before dan after repair bulan ni",
+   "post": "2026-12-27",
+   "shoot": "2026-12-27",
+   "mix": "Review",
+   "sub": "Repair",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Transformasi",
+     "say": "Datang macam ni. Balik macam ni.",
+     "screen": "Before / after"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Tiga phone ni, mana paling teruk? Teka sebelum hujung.",
+     "screen": "Teka mana paling teruk"
+    },
+    {
+     "mech": "Spesifik",
+     "say": "Tiga repair minggu ni, dari rosak sampai siap.",
+     "screen": "3 repair minggu ni"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Split before/after, wipe",
+     "screen": "Phone 1",
+     "line": "[MASALAH SEBENAR]. Sekarang [HASIL].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Split before/after",
+     "screen": "Phone 2",
+     "line": "[MASALAH]. Sekarang [HASIL].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Split before/after",
+     "screen": "Phone 3",
+     "line": "[MASALAH]. Sekarang [HASIL].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kad warranty",
+     "screen": "Warranty 1 hingga 3 bulan",
+     "line": "Semua repair ada warranty, 1 hingga 3 bulan ikut jenis.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos tunjuk 3 jari",
+     "screen": "Komen 1, 2 atau 3",
+     "line": "Mana paling teruk? Komen 1, 2 atau 3. Phone anda pun ada masalah, WhatsApp KLIKI.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Komen 1, 2 atau 3",
+   "note": "Kumpul gambar before/after sepanjang bulan dengan izin customer. Sorok data peribadi.",
+   "script": [
+    "Mai lagu ni. Balik lagu ni.",
+    "Phone satu: [MASALAH SEBENAR]. La ni [HASIL].",
+    "Phone dua: [MASALAH]. La ni [HASIL].",
+    "Phone tiga: [MASALAH]. La ni [HASIL].",
+    "Semua repair ada warranty, sebulan sampai tiga bulan ikut jenis.",
+    "Mana paling teruk? Komen 1, 2 atau 3. Phone hangpa pun ada masalah? WhatsApp KLIKI."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-28",
+   "name": "Buyback 10 (Review) - Top 3 Phone Ditolak 2026",
+   "title": "Phone paling ramai tolak tahun 2026",
+   "post": "2026-12-28",
+   "shoot": "2026-12-28",
+   "mix": "Review",
+   "sub": "Buyback",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Rasa ingin tahu",
+     "say": "Ni phone yang paling ramai tolak di KLIKI tahun ni. Nombor satu mungkin dalam poket anda.",
+     "screen": "Top 3 tolak phone 2026"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Phone anda masuk senarai ni tak?",
+     "screen": "Phone anda ada?"
+    },
+    {
+     "mech": "Spesifik",
+     "say": "Kami kira rekod tolak phone setahun. Ni top tiga.",
+     "screen": "Rekod setahun"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Countdown 3",
+     "screen": "Nombor 3",
+     "line": "[MODEL].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Countdown 2",
+     "screen": "Nombor 2",
+     "line": "[MODEL].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Countdown 1, produk sebenar",
+     "screen": "Nombor 1",
+     "line": "[MODEL]. Ramai tolak sebab [SEBAB].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Ada dalam senarai?",
+     "line": "Phone anda ada dalam senarai? Komen.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kaunter",
+     "screen": "Dibayar hari yang sama",
+     "line": "Nak tolak juga? WhatsApp untuk anggaran, dibayar hari yang sama.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Soalan komen",
+   "note": "Semua model dan sebab dari rekod sebenar outlet [DATA PERLU SAHKAN].",
+   "script": [
+    "Ni phone yang paling ramai tolak kat KLIKI tahun ni. Nombor satu mungkin dalam poket hangpa.",
+    "Nombor tiga: [MODEL].",
+    "Nombor dua: [MODEL].",
+    "Nombor satu: [MODEL]. Ramai tolak pasai [SEBAB].",
+    "Phone hangpa ada dalam senarai ka? Komen.",
+    "Nak tolak jugak? WhatsApp untuk anggaran, dibayar hari tu jugak."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-29",
+   "name": "Trade-in 5 (Trend) - KLIKI Wrapped 2026",
+   "title": "KLIKI Wrapped 2026",
+   "post": "2026-12-29",
+   "shoot": "2026-12-29",
+   "mix": "Trend",
+   "sub": "Trade-in",
+   "outlet": "",
+   "loc": "SP (base)",
+   "hooks": [
+    {
+     "mech": "Masa (format Wrapped)",
+     "say": "KLIKI Wrapped 2026. Ni tahun kami dalam nombor.",
+     "screen": "KLIKI Wrapped 2026"
+    },
+    {
+     "mech": "Rasa ingin tahu",
+     "say": "Tahun ni, phone paling ramai trade-in ialah…",
+     "screen": "Paling ramai trade-in…"
+    },
+    {
+     "mech": "Identiti",
+     "say": "Kalau anda upgrade di KLIKI tahun ni, anda salah seorang dari nombor ni.",
+     "screen": "Anda dalam nombor ni"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Kad warna penuh skrin",
+     "screen": "Paling banyak trade-in",
+     "line": "Phone paling banyak di-trade-in: [DATA].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kad warna",
+     "screen": "Upgrade paling popular",
+     "line": "Upgrade paling popular: dari [DATA] ke [DATA].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Flip counter (nombor sebenar sahaja)",
+     "screen": "Customer upgrade 2026",
+     "line": "Customer yang upgrade tahun ni: [DATA].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kad warna",
+     "screen": "Outlet paling sibuk",
+     "line": "Outlet paling sibuk: [DATA].",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Hos ke kamera",
+     "screen": "Terima kasih 2026",
+     "line": "Terima kasih semua yang percaya KLIKI tahun ni. Tahun depan giliran anda upgrade? WhatsApp untuk anggaran.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "WhatsApp anggaran",
+   "note": "Semua nombor dari rekod sebenar [DATA PERLU SAHKAN]. Tiada nombor rekaan.",
+   "script": [
+    "KLIKI Wrapped 2026. Ni tahun kami dalam nombor.",
+    "Phone paling banyak kena trade-in: [DATA].",
+    "Upgrade paling popular: dari [DATA] ke [DATA].",
+    "Customer yang upgrade tahun ni: [DATA].",
+    "Outlet paling sibuk: [DATA].",
+    "Terima kasih semua yang percaya KLIKI tahun ni. Tahun depan giliran hangpa pulak upgrade? WhatsApp kami untuk anggaran."
+   ],
+   "ad": null
+  },
+  {
+   "id": "2026-12-30",
+   "name": "Trade-in 6 (Promo) KUL - Trade-in Sebelum Tahun Baru",
+   "title": "Trade-in sebelum tahun baru: bawa 3 benda",
+   "post": "2026-12-30",
+   "shoot": "2026-12-12",
+   "mix": "Promo",
+   "sub": "Trade-in",
+   "outlet": "KUL",
+   "loc": "Kelang Lama",
+   "hooks": [
+    {
+     "mech": "Masa",
+     "say": "Esok dah 31 Disember. Nak trade-in sebelum tahun baru?",
+     "screen": "Esok 31 Disember"
+    },
+    {
+     "mech": "Kesilapan",
+     "say": "Ramai datang trade-in tapi lupa satu benda ni.",
+     "screen": "Jangan lupa ni"
+    },
+    {
+     "mech": "Spesifik",
+     "say": "Tiga benda kena bawa untuk trade-in. Siap dalam 1 minit.",
+     "screen": "3 benda untuk trade-in"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "CU kalendar diselak dari 30 ke 31 Dis",
+     "screen": "Esok 31 Disember",
+     "line": "Esok dah hari terakhir 2026. Nak trade-in sebelum tahun baru?",
+     "seiuwtoa": "S"
+    },
+    {
+     "visual": "MS Athirah di kaunter, tak ingat password iCloud",
+     "screen": "Lupa logout, proses lambat",
+     "line": "Ramai datang tapi lupa logout akaun, terus proses jadi lambat.",
+     "seiuwtoa": "E"
+    },
+    {
+     "visual": "WS kaunter Kelang Lama",
+     "screen": "Trade-in di KLIKI",
+     "line": "Trade-in di KLIKI, nilai phone lama tolak terus harga phone baru.",
+     "seiuwtoa": "I"
+    },
+    {
+     "visual": "Screen-record Settings > Sign Out",
+     "screen": "1. Logout iCloud / Google",
+     "line": "Sediakan tiga benda. Satu, logout iCloud atau akaun Google.",
+     "seiuwtoa": "U"
+    },
+    {
+     "visual": "CU backup WhatsApp",
+     "screen": "2. Backup data",
+     "line": "Dua, backup gambar dan WhatsApp.",
+     "seiuwtoa": "U"
+    },
+    {
+     "visual": "CU kotak dan charger atas kaunter",
+     "screen": "3. Kotak & charger",
+     "line": "Tiga, bawa kotak dan charger kalau ada. [SAHKAN: perlu bawa IC?]",
+     "seiuwtoa": "U"
+    },
+    {
+     "visual": "MS Athirah ke kamera",
+     "screen": "Nak masuk 2027 dengan phone baru?",
+     "line": "Sesuai untuk yang dah lama tangguh upgrade dan nak masuk 2027 dengan phone baru.",
+     "seiuwtoa": "W"
+    },
+    {
+     "visual": "Over-shoulder staff check phone dan terang nilai",
+     "screen": "Nilai diterang dulu",
+     "line": "Staff check depan anda dan terangkan nilai sebelum anda setuju. Phone baru warranty 1 tahun.",
+     "seiuwtoa": "T"
+    },
+    {
+     "visual": "Pill promo dan pill \"Hari ni: Kelang Lama buka\"",
+     "screen": "[SAHKAN: promo akhir tahun]",
+     "line": "Promo akhir tahun: [SAHKAN]. Hari ni Rabu, Kelang Lama buka.",
+     "seiuwtoa": "O"
+    },
+    {
+     "visual": "Logo KLIKI, visual WhatsApp, tagline",
+     "screen": "WhatsApp untuk anggaran",
+     "line": "WhatsApp model phone lama untuk anggaran dulu.",
+     "seiuwtoa": "A"
+    }
+   ],
+   "cta": "WhatsApp anggaran trade-in",
+   "note": "",
+   "script": [
+    "Esok dah 31 Disember. Nak trade-in sebelum tahun baru?",
+    "Ramai mai tapi lupa logout akaun, teruih proses jadi lambat.",
+    "Trade-in kat KLIKI, nilai phone lama tolak teruih harga phone baru.",
+    "Sediakan tiga benda. Satu, logout iCloud atau akaun Google.",
+    "Dua, backup gambaq dengan WhatsApp.",
+    "Tiga, bawak kotak dengan charger kalau ada. [SAHKAN: perlu bawa IC?]",
+    "Sesuai untuk hangpa yang dah lama tangguh upgrade, nak masuk 2027 dengan phone baru.",
+    "Staff check depan hangpa, habaq nilai dulu sebelum hangpa setuju. Phone baru warranty setahun.",
+    "Promo hujung tahun: [SAHKAN]. Hari ni Rabu, KLIKI Kelang Lama bukak.",
+    "WhatsApp model phone lama, kami bagi anggaran dulu."
+   ],
+   "ad": {
+    "angle": "Educate (direct response)",
+    "teknik": "FAQ",
+    "talent": "Athirah (hos)",
+    "thumb": "Tiga item atas kaunter: phone, kotak, charger. Teks: \"Bawa 3 benda ni\".",
+    "ctas": [
+     "WhatsApp model phone lama untuk anggaran dulu.",
+     "Tekan WhatsApp, tanya nilai trade-in sebelum datang."
+    ],
+    "shots": [
+     "CU kalendar 30 ke 31",
+     "MS Athirah lupa password",
+     "WS kaunter Kelang Lama",
+     "Screen-record Sign Out dan backup",
+     "CU kotak dan charger",
+     "Over-shoulder staff check phone",
+     "Props: kalendar meja, phone demo, kotak dan charger"
+    ],
+    "primary": "Esok dah 31 Disember.\nNak masuk 2027 dengan phone baru?\n\nTrade-in di KLIKI, nilai phone lama tolak terus harga phone baru.\n\nSebelum datang, sediakan:\n• Logout iCloud atau akaun Google\n• Backup gambar dan WhatsApp\n• Kotak dan charger kalau ada\n\nHari ni Rabu, KLIKI Kelang Lama buka.\n\n[SAHKAN: promo akhir tahun]\n\nKlik link WhatsApp di bawah, hantar model phone lama untuk anggaran.",
+    "headline": "Trade-in sebelum 2027",
+    "pretext": "Nak trade-in phone sebelum tahun baru",
+    "test": "Iklan tarikh tetap: jalan 30 dan 31 Dis sahaja. Guna winner trade-in dari hari 4 sebagai rujukan. Tiada fasa scale sebab tempoh pendek.",
+    "semak": [
+     "Idea: urgency benar (hujung tahun), tiada stok atau tarikh tamat rekaan.",
+     "Skrip & footage: 10 scene, langkah 1 hingga 3 guna screen-record phone demo.",
+     "Host: jelas dan laju di U, setiap langkah satu nafas.",
+     "Editing: checklist tick ikut suara, pill outlet buka, logo dan tagline di akhir."
+    ]
+   }
+  },
+  {
+   "id": "2026-12-31",
+   "name": "Buyback 11 (Trend) PDG - Resolusi 2027",
+   "title": "Resolusi 2027: kosongkan laci",
+   "post": "2026-12-31",
+   "shoot": "2026-12-06",
+   "mix": "Trend",
+   "sub": "Buyback",
+   "outlet": "PDG",
+   "loc": "Pendang",
+   "hooks": [
+    {
+     "mech": "Cerita + gelung terbuka",
+     "say": "Resolusi 2027 saya. Nombor tiga paling senang buat.",
+     "screen": "Resolusi 2027"
+    },
+    {
+     "mech": "Identiti",
+     "say": "Resolusi tahun baru yang anda boleh siap esok.",
+     "screen": "Siap esok"
+    },
+    {
+     "mech": "Soalan",
+     "say": "Apa resolusi 2027 anda?",
+     "screen": "Resolusi anda?"
+    }
+   ],
+   "beats": [
+    {
+     "visual": "Kertas resolusi ditulis tangan",
+     "screen": "1. Minum air lebih · 2. Tidur awal",
+     "line": "Satu, minum air lebih. Dua, tidur awal.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Tick nombor 3",
+     "screen": "3. Kosongkan laci phone lama",
+     "line": "Tiga, kosongkan laci phone lama. Yang ni paling senang.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Kaunter Pendang, logo KLIKI besar",
+     "screen": "Tolak phone, dibayar hari yang sama",
+     "line": "Bawa phone lama ke KLIKI, tolak dan dibayar hari yang sama. Rosak pun boleh, asalkan masih hidup.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Pill 4 outlet",
+     "screen": "SP · AS · Kelang Lama · Pendang",
+     "line": "Semua outlet KLIKI terima.",
+     "seiuwtoa": ""
+    },
+    {
+     "visual": "Bunga api kecil",
+     "screen": "Selamat tahun baru",
+     "line": "Selamat tahun baru dari KLIKI. Komen resolusi anda.",
+     "seiuwtoa": ""
+    }
+   ],
+   "cta": "Soalan komen",
+   "note": "",
+   "script": [
+    "Resolusi 2027 saya. Nombor tiga paling senang nak buat.",
+    "Satu, minum ayaq lebih. Dua, tidoq awai.",
+    "Tiga, kosongkan laci phone lama. Yang ni paling senang.",
+    "Bawak phone lama mai KLIKI, tolak, dibayar hari tu jugak. Rosak pun boleh, asai boleh hidup.",
+    "Semua outlet KLIKI terima.",
+    "Selamat tahun baru dari KLIKI. Komen resolusi hangpa."
+   ],
+   "ad": null
+  }
+ ]
+}

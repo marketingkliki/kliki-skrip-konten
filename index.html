@@ -3,452 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#046ad8">
+<title>Skrip Konten KLIKI</title>
+<meta name="description" content="Jadual shoot, skrip hos dan status konten KLIKI.">
+<meta name="theme-color" content="#0343A6">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Skrip Konten KLIKI</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
-<style>
-/* Layout: header biru KLIKI, KPI, cara guna, sesi rakam, penapis, 31 kad hari (hook pilihan + beat 3 trek) */
-:root{
-  --blue:#046AD8; --navy:#002272; --yellow:#FAD02C; --red:#C60000;
-  --bg:#F3F6FB; --card:#FFFFFF; --fg:#0B1F3A; --muted:#4A5B73; --line:#DCE4F0; --chip:#E8F1FD; --soft:#F3F6FB;
-  --flag-bg:#FFF3C4; --flag-fg:#6B4E00;
-  --display:"Inter Tight",Inter,system-ui,sans-serif; --body:Inter,system-ui,-apple-system,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061833;--card:#0C2447;--fg:#EAF2FF;--muted:#9FB3D1;--line:#1D3A66;--chip:#123566;--soft:#0A1E3D;--flag-bg:#4A3A00;--flag-fg:#FFE38A;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#061833;--card:#0C2447;--fg:#EAF2FF;--muted:#9FB3D1;--line:#1D3A66;--chip:#123566;--soft:#0A1E3D;--flag-bg:#4A3A00;--flag-fg:#FFE38A;color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
-.hero{background:linear-gradient(160deg,#1585F2,#046AD8 50%,#0343A6);color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:2rem;position:relative;overflow:hidden}
-.hero::after{content:"31";position:absolute;right:-10px;bottom:-60px;font:800 220px/1 var(--display);letter-spacing:-10px;color:rgba(255,255,255,.1)}
-.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.pill{display:inline-block;font:800 11px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:var(--yellow);color:var(--navy)}
-h1{font:800 clamp(32px,6vw,52px)/1.05 var(--display);letter-spacing:-1.5px;margin:.6rem 0 .4rem;text-wrap:balance;position:relative;z-index:1}
-.hero p{margin:0;max-width:62ch;opacity:.92;text-wrap:balance;position:relative;z-index:1}
-main{padding-block:1.6rem 3rem;display:grid;gap:1.8rem}
-h2{font:800 22px/1.2 var(--display);letter-spacing:-.5px;margin:0 0 .7rem}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.kbox{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,34,114,.08);min-width:0}
-.kbox h3{font:800 13px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
-.krow{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.krow:first-of-type{border-top:0}
-.krow b{font-weight:600}
-.krow span{color:var(--muted);text-align:right} .krow span strong{color:var(--fg)}
-.kbox ul{margin:0;padding-left:1.1rem;display:grid;gap:4px;font-size:14px}
-.note{font-size:13.5px;color:var(--muted);margin:.7rem 0 0;max-width:78ch}
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.filters button{font:600 13px/1 var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:99px;cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.filters .lbl{font:800 11px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px}
-.list{display:grid;gap:10px}
-details.day{background:var(--card);border-radius:14px;box-shadow:0 4px 14px rgba(0,34,114,.07)}
-details.day summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 14px}
-details.day summary::-webkit-details-marker{display:none}
-.date{text-align:center;border-radius:12px;padding:6px 0;color:#fff;background:linear-gradient(160deg,#0F3FA8,#002272 52%,#000E36)}
-.date b{display:block;font:800 26px/1 var(--display);letter-spacing:-1px}
-.date small{font:700 10px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
-.sum{min-width:0}
-.sum .t{font:800 17px/1.25 var(--display);letter-spacing:-.3px;text-wrap:balance}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tag{font:800 10.5px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:99px;background:var(--chip);color:var(--fg);white-space:nowrap}
-.tag.m-Educational{background:#046AD8;color:#fff}.tag.m-Trend{background:#FAD02C;color:#002272}.tag.m-Review{background:#002272;color:#fff}.tag.m-Promo{background:#C60000;color:#fff}
-.chev{font:800 18px var(--display);color:var(--muted);transition:transform .2s}
-details[open] .chev{transform:rotate(90deg)}
-.body{display:grid;gap:14px;border-top:1px solid var(--line);padding:14px 0 16px;margin:0 14px}
-.lab{font:800 10.5px/1.4 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.hooks{display:grid;gap:8px}
-.hk{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
-.hk.rec{border:2px solid var(--blue);background:var(--soft)}
-.hk .mech{font:800 10px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.hk .say{font:800 16.5px/1.3 var(--display);letter-spacing:-.2px;text-wrap:balance}
-.hk .ost{font-size:13px;color:var(--muted)}
-.rectag{background:var(--yellow);color:var(--navy);border-radius:99px;padding:2px 7px;margin-left:6px}
-.beats{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{font:800 10.5px/1.3 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
-td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-td.n{font:800 13px var(--display);color:var(--blue);width:28px}
-td.v{color:var(--muted);font-size:13.5px;width:30%}
-td.o{font-weight:700;width:25%}
-tr.end td{background:var(--soft)}
-.stat{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
-.stat span{background:var(--soft);border-radius:8px;padding:4px 8px}
-.flag{background:var(--flag-bg);color:var(--flag-fg);border-radius:4px;padding:0 4px;font-weight:600;font-size:.92em}
-.copy{justify-self:start;font:700 13px/1 var(--body);border:0;background:var(--blue);color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer}
-.copy:focus-visible,.filters button:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.foot{font-size:13px;color:var(--muted)}
-.gh{font:800 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:10px 2px 0}
-.sl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--navy);color:#fff;font:800 12px var(--display)}
-.ad{border:2px dashed var(--red);border-radius:14px;padding:14px;display:grid;gap:12px;font-size:14px}
-.adhead{display:flex;flex-wrap:wrap;gap:6px}
-.adgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.adgrid>div{min-width:0}
-.ad ul{margin:0;padding-left:1.1rem;display:grid;gap:3px}
-.pt{white-space:pre-wrap;font:14px/1.55 var(--body);background:var(--soft);border-radius:10px;padding:10px 12px;margin:0}
-.copy.alt{background:var(--red)}
-.full{background:var(--soft);border-left:4px solid var(--yellow);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
-.full p{margin:0;font-size:16.5px;line-height:1.6;max-width:62ch}
-.full .copy{margin-top:6px}
-
-@media (max-width:560px){
-  details.day summary{grid-template-columns:52px 1fr auto;gap:10px}.date b{font-size:22px}
-  table,thead,tbody,tr,td{display:block;width:auto!important}
-  thead{display:none}
-  tr{border-bottom:1px solid var(--line);padding:8px 0}
-  td{border:0;padding:2px 0}
-  td.n{display:inline-block}
-  td.v::before{content:"Visual: ";font-weight:700}
-  td.o::before{content:"Teks skrin: ";font-weight:700;color:var(--muted)}
-  tr.end{background:var(--soft);border-radius:8px;padding:8px}
-  tr.end td{background:none}
-}
-@media (prefers-reduced-motion:reduce){.chev{transition:none}}
-
-.prog{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.prog .bar{flex:1 1 220px;height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
-.prog .bar i{display:block;height:100%}
-.prog .bar .b1{background:#FAD02C}.prog .bar .b2{background:#1F9D55}
-.prog .num{font:800 15px var(--display)}
-.sync{font-size:12.5px;color:var(--muted)}
-.st{font:800 10.5px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:99px;white-space:nowrap}
-.st-belum{background:var(--chip);color:var(--muted)}.st-shoot{background:#FAD02C;color:#002272}.st-settle{background:#1F9D55;color:#fff}
-.sbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sbtn{font:700 14px/1 var(--body);border:2px solid var(--line);background:var(--card);color:var(--fg);padding:11px 14px;border-radius:12px;cursor:pointer}
-.sbtn[data-on="1"].s-shoot{background:#FAD02C;border-color:#FAD02C;color:#002272}
-.sbtn[data-on="1"].s-settle{background:#1F9D55;border-color:#1F9D55;color:#fff}
-.sbtn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.smeta{font-size:12.5px;color:var(--muted)}
-.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.who input{font:15px var(--body);padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-width:0;width:200px}
-details.day.is-settle{opacity:.72}
-
-.today{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 6px 18px rgba(0,34,114,.1);border-top:5px solid var(--yellow);display:grid;gap:10px}
-.today h2{margin:0}
-.tcard{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.tcard:first-of-type{border-top:0}
-.tcard .tn{font:800 16px/1.3 var(--display);text-wrap:balance}
-.tcard .tm{font-size:13px;color:var(--muted)}
-.tbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.go{font:700 13.5px/1 var(--body);border:0;border-radius:10px;padding:11px 13px;cursor:pointer;background:var(--blue);color:#fff}
-.go.ghost{background:var(--chip);color:var(--fg)}
-.late{color:#C60000;font-weight:700}
-#rec{position:fixed;inset:0;z-index:50;background:#000814;color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px))}
-#rec .rh{display:flex;justify-content:space-between;gap:10px;align-items:center;font:700 13px var(--body);color:#9FB3D1}
-#rec .rh b{color:#fff;font:800 15px var(--display)}
-#rec .rb{overflow-y:auto;padding:18px 0;display:grid;gap:22px;align-content:start}
-#rec .rb p{margin:0;font:600 clamp(24px,6.2vw,40px)/1.4 var(--body);color:#5C6F8C;transition:color .2s}
-#rec .rb p.cur{color:#fff}
-#rec .rb p.cur::before{content:"▶ ";color:#FAD02C}
-#rec .rb .flag{background:#4A3A00;color:#FFE38A}
-#rec .rf{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
-#rec .rf button{font:800 16px/1 var(--body);border:0;border-radius:12px;padding:16px 18px;cursor:pointer;background:#16294A;color:#fff;flex:1 1 auto}
-#rec .rf .nx{background:#046AD8}
-#rec .rf .dn{background:#1F9D55}
-#rec .rsz{display:flex;gap:6px}
-#rec .rsz button{font:800 14px var(--body);background:#16294A;color:#fff;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
-</style>
-
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}*{-webkit-tap-highlight-color:transparent}</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <span class="pill">Talking Head · Disember 2026 · versi 2</span>
-  <h1>31 hari, 31 skrip untuk hos</h1>
-  <p>Setiap hari ada 3 pilihan hook, beat 3 trek (visual, teks skrin, dialog) dan penutup yang patah balik ke frame pertama. 6 hari Promo ditulis ikut formula SEIUWTOA dan siap untuk iklan Meta.</p>
-</div></header>
-
-<div class="wrap"><main>
-  <section class="today" id="today"><h2 id="tdh">Shoot hari ni</h2><div id="tdl"></div></section>
-
-  <section>
-    <h2>Target vs plan</h2>
-    <div class="grid3" id="kpi"></div>
-    <p class="note">Target Strategic sebulan ialah 25. Plan ni ada 31 video, sehari satu, jadi setiap kategori lepas target dengan nisbah yang sama. 25 POV Customer dibuat berasingan dari kaunter. Teks <span class="flag">[PERLU SAHKAN]</span> perlu diisi dengan outlet sebelum rakam: harga, promo, stok dan data sebenar.</p>
-  </section>
-
-  <section>
-    <h2>Cara hos guna skrip ni</h2>
-    <div class="grid3">
-      <div class="kbox"><h3>Hafal peta, bukan ayat</h3><ul><li>Hafal hook dan ayat terakhir bulat-bulat.</li><li>Beat di tengah cakap ikut gaya sendiri, asal isi sama.</li><li>Fakta (harga, warranty, tempoh) jangan ubah.</li></ul></div>
-      <div class="kbox"><h3>3 saat pertama</h3><ul><li>Terus cakap hook, tiada "assalamualaikum semua" atau tarik nafas dulu.</li><li>Tenaga lebih sikit dari biasa, sebab kamera buat suara nampak mendatar.</li><li>Cakap pada seorang orang di belakang lensa.</li></ul></div>
-      <div class="kbox"><h3>Retake</h3><ul><li>Ulang ikut beat, bukan satu video dari awal.</li><li>Tepuk tangan antara take supaya senang editor cari.</li><li>Satu ayat gagal 3 kali, maksudnya ayat tu yang salah. Ubah ayat.</li></ul></div>
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="brand" href="#hari-ni" aria-label="Skrip Konten KLIKI, ke Hari ni">
+      <span class="logo"><img src="icons/logo-white.png" alt=""></span>
+      <span class="brand-t"><b>Skrip Konten</b><small>KLIKI Marketing</small></span>
+    </a>
+    <div class="bar-r">
+      <label class="month"><span class="sr">Bulan</span><select id="month" aria-label="Pilih bulan"></select></label>
+      <span class="sync" id="sync" title="Status sync" aria-live="polite"><i></i><span id="syncT">Memuat</span></span>
+      <button class="me" id="me" type="button" aria-label="Tukar nama"><span id="meI">?</span></button>
     </div>
-    <p class="note">Setiap hari ada skrip penuh dalam loghat Kedah (hangpa) untuk hos baca terus masa rekod. Teks skrin, iklan dan caption kekal BM santai. Panjang ikut jenis: trend dan skit 20 hingga 35 saat, promo 30 hingga 45 saat, educational 40 hingga 60 saat. Review yang ada [data sebenar] jadi lebih panjang bila diisi. Teks skrin boleh bawa cerita walaupun video ditonton tanpa bunyi, dan setiap beat ada tukar visual dalam 2 hingga 4 saat.</p>
-  </section>
+  </div>
+  <nav class="tabs" aria-label="Bahagian">
+    <a href="#hari-ni" data-v="hari-ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><circle cx="12" cy="14.5" r="2"/></svg><span>Hari ni</span></a>
+    <a href="#kalendar" data-v="kalendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Kalendar</span></a>
+    <a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></a>
+    <a href="#panduan" data-v="panduan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 17h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></svg><span>Panduan</span></a>
+  </nav>
+</header>
 
-  <section>
-    <h2>Sesi rakam</h2>
-    <div class="grid3" id="sesi"></div>
-    <p class="note">Hos cuti hari Rabu, jadi tiada shoot hari Rabu. Hari turun padang ada 3 video, dan beberapa hari di base ada 2 video. Tarikh shoot sama dengan due date task ClickUp (list CONTENT PIPELINE). Satu sesi tak lebih 90 minit. Rakam skrip paling susah dulu masa tenaga masih ada, dan tukar baju atau top antara skrip supaya video tak nampak dirakam hari yang sama. SP, AS dan Pendang tutup hari Rabu; Kelang Lama buka setiap hari.</p>
-  </section>
-
-  <section>
-    <h2>Progress shoot</h2>
-    <div class="prog"><span class="num" id="pnum">0 / 31</span><div class="bar"><i class="b2" id="pb2"></i><i class="b1" id="pb1"></i></div></div>
-    <p class="note" id="psum"></p>
-    <div class="who" style="margin-top:10px"><label for="nama" class="lab" style="margin:0">Nama anda</label><input id="nama" placeholder="contoh: Athirah" autocomplete="name"><span class="sync" id="sync"></span></div>
-  </section>
-
-  <section>
-    <h2>Kalendar skrip</h2>
-    <p class="note" style="margin:0 0 10px">Disusun ikut tarikh shoot, sama dengan due date task ClickUp. Nama kad sama dengan nama task.</p>
-    <div class="filters" id="fMix"><span class="lbl">Mix</span></div>
-    <div class="filters" id="fSub" style="margin-top:8px"><span class="lbl">Subjek</span></div>
-    <div class="filters" id="fSt" style="margin-top:8px"><span class="lbl">Status</span></div>
-    <div class="list" id="list" style="margin-top:14px"></div>
-  </section>
-
-  <p class="foot">Gaya edit: cstyle (default). Skrip dalam BM santai, guna "anda" atau tanpa kata ganti. Pendang tiada repair, jadi topik repair dirakam di SP, AS atau Kelang Lama. Semua fakta servis ikut KLIKI Brand Kit v1.1.</p>
-</main></div>
+<main class="wrap" id="main">
+  <section class="view" id="v-hari-ni" hidden></section>
+  <section class="view" id="v-kalendar" hidden></section>
+  <section class="view" id="v-progress" hidden></section>
+  <section class="view" id="v-panduan" hidden></section>
+</main>
 
 <div id="rec" hidden role="dialog" aria-modal="true" aria-label="Mod rakam">
-  <div class="rh"><div><b id="rt"></b><div id="rl"></div></div><div class="rsz"><button type="button" id="rsm" aria-label="Kecilkan tulisan">A−</button><button type="button" id="rbg" aria-label="Besarkan tulisan">A+</button><button type="button" id="rx">Tutup</button></div></div>
+  <div class="rh"><div class="rh-t"><b id="rt"></b><span id="rl"></span></div><div class="rsz"><button type="button" id="rsm" aria-label="Kecilkan tulisan">A−</button><button type="button" id="rbg" aria-label="Besarkan tulisan">A+</button><button type="button" id="rx">Tutup</button></div></div>
   <div class="rb" id="rb"></div>
   <div class="rf"><button type="button" id="rp">‹ Sebelum</button><button type="button" class="nx" id="rn">Seterusnya ›</button><button type="button" class="dn" id="rd">Dah shoot</button></div>
 </div>
-<script>
-const K={"1": ["Hangpa nak tolak phone lama? Tunggu sat. Ada tiga benda kena buat dulu, dan nombor dua tu ramai sangat lupa.", "Satu, backup. Gambaq, video, contact, semua. WhatsApp kena backup asing: masuk WhatsApp, Settings, Chats, Chat backup. iPhone simpan dalam iCloud, Android simpan dalam Google Drive. Bila phone dah tukar tangan, data tu tak boleh ambik balik dah.", "Dua, yang ramai lupa: logout akaun. iPhone, tutup Find My dan sign out iCloud. Android, buang akaun Google. Kalau tak buat, phone tu terkunci, proses pun tersangkut, hangpa kena balik rumah cari password.", "Tiga, kosong dan lengkapkan. Keluaq SIM card dengan memory card. Kotak dengan charger kalau ada lagi, bawak sekali. Senang kami nak nilai.", "Dah siap tiga benda ni, mai KLIKI. Staff check depan hangpa, bagi nilai, dibayar hari tu jugak.", "Nak tau anggaran harga dulu? WhatsApp model phone hangpa. Nombor dua tu, jangan lupa noh."], "2": ["[Expectation] Phone jatuh. Takpa kot. Tengok, calaq pun takdak.", "[Reality] Eh. Eh, awat ni?", "Kaca nampak elok, tapi LCD kat dalam tu mungkin dah rosak. Ramai tak tau.", "Kalau lepas jatuh skrin dok berkelip ka, touch lari ka, bawak mai KLIKI. Tukar LCD siap hari tu jugak.", "WhatsApp dulu nak tau harga. Lain kali phone jatuh, jangan dok kata takpa ja."], "3": ["Saya nak bukak battery health iPhone terpakai ni depan hangpa. Jom tengok berapa.", "Ni [MODEL] terpakai dari rak KLIKI. Tengok luaq dulu: bucu, skrin, belakang. [KEADAAN SEBENAR].", "Battery health dia [% SEBENAR]. Untuk phone terpakai, [REAKSI JUJUR].", "Lepas tu saya test benda yang orang selalu lupa: Face ID, speaker, mic, dengan port cas. Semua [HASIL TEST].", "Kamera pulak, saya snap teruih dalam kedai. Ni hasil dia.", "Phone ni sesuai untuk [ISI IKUT MODEL].", "iPhone terpakai kat KLIKI ada warranty sebulan, dan hangpa boleh test sendiri sebelum bayaq. Harga [PERLU SAHKAN], WhatsApp kami nak check stok."], "4": ["Lagi 27 hari ja 2026 nak habih. Phone hangpa masih yang sama, lembab, bateri tak tahan?", "Nak ambik gambaq family masa cuti pun tersangkut.", "Trade-in kat KLIKI. Bawak phone lama, kami nilai, teruih tolak harga phone baru.", "Phone rosak pun boleh, asai boleh hidup lagi.", "Ni untuk hangpa yang phone dah lembab, tapi tak tau nak buat apa dengan phone lama tu.", "Staff check depan hangpa, habaq nilai dulu. Phone baru ada warranty setahun.", "Bulan ni ada [SAHKAN: promo Disember].", "WhatsApp model phone lama hangpa, kami bagi anggaran dulu."], "5": ["Cas penuh pagi, tengah hari dah tinggai separuh? Tu tanda pertama. Yang keempat paling bahaya.", "Satu, cas penuh pagi, tengah hari dah separuh, padahal guna macam biasa ja.", "Dua, phone mati sendiri, padahal bateri ada lagi 20, 30 peratus.", "Tiga, panas masa cas, atau masa guna biasa ja, bukan masa main game.", "Empat, belakang phone terangkat, skrin macam kena tolak. Ni bateri kembung. Dia boleh tolak skrin sampai retak, dan bateri kembung ada risiko terbakaq. Yang ni jangan tunggu dah.", "Nak tau pasti? iPhone, masuk Settings, Battery, Battery Health. Kalau bawah 80 peratus, Apple sendiri sarankan tukar. Android, tengok dalam Settings bahagian bateri, ikut model.", "Tukar bateri kat KLIKI lebih kurang 30 minit, harga dari RM99, ada warranty.", "Phone hangpa ada tanda nombor berapa? Komen kat bawah."], "6": ["Phone rosak boleh jual ka? Boleh, tapi ada satu syarat.", "Skrin retak, bateri lemah, kamera kabuq, butang tak jalan. KLIKI ambik lagi.", "Syarat dia satu ja: phone tu masih boleh hidup.", "Kalau dah mati teruih, langsung tak boleh on, yang tu kami tak ambik.", "Nilai dia ikut model dengan berapa teruk rosak. Skrin retak sikit lain nilai, skrin hitam lain nilai. Tu pasai kami kena tengok dulu baru boleh habaq harga.", "Sebelum mai, logout akaun dulu, iCloud ka Google ka, supaya proses tak tersangkut.", "Lepas check, kami bagi nilai, dibayar hari tu jugak. KLIKI Pendang pun terima.", "Ambik gambaq phone tu, WhatsApp kami untuk anggaran. Satu syarat ja, ingat noh."], "7": ["Tell me you're Malaysian without telling me.", "Ni phone 2019. Ni phone abang. Ni... tak tau phone sapa.", "Semua rumah ada laci lagu ni, kan?", "Phone dalam laci ni boleh jadi duit. KLIKI terima tolak phone, rosak pun boleh asai boleh hidup lagi.", "Dibayar hari tu jugak.", "Komen, phone paling lama yang hangpa dok simpan lagi."], "8": ["Ni apa jadi kat phone hangpa lepas serah kat kaunter repair.", "Mula-mula technician check, habaq masalah dia. Belum bukak apa pun lagi.", "Customer setuju harga, baru kami bukak.", "Pasang skrin baru, test touch, warna, Face ID ka fingerprint.", "Customer test sendiri dulu, baru bayaq.", "Tukar LCD siap hari tu jugak, warranty sebulan sampai tiga bulan ikut jenis repair. WhatsApp kami untuk sebut harga."], "9": ["Iklan phone online, yang mai semua tanya 'last berapa'.", "Jual sendiri: kena ambik gambaq, tulis iklan, balas mesej, tunggu, tawar-menawar. Ada yang janji nak mai, last-last hilang. Ada yang nak jumpa kat tempat sunyi. Ada yang hantar resit bayaran yang hangpa tak pasti betul ka dak.", "Trade-in kat KLIKI: bawak phone, kami check depan hangpa, nilai teruih tolak harga phone baru. Phone rosak pun boleh, asai boleh hidup.", "Tak payah jumpa orang asing, tak payah tunggu berminggu, tak payah risau kena tipu.", "Kalau hangpa ada masa dengan sabaq, jual sendiri pun takpa. Kalau nak settle hari ni dan nak selamat, trade-in.", "WhatsApp model phone hangpa, kami bagi anggaran dulu. Tak payah dah jawab 'last berapa'."], "10": ["Nak jual phone lama ja, tak mau tukar phone? Boleh.", "Hujung tahun ni cuti, sekolah, tahun baru. Phone dalam laci tu, lagi lama simpan, lagi kurang nilai dia.", "Tolak phone kat KLIKI. Jual teruih, dapat duit.", "Kami check model dengan keadaan, bagi nilai, dibayar hari tu jugak. Rosak pun boleh, asai boleh hidup.", "Sesuai untuk phone simpanan, phone lama family yang dah tak guna, atau hangpa yang baru dapat phone baru.", "Semakan buat depan hangpa, nilai kami habaq dulu sebelum jual.", "Bulan ni ada [SAHKAN: promo Disember].", "WhatsApp gambaq dengan model phone, kami bagi anggaran dulu."], "11": ["Phone masuk ayaq, teruih tanam dalam beras? Tunggu sat.", "Satu, jangan cas. Ayaq dengan arus elektrik boleh rosakkan board.", "Dua, jangan harap beras sampai berhari-hari. Beras cuma kering kat luaq, ayaq dalam phone tu ada lagi, dan karat makin lama makin teruk.", "Tiga, jangan dok cuba on banyak kali. Jangan goncang kuat-kuat, dan jangan guna hair dryer panas, haba boleh rosakkan part dalam.", "Buat lagu ni: matikan, keluaq SIM tray, lap luaq, letak phone menegak, pastu bawak pi kedai repair cepat-cepat. Lagi cepat, lagi tinggi peluang selamat.", "Satu lagi: phone yang kata kalis ayaq pun tak kalis selama-lamanya. Lama-lama seal dia lemah, lagi-lagi kalau pernah jatuh atau pernah repair.", "Tempoh repair masuk ayaq ikut kerosakan, jadi WhatsApp KLIKI dulu. Save video ni sebelum hangpa pi cari beras."], "12": ["POV: 12.12, hangpa checkout phone pasai murah.", "Murahnya!", "[Hari ke-5, tunggu parcel, tiada dialog]", "Eh, warna lain pulak.", "Beli online tak salah. Tapi phone ni barang mahai, pegang dengan test dulu. Kat KLIKI boleh test dulu sebelum bayaq.", "Phone baru warranty setahun. Bayaq tunai, debit, kredit, DuitNow atau e-wallet.", "Sebelum tekan checkout, mai test dulu."], "13": ["Sebelum jual iPhone, tekan empat benda ni.", "iPhone: Settings, tekan nama hangpa, scroll bawah, Sign Out, masukkan password Apple ID. Pastikan Find My dah tutup.", "Android: Settings, Accounts, pilih akaun Google, Remove account. Kalau Samsung, buang akaun Samsung sekali.", "Sebelum tu jangan lupa backup WhatsApp dengan gambaq. Lepas logout, buat reset kilang.", "Nak tau dah bersih ka belum? Lepas reset, phone tu tak tanya akaun lama hangpa langsung. Kalau dia tanya password lama, maksudnya akaun belum keluaq.", "Data hangpa selamat, phone pun tak terkunci untuk orang baru.", "Tak reti? Bawak mai KLIKI, staff tunjuk. Tolak phone dibayar hari tu jugak."], "14": ["Saya nak tolak phone saya sendiri kat KLIKI. Timer mula la ni.", "Ni phone saya, [MODEL], dah [UMUR] tahun.", "Staff check skrin, bateri, kamera dengan butang.", "Dia bagi harga [NILAI SEBENAR].", "Setuju, dibayar hari tu jugak. Proses kat kaunter ambik masa [MASA SEBENAR].", "[REAKSI JUJUR]. Hangpa nak cuba? WhatsApp dulu untuk anggaran."], "15": ["Kedai repair bukak phone hangpa tanpa habaq harga dulu? Red flag.", "Red flag: bukak phone dulu, harga habaq kemudian.", "Green flag: check, terangkan, bagi harga, baru buat.", "Red flag: takdak warranty.", "Green flag: ada warranty. Kat KLIKI sebulan sampai tiga bulan ikut jenis repair.", "Red flag: janji semua siap 10 minit.", "Green flag: jujur pasai masa. LCD dengan bateri siap hari tu jugak, yang lain ikut kerosakan.", "Hangpa pernah jumpa red flag apa? Komen."], "16": ["'Retak sikit ja, guna ja la.' Ayat ni selalu habih dengan kena tukar LCD.", "Tapi check dulu: yang retak tu skrin ka, screen protector ja? Sapu jari atas retak tu. Kalau terasa retak kat lapisan atas dan bucu protector terangkat, tukar protector ja, murah.", "Kalau skrin betul-betul retak, ni yang jadi. Retak kecik boleh merebak, lagi-lagi bila phone panas atau tertekan dalam poket.", "Serpih kaca boleh luka jari.", "Ayaq dengan habuk lagi senang masuk ikut retak tu.", "Kalau dah sampai LCD, touch jadi gila, skrin jadi hitam, dan masa tu kos lagi tinggi.", "Lagi awai tukar, lagi kurang risiko. Tukar LCD kat KLIKI siap hari tu jugak. WhatsApp model phone hangpa nak tau harga."], "17": ["GPS tengah jalan, bateri tinggai 5%.", "Tak tau simpang mana, nak call family pun tak boleh.", "Sebelum balik kampung, tukar bateri kat KLIKI.", "Lebih kurang 30 minit, siap hari tu jugak. Bateri dari RM99.", "Untuk phone hangpa yang cas pagi, petang dah habih, atau cepat panas.", "Technician check dulu, habaq harga sebelum buat. Ada warranty.", "Minum kopi sat, phone dah siap. [SAHKAN: promo bateri kalau ada]", "WhatsApp KLIKI nak tau harga ikut model phone hangpa."], "18": ["Lima benda saya check sebelum beli iPhone terpakai. Nombor tiga paling penting.", "Satu, battery health. Settings, Battery, Battery Health. Lagi tinggi, lagi baik.", "Dua, Face ID ka Touch ID. Daftar muka atau jari hangpa sendiri, test betul-betul jalan.", "Tiga, paling penting: takdak akaun iCloud orang lain. Masuk Settings, tengok kat atas ada nama orang lain ka dak. Kalau ada, phone tu boleh terkunci dan hangpa tak boleh guna.", "Empat, skrin dengan part. Sapu touch sampai ke bucu. Lepas tu masuk Settings, General, About. Kalau ada part yang bukan asli, iPhone baru-baru ni akan tunjuk kat situ.", "Lima, warranty. iPhone terpakai kat KLIKI ada warranty sebulan.", "Mai test sendiri sebelum bayaq. Beli kat KLIKI, kami tolong pindah data."], "19": ["Kemas rumah hujung tahun, pastu jumpa kotak ni.", "[Bunyi kemas, tiada dialog]", "Phone ni dah [UMUR] tahun saya tak usik.", "Sebelum buang atau biaq berhabuk, bawak mai KLIKI.", "Rosak pun boleh, asai boleh hidup lagi. Dibayar hari tu jugak, KLIKI Pendang pun terima.", "Tag member yang ada kotak lagu ni."], "20": ["Masuk dengan phone ni. Keluaq dengan phone ni.", "Ni phone lama: [MODEL].", "Staff check, bagi nilai trade-in [NILAI SEBENAR].", "Pilih phone baru, nilai tadi tolak teruih.", "Pindah data sekali, pasai beli kat KLIKI.", "Bawak balik dengan warranty.", "[REAKSI HOS]. WhatsApp kami untuk anggaran trade-in phone hangpa."], "21": ["Phone panas ni biasa ka, dah rosak? Ni cara nak beza.", "Biasa: panas sikit masa main game lama, video call lama, atau cas laju. Rehat sat, okay la.", "Cuba dulu: tutup app belakang, kosongkan storan, update software. Jangan cas sambil main game, dan jangan tinggai phone dalam kereta panas atau bawah bantal.", "Serius: panas padahal tak buat apa pun, mati sendiri, bateri jatuh mendadak, atau belakang terangkat.", "Yang ni mungkin bateri atau board. Jangan tunggu, lagi lama lagi teruk.", "Bawak mai KLIKI, technician check dan habaq dulu apa masalah dia. WhatsApp kalau nak tanya."], "22": ["Kasut, beg, buku, yuran. Sekolah nak bukak, belanja bertimbun.", "Kira punya kira, bajet tak cukup jugak.", "Rupanya phone lama dalam laci boleh tolak kat KLIKI.", "Kami check model dengan keadaan, bagi nilai, dibayar hari tu jugak. Rosak pun boleh, asai boleh hidup.", "Sesuai untuk mak ayah yang ada phone lama tak guna kat rumah.", "Semakan buat depan hangpa, nilai kami habaq dulu sebelum jual.", "[SAHKAN: promo Disember]. KLIKI Kelang Lama bukak hari-hari.", "WhatsApp model phone, kami bagi anggaran dulu."], "23": ["Kalau phone hangpa ada dua daripada empat tanda ni, dah sampai masa upgrade.", "Satu, storan selalu penuh walaupun dah padam gambaq dengan app. Phone jadi lambat, nak ambik gambaq pun kena padam benda lain dulu.", "Dua, app penting dah tak boleh update. Bila sistem dah tak disokong, app bank atau app kerja boleh berhenti jalan.", "Tiga, kos repair dah dekat sama dengan nilai phone. Bayaq mahal untuk phone lama, baik tambah sikit dapat yang baru.", "Empat, kamera dah tak cukup untuk kerja atau bisnes. Gambaq produk kabuq, video goyang.", "Kalau ada dua, jangan buang phone tu. Trade-in kat KLIKI, phone lama dinilai dan tolak teruih harga phone baru. Rosak pun boleh, asai boleh hidup.", "WhatsApp model phone hangpa, kami bagi anggaran dulu."], "24": ["Lima soalan ni kami dengar hari-hari kat kaunter repair.", "Berapa lama siap? Tukar LCD dengan bateri siap hari tu jugak. Repair lain ikut kerosakan.", "Ada warranty ka? Ada, sebulan sampai tiga bulan ikut jenis repair.", "Boleh tau harga dulu? Boleh, WhatsApp model dengan masalah.", "Data hilang ka? [JAWAPAN TECHNICIAN, PERLU SAHKAN].", "Bayaq guna apa? Tunai, debit, kredit, DuitNow, e-wallet.", "Ada soalan lain? Tulis kat komen, kami jawab dalam video lepas ni."], "25": ["Mak ayah hangpa masih tunggu lama nak bukak WhatsApp?", "Nak tengok gambaq cucu pun tersangkut.", "Hujung tahun ni, hadiahkan phone dari KLIKI. Ada phone baru dengan terpakai, iPhone dengan Android.", "Beli kat KLIKI, kami tolong pindah gambaq dengan WhatsApp dari phone lama.", "Sesuai untuk mak ayah yang nak WhatsApp, video call, tengok gambaq dengan senang.", "Phone baru warranty setahun. Bayaq tunai, debit, kredit, DuitNow atau e-wallet.", "Bulan ni ada [SAHKAN: promo phone Disember].", "WhatsApp KLIKI, habaq bajet hangpa, staff cadangkan phone yang sesuai."], "26": ["Dua phone model sama, harga tolak lain. Awat?", "Satu, keadaan luaq. Calaq halus lain, retak lain, kemek lain. Lagi elok, lagi tinggi nilai.", "Dua, battery health. Bateri yang dah lemah kena tukar, jadi nilai turun sikit.", "Tiga, semua fungsi jalan ka dak: kamera, speaker, mic, Face ID. Satu tak jalan pun dah bagi kesan.", "Empat, storan. 128GB dengan 256GB lain harga, walaupun model sama.", "Lima, kotak dengan aksesori lengkap ka dak.", "Tu pasai kami kena tengok phone tu dulu baru boleh habaq harga tepat.", "Nak tau nilai phone hangpa? WhatsApp gambaq dengan model, kami bagi anggaran dulu."], "27": ["Mai lagu ni. Balik lagu ni.", "Phone satu: [MASALAH SEBENAR]. La ni [HASIL].", "Phone dua: [MASALAH]. La ni [HASIL].", "Phone tiga: [MASALAH]. La ni [HASIL].", "Semua repair ada warranty, sebulan sampai tiga bulan ikut jenis.", "Mana paling teruk? Komen 1, 2 atau 3. Phone hangpa pun ada masalah? WhatsApp KLIKI."], "28": ["Ni phone yang paling ramai tolak kat KLIKI tahun ni. Nombor satu mungkin dalam poket hangpa.", "Nombor tiga: [MODEL].", "Nombor dua: [MODEL].", "Nombor satu: [MODEL]. Ramai tolak pasai [SEBAB].", "Phone hangpa ada dalam senarai ka? Komen.", "Nak tolak jugak? WhatsApp untuk anggaran, dibayar hari tu jugak."], "29": ["KLIKI Wrapped 2026. Ni tahun kami dalam nombor.", "Phone paling banyak kena trade-in: [DATA].", "Upgrade paling popular: dari [DATA] ke [DATA].", "Customer yang upgrade tahun ni: [DATA].", "Outlet paling sibuk: [DATA].", "Terima kasih semua yang percaya KLIKI tahun ni. Tahun depan giliran hangpa pulak upgrade? WhatsApp kami untuk anggaran."], "30": ["Esok dah 31 Disember. Nak trade-in sebelum tahun baru?", "Ramai mai tapi lupa logout akaun, teruih proses jadi lambat.", "Trade-in kat KLIKI, nilai phone lama tolak teruih harga phone baru.", "Sediakan tiga benda. Satu, logout iCloud atau akaun Google.", "Dua, backup gambaq dengan WhatsApp.", "Tiga, bawak kotak dengan charger kalau ada. [SAHKAN: perlu bawa IC?]", "Sesuai untuk hangpa yang dah lama tangguh upgrade, nak masuk 2027 dengan phone baru.", "Staff check depan hangpa, habaq nilai dulu sebelum hangpa setuju. Phone baru warranty setahun.", "Promo hujung tahun: [SAHKAN]. Hari ni Rabu, KLIKI Kelang Lama bukak.", "WhatsApp model phone lama, kami bagi anggaran dulu."], "31": ["Resolusi 2027 saya. Nombor tiga paling senang nak buat.", "Satu, minum ayaq lebih. Dua, tidoq awai.", "Tiga, kosongkan laci phone lama. Yang ni paling senang.", "Bawak phone lama mai KLIKI, tolak, dibayar hari tu jugak. Rosak pun boleh, asai boleh hidup.", "Semua outlet KLIKI terima.", "Selamat tahun baru dari KLIKI. Komen resolusi hangpa."]};
-const SH={"1": 1, "2": 1, "3": 3, "4": 4, "5": 4, "6": 6, "7": 7, "8": 5, "9": 8, "10": 10, "11": 11, "12": 11, "13": 13, "14": 5, "15": 15, "16": 15, "17": 17, "18": 18, "19": 6, "20": 20, "21": 5, "22": 12, "23": 22, "24": 24, "25": 12, "26": 26, "27": 27, "28": 28, "29": 29, "30": 12, "31": 6};
-const NM=["Buyback 1 (Edu) - 3 Benda Sebelum Tolak Phone", "Repair 1 (Trend) - Expectation vs Reality Phone Jatuh", "Phone 1 (Review) - Review iPhone Terpakai", "Trade-in 1 (Promo) - Upgrade Sebelum 2026 Habis", "Repair 2 (Edu) - 4 Tanda Bateri Kena Tukar", "Buyback 2 (Edu) PDG - Phone Rosak Boleh Tolak", "Buyback 3 (Trend) - Laci Phone Lama", "Repair 3 (Review) AOR - Proses Tukar Skrin", "Trade-in 2 (Edu) - Jual Online vs Trade-in", "Buyback 4 (Promo) - Nak Jual Bukan Upgrade", "Repair 4 (Edu) - Phone Masuk Air", "Phone 2 (Trend) - POV Checkout 12.12", "Buyback 5 (Edu) - Cara Logout iCloud dan Google", "Buyback 6 (Review) AOR - Hos Tolak Phone Sendiri", "Repair 5 (Trend) - Red Flag Kedai Repair", "Repair 6 (Edu) - Skrin Retak Sikit", "Repair 7 (Promo) - Tukar Bateri Sebelum Balik Kampung", "Phone 3 (Edu) - 5 Check iPhone Terpakai", "Buyback 7 (Trend) PDG - Kemas Rumah Jumpa Phone Lama", "Trade-in 3 (Review) - Ikut Satu Trade-in", "Repair 8 (Edu) AOR - Phone Panas Biasa atau Rosak", "Buyback 8 (Promo) KUL - Duit Sekolah dari Phone Lama", "Trade-in 4 (Edu) - 4 Tanda Masa Upgrade", "Repair 9 (Edu) - 5 Soalan Repair", "Phone 4 (Promo) KUL - Phone untuk Mak Ayah", "Buyback 9 (Edu) - Kenapa Nilai Tolak Lain-lain", "Repair 10 (Review) - Before After Repair", "Buyback 10 (Review) - Top 3 Phone Ditolak 2026", "Trade-in 5 (Trend) - KLIKI Wrapped 2026", "Trade-in 6 (Promo) KUL - Trade-in Sebelum Tahun Baru", "Buyback 11 (Trend) PDG - Resolusi 2027"];
-const HR=["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"];
-const sh=x=>SH[x.d];
-const API_URL = 'https://script.google.com/macros/s/AKfycbxGhyCTIte0KxPnYCBfskkn2DWlJLWiXy7JGgo5F3j9G88vgaLjALqEioWr3l_F3s37/exec'; // tampal URL Web App Apps Script (/exec) di sini
-const SL={belum:"Belum shoot",shoot:"Dah shoot",settle:"Dah settle"};
-let ST={};
-const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const stOf=d=>(ST[d]&&ST[d].s)||"belum";
-const fmtT=t=>{if(!t)return"";const x=new Date(t);return x.toLocaleDateString("ms-MY",{day:"numeric",month:"short"})+" "+x.toLocaleTimeString("ms-MY",{hour:"2-digit",minute:"2-digit"})};
-function setSync(m){const el=document.getElementById("sync");if(el)el.textContent=m}
-async function loadST(){
-  if(!API_URL){try{ST=JSON.parse(LS("kskST")||"{}")}catch(e){ST={}};setSync("Status disimpan dalam phone ni sahaja (API belum disambung).");return}
-  try{const r=await fetch(API_URL+"?t="+Date.now(),{redirect:"follow"});const j=await r.json();if(j.ok){ST=j.data||{};LSS("kskST",JSON.stringify(ST));setSync("Dikemas kini "+fmtT(new Date()))}else throw new Error(j.error)}
-  catch(e){try{ST=JSON.parse(LS("kskST")||"{}")}catch(_){ST={}};setSync("Tak dapat sambung. Tunjuk status terakhir.")}
-}
-async function saveST(d,s){
-  const by=(document.getElementById("nama").value||"").trim();
-  ST[d]={s,t:new Date().toISOString(),by};LSS("kskST",JSON.stringify(ST));render();
-  if(!API_URL)return;
-  setSync("Menyimpan…");
-  try{const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({d,s,by,title:NM[d-1]}),redirect:"follow"});const j=await r.json();if(!j.ok)throw new Error(j.error);ST=j.data||ST;LSS("kskST",JSON.stringify(ST));setSync("Disimpan "+fmtT(new Date()));render()}
-  catch(e){setSync("Gagal simpan. Cuba lagi bila ada internet.")}
-}
-function progress(){
-  const n1=D.filter(x=>stOf(x.d)==="shoot").length,n2=D.filter(x=>stOf(x.d)==="settle").length,t=D.length;
-  document.getElementById("pnum").textContent=(n1+n2)+" / "+t+" dah shoot";
-  document.getElementById("pb2").style.width=(n2/t*100)+"%";document.getElementById("pb1").style.width=(n1/t*100)+"%";
-  document.getElementById("psum").textContent=`${n2} dah settle · ${n1} dah shoot, belum settle · ${t-n1-n2} belum shoot`;
-}
-const F=s=>`<span class="flag">[${s}]</span>`;
-/* h: [mekanisme, dialog hook, teks skrin hook]; h[0] = pilihan utama. b: [visual, teks skrin, dialog]; baris terakhir = penutup/loop */
-const D=[
-{d:1,w:"Sel",mix:"Educational",sub:"Buyback",loc:"SP (base) · shoot 1/12",t:"3 benda sebelum tolak phone",
-h:[["Spesifik + gelung terbuka","Tiga benda kena buat sebelum tolak phone. Nombor dua paling ramai lupa.","3 benda sebelum tolak phone"],["Kesilapan","Ramai dah tolak phone, baru teringat gambar anak tak backup.","Jangan tolak phone dulu"],["Taruhan","Tolak phone tanpa logout iCloud, phone tu boleh terkunci.","Phone boleh terkunci"]],
-b:[["Hos angkat satu jari, phone lama di tangan","1. Backup","Satu, backup gambar dan WhatsApp. Lepas phone bertukar tangan, data tu tak boleh ambil balik."],["Close-up skrin Settings","2. Logout iCloud / Google","Dua, yang ramai lupa: logout iCloud atau akaun Google. Kalau tak, phone terkunci dan proses tersangkut."],["Kotak dan charger atas meja","3. Bawa kotak & charger","Tiga, bawa kotak dan charger kalau masih ada. Senang kami nilai."],["Hos di kaunter KLIKI","Dibayar hari yang sama","Siap tiga ni, datang KLIKI. Tolak phone dibayar hari yang sama."],["Hos angkat phone macam frame pertama","WhatsApp untuk anggaran","Nak tahu harga dulu, WhatsApp model phone anda. Dan nombor dua tu, jangan lupa."]],cta:"WhatsApp untuk anggaran"},
-{d:2,w:"Rab",mix:"Trend",sub:"Repair",loc:"SP (base) · shoot 1/12",t:"Expectation vs reality: phone jatuh",
-h:[["Cerita (format trend)","Phone jatuh. Okay je kot.","Expectation"],["Kesilapan","Phone jatuh, kaca tak retak, terus rasa selamat?","Kaca elok, phone elok?"],["Soalan","Phone anda pernah jatuh, nampak okay, seminggu lepas tu buat hal?","Lepas jatuh, buat hal?"]],
-b:[["Hos senyum, belek phone prop","Expectation","Tengok, calar pun tak ada."],["Cut: skrin berkelip, hos panik (SFX)","Reality","Eh. Eh, kenapa ni?"],["Hos ke kamera, nada tenang","Kaca elok, LCD belum tentu","Kaca nampak elok, tapi LCD dalam boleh dah rosak. Ramai tak tahu."],["B-roll technician tukar skrin","Tukar LCD siap hari yang sama","Kalau lepas jatuh skrin berkelip atau touch lari, bawa ke KLIKI. Tukar LCD siap hari yang sama."],["Hos jatuhkan phone sekali lagi (loop)","WhatsApp untuk sebut harga","WhatsApp dulu untuk harga. Lain kali jatuh, jangan terus cakap okay je."]],cta:"WhatsApp sebut harga repair",nota:"Guna phone prop, jangan phone customer."},
-{d:3,w:"Kha",mix:"Review",sub:"Phone",loc:"SP (base) · shoot 3/12",t:"Review iPhone terpakai dari rak KLIKI",
-h:[["Spesifik + gelung terbuka","Saya buka battery health iPhone terpakai ni depan anda. Jom tengok berapa.","Battery health: ?"],["Soalan","iPhone terpakai ni berbaloi atau tak? Saya test depan kamera.","Berbaloi atau tak?"],["Identiti","Untuk yang nak iPhone tapi bajet tak sampai harga baru.","iPhone, bajet terpakai"]],
-b:[["Close-up bucu dan skrin phone",F("MODEL"),"Ni "+F("MODEL IKUT STOK")+" terpakai dari rak KLIKI. Jom tengok luar dulu."],["Screen recording Settings > Battery","Battery health: "+F("%"),"Battery health "+F("% SEBENAR")+". Untuk phone terpakai, "+F("REAKSI JUJUR HOS")+"."],["Hos snap gambar dalam kedai, tunjuk hasil","Test kamera","Kamera, saya snap terus dalam kedai. Ni hasilnya."],["Hos ke kamera","Sesuai untuk: "+F("ISI"),"Phone ni sesuai untuk "+F("ISI IKUT MODEL")+"."],["Hos pegang phone macam frame pertama","Warranty 1 bulan · WhatsApp check stok","iPhone terpakai di KLIKI ada warranty 1 bulan. Harga "+F("PERLU SAHKAN")+", WhatsApp untuk check stok."]],cta:"WhatsApp check stok",nota:"Elak tunjuk label IMEI di belakang phone."},
-{d:4,w:"Jum",mix:"Promo",sub:"Trade-in",loc:"SP (base) · shoot 4/12",t:"Upgrade sebelum 2026 habis",
-h:[["Masa (emosi)","Lagi 27 hari 2026 habis. Phone ni masih yang lembap tu?","27 hari lagi 2026"],["Transformasi","Masuk dengan phone ni, keluar dengan phone ni.","Lama ke baru"],["Soalan","Nak tunggu 2027 baru tukar phone?","Tunggu 2027?"]],
-b:[["CU tangan Athirah pegang phone lama, scroll tersekat (handheld)","27 hari lagi 2026","Lagi 27 hari 2026 habis. Phone ni masih yang sama, lembap, bateri tak tahan.","S"],["MS Athirah cuba ambil gambar, kamera lambat buka","Gambar cuti pun tersangkut","Nak ambil gambar keluarga cuti ni pun tersangkut.","E"],["WS kaunter KLIKI SP, staff sambut","Trade-in di KLIKI","Trade-in di KLIKI. Bawa phone lama, kami nilai, terus tolak harga phone baru.","I"],["CU staff check skrin dan bateri","Rosak pun boleh, asal boleh hidup","Phone rosak pun boleh, asalkan masih boleh hidup.","U"],["MS Athirah ke kamera","Phone lembap, sayang nak buang?","Untuk yang phone dah lembap tapi tak tahu phone lama nak buat apa.","W"],["Over-shoulder staff terangkan nilai pada Yana","Nilai diterang dulu","Staff check depan anda dan terangkan nilai dulu. Phone baru ada warranty 1 tahun.","T"],["Pill promo atas footage rak phone",F("SAHKAN: promo Disember"),"Bulan ni ada "+F("SAHKAN: promo Disember")+".","O"],["Logo KLIKI, visual WhatsApp, tagline","WhatsApp untuk anggaran","WhatsApp model phone lama anda, kami bagi anggaran dulu.","A"]],cta:"WhatsApp anggaran trade-in",
-ad:{angle:"Dream",teknik:"Sell The Dream",talent:"Athirah (hos), Yana (customer)",thumb:"Dua phone sebelah-menyebelah (lama retak, baru berkilat). Teks: \"Upgrade sebelum 2027\".",ctas:["WhatsApp model phone lama, kami bagi anggaran dulu.","Tekan WhatsApp, tanya nilai trade-in phone anda."],shots:["CU phone lama scroll tersekat","MS kamera phone lambat buka","WS kaunter SP dengan staff","CU staff check skrin dan bateri","Over-shoulder staff terang nilai pada Yana","B-roll rak phone baru","Props: phone lama retak (prop), phone baru dari stok"],primary:"Lagi 27 hari 2026 habis.\nPhone masih yang sama dari dulu?\n\nLembap, bateri tak tahan, gambar cuti pun tersangkut.\n\nTrade-in di KLIKI:\n• Nilai phone lama tolak terus harga phone baru\n• Rosak pun boleh, asalkan masih boleh hidup\n• Phone baru warranty 1 tahun\n\n[SAHKAN: promo Disember]\n\nKlik link WhatsApp di bawah dan hantar model phone lama. Kami bagi anggaran dulu.",headline:"Upgrade phone sebelum 2027",pretext:"Nak tahu nilai trade-in phone saya",test:"Uji 3 hook, RM20 sehari setiap satu, 2 hingga 3 hari. Off jika CTR All bawah 4% atau kos setiap WhatsApp atas RM5. Rujukan KLIKI: trade-in RM3.98 setiap conversation (Okt).",semak:["Idea: buka dengan rasa tak puas hati pada phone lama, bukan harga.","Skrip & footage: 8 scene, semua footage sebenar SP. Crop kedai repair di kanan dan kedai alat tulis di kiri.","Host: tenaga tinggi di S, perlahan dan yakin di T.","Editing: tukar visual setiap 2 hingga 4 saat, teks skrin 6 perkataan ke bawah, logo dan tagline di akhir."]}},
-{d:5,w:"Sab",mix:"Educational",sub:"Repair",loc:"SP (base) · shoot 4/12",t:"4 tanda bateri kena tukar",
-h:[["Identiti + gelung terbuka","Cas penuh pagi, tengah hari dah separuh? Tu tanda pertama. Yang keempat paling bahaya.","4 tanda bateri dah lemah"],["Kesilapan","Ramai salahkan app, padahal bateri yang dah lemah.","Bukan app, bateri"],["Taruhan","Kalau belakang phone anda terangkat, berhenti guna dulu.","Belakang terangkat?"]],
-b:[["Hos tunjuk peratus bateri","1. Cepat habis","Satu, cas penuh pagi, tengah hari dah separuh."],["Phone mati tiba-tiba","2. Mati sendiri","Dua, phone mati sendiri walaupun masih ada bateri."],["Hos pegang phone, muka berkerut","3. Panas","Tiga, panas masa cas atau masa guna biasa."],["Gambar contoh phone belakang terangkat","4. Kembung: bahaya","Empat, belakang phone terangkat atau skrin macam tertolak. Ni bateri kembung, jangan tunggu."],["Kaunter KLIKI","Lebih kurang 30 minit · dari RM99 · ada warranty","Tukar bateri di KLIKI lebih kurang 30 minit, dari RM99, ada warranty."],["Hos ke kamera","Phone anda tanda nombor berapa?","Phone anda ada tanda nombor berapa? Komen."]],cta:"Soalan komen"},
-{d:6,w:"Ahd",mix:"Educational",sub:"Buyback",loc:"Pendang · shoot 6/12",t:"Phone rosak boleh tolak, dengan satu syarat",
-h:[["Soalan + gelung terbuka","Phone rosak boleh jual ke? Boleh, dengan satu syarat.","Phone rosak boleh jual?"],["Kontra","Phone skrin pecah dalam laci tu masih ada nilai.","Skrin pecah ada nilai"],["Identiti","Yang simpan phone rosak sebab sayang nak buang, ni untuk anda.","Sayang nak buang?"]],
-b:[["Hos pegang phone retak","Rosak pun KLIKI terima","Skrin retak, bateri lemah, kamera kabur. KLIKI masih terima."],["Hos tekan power, phone hidup","Syarat: masih boleh hidup","Syaratnya satu: phone masih boleh hidup."],["Phone lain, skrin gelap","Mati terus: tak boleh","Kalau mati terus, langsung tak boleh on, yang tu kami tak ambil."],["Kaunter Pendang, logo KLIKI besar","Dibayar hari yang sama","Yang lain kami check dan bagi nilai. Dibayar hari yang sama, KLIKI Pendang pun terima."],["Hos tunjuk phone retak macam frame pertama","WhatsApp gambar phone","Ambil gambar phone tu, WhatsApp kami. Satu syarat je, ingat."]],cta:"WhatsApp gambar phone",nota:"Pendang tiada signboard KLIKI. Besarkan logo, jangan tunjuk papan tanda kedai lain."},
-{d:7,w:"Isn",mix:"Trend",sub:"Buyback",loc:"SP (base) · shoot 7/12",t:"Laci phone lama orang Malaysia",
-h:[["Identiti (format trend)","Tell me you're Malaysian without telling me.","Tell me you're Malaysian…"],["Soalan","Berapa phone lama ada dalam laci rumah anda?","Laci anda ada berapa?"],["Spesifik","Saya kira, laci rumah saya ada "+F("JUMLAH SEBENAR")+" phone lama.",F("JUMLAH")+" phone dalam laci"]],
-b:[["Buka laci, keluar phone satu-satu","Laci phone lama","Ni phone 2019. Ni phone abang. Ni tak tahu siapa punya."],["Susun phone atas meja","Semua rumah ada laci ni","Semua rumah ada laci macam ni kan?"],["Hos ke kamera","Phone lama jadi cash","Phone dalam laci ni boleh jadi duit. KLIKI terima tolak phone, rosak pun boleh asalkan masih hidup."],["Kaunter","Dibayar hari yang sama","Dibayar hari yang sama."],["Masukkan phone balik, tutup laci","Phone paling lama anda?","Komen, phone paling lama yang anda masih simpan."]],cta:"Soalan komen"},
-{d:8,w:"Sel",mix:"Review",sub:"Repair",loc:"Alor Setar · shoot 5/12",t:"Proses tukar skrin dari serah sampai siap",
-h:[["Rasa ingin tahu","Ni apa jadi pada phone anda lepas serah dekat kaunter repair.","Lepas serah phone…"],["Kontra","Kedai repair yang betul tak terus buka phone anda.","Jangan terus buka"],["Spesifik","Empat langkah tukar skrin di KLIKI, dari serah sampai test.","4 langkah tukar skrin"]],
-b:[["Tangan customer serah phone","1. Check & terang","Mula-mula technician check dan terangkan masalah. Belum buka apa-apa."],["Technician tunjuk harga","2. Setuju harga","Customer setuju harga, baru kami buka."],["B-roll pasang skrin","3. Pasang & test","Pasang skrin baru, test touch, warna, Face ID atau fingerprint."],["Customer test sendiri","4. Anda test dulu","Customer test sendiri sebelum bayar."],["Hos di kaunter","Siap hari yang sama · warranty 1 hingga 3 bulan","Tukar LCD siap hari yang sama, warranty 1 hingga 3 bulan ikut jenis repair. WhatsApp untuk sebut harga."]],cta:"WhatsApp sebut harga skrin",nota:"Minta izin customer. Jangan tunjuk muka, data atau label IMEI."},
-{d:9,w:"Rab",mix:"Educational",sub:"Trade-in",loc:"SP (base) · shoot 8/12",t:"Jual online vs trade-in",
-h:[["Identiti (relatable)","Iklan phone online, yang datang semua tanya \"last berapa\".","\"Last berapa bos?\""],["Soalan","Jual phone sendiri online atau trade-in? Saya bandingkan.","Jual sendiri vs trade-in"],["Masa","Nak settle jual phone minggu ni juga?","Settle minggu ni"]],
-b:[["Hos scroll chat, muka letih","Jual sendiri","Jual sendiri: ambil gambar, balas mesej, tunggu, tawar-menawar, jumpa orang tak kenal."],["Kaunter KLIKI","Trade-in","Trade-in di KLIKI: bawa phone, kami check, nilai terus tolak harga phone baru."],["MG timbang dua belah","Tak jumpa orang asing","Tak perlu jumpa orang asing, tak perlu tunggu berminggu."],["Hos ke kamera","Pilih ikut anda","Ada masa dan sabar, jual sendiri. Nak settle hari ni, trade-in."],["Hos tunjuk chat \"last berapa\" lagi (loop)","WhatsApp anggaran","WhatsApp model phone anda, kami bagi anggaran. Tak payah jawab \"last berapa\" lagi."]],cta:"WhatsApp anggaran trade-in"},
-{d:10,w:"Kha",mix:"Promo",sub:"Buyback",loc:"SP (base) · shoot 10/12",t:"Nak jual phone, bukan nak upgrade",
-h:[["Direct","Nak jual phone lama, bukan nak tukar phone? Boleh.","Nak jual, bukan upgrade?"],["Masa (emosi)","Disember ni belanja banyak. Cuba buka laci dulu.","Buka laci dulu"],["Soalan","Phone dalam laci tu, bila kali terakhir anda guna?","Bila last guna?"]],
-b:[["CU laci dibuka, tangan Athirah keluarkan phone lama","Nak jual, bukan upgrade?","Nak jual phone lama, bukan nak tukar phone? Boleh.","S"],["MS Athirah tulis senarai belanja hujung tahun","Hujung tahun, belanja banyak","Hujung tahun ni cuti, sekolah, tahun baru. Phone dalam laci tu makin lama disimpan, makin kurang nilainya.","E"],["WS kaunter KLIKI SP","Tolak phone di KLIKI","Tolak phone di KLIKI. Jual terus, dapat duit.","I"],["CU staff check fungsi kamera dan skrin","Dibayar hari yang sama","Kami check model dan keadaan, bagi nilai, dan dibayar hari yang sama. Rosak pun boleh, asalkan masih hidup.","U"],["MS Athirah ke kamera","Phone simpanan? Phone lama keluarga?","Sesuai untuk phone simpanan, phone lama keluarga yang tak guna, atau yang baru dapat phone baru.","W"],["Over-shoulder staff terangkan nilai pada Yana","Semakan depan mata","Proses semakan buat depan anda, nilai diterangkan sebelum jual.","T"],["Pill promo",F("SAHKAN: promo Disember"),"Bulan ni ada "+F("SAHKAN: promo Disember")+".","O"],["Logo KLIKI, visual WhatsApp, tagline","WhatsApp gambar phone","WhatsApp gambar dan model phone, kami bagi anggaran dulu.","A"]],cta:"WhatsApp anggaran",
-ad:{angle:"Direct Offer",teknik:"Offer/Promo",talent:"Athirah (hos), Yana (customer)",thumb:"Tangan pegang phone lama keluar dari laci. Teks: \"Phone lama jadi duit\".",ctas:["WhatsApp gambar dan model phone, kami bagi anggaran dulu.","Tekan WhatsApp, tanya nilai phone lama anda."],shots:["CU laci dibuka, phone dikeluarkan","MS senarai belanja","WS kaunter SP","CU staff check kamera dan skrin","Over-shoulder staff terang nilai pada Yana","Props: 2 hingga 3 phone lama, kertas senarai belanja"],primary:"Nak jual phone lama, bukan nak tukar phone?\nBoleh.\n\nHujung tahun ni belanja banyak. Phone dalam laci tu boleh jadi duit.\n\nTolak phone di KLIKI:\n• Check model dan keadaan depan anda\n• Rosak pun boleh, asalkan masih boleh hidup\n• Dibayar hari yang sama (dalam 24 jam, tertakluk syarat)\n\nSesuai untuk phone simpanan atau phone lama keluarga yang dah tak guna.\n\n[SAHKAN: promo Disember]\n\nKlik link WhatsApp di bawah, hantar gambar dan model phone.",headline:"Phone lama jadi duit hari yang sama",pretext:"Nak tahu nilai phone lama saya",test:"Uji hook Direct lawan hook Masa, RM20 sehari, 2 hingga 3 hari. Off jika CTR All bawah 4%. Kalau CTR link WhatsApp bawah 0.5%, tukar bahagian U, T atau O.",semak:["Idea: jual, bukan trade-in. Jangan sebut upgrade dalam iklan ni.","Skrip & footage: 8 scene, footage kaunter dan semakan sebenar.","Host: nada santai dan terus di S, jelas di U.","Editing: harga dalam MG guna RM ???, tiada angka rekaan. Logo dan tagline di akhir."]}},
-{d:11,w:"Jum",mix:"Educational",sub:"Repair",loc:"SP (base) · shoot 11/12",t:"Phone masuk air: 3 benda jangan buat",
-h:[["Kesilapan","Phone masuk air, terus tanam dalam beras? Tunggu dulu.","Beras? Tunggu dulu"],["Spesifik","Tiga benda jangan buat bila phone masuk air.","3 jangan bila masuk air"],["Taruhan","Benda pertama ramai buat bila phone basah, tu yang boleh rosakkan board.","Jangan buat ni"]],
-b:[["Phone basah dekat charger, X merah","1. Jangan cas","Satu, jangan cas. Air dengan arus elektrik boleh rosakkan board."],["Phone dalam beras, X merah","2. Jangan harap beras","Dua, jangan tanam dalam beras berhari-hari. Air dalam phone masih ada."],["Jari tekan power berulang","3. Jangan on banyak kali","Tiga, jangan cuba on berkali-kali."],["Hos matikan phone, lap dengan kain","Matikan · lap · bawa ke kedai","Matikan, lap luar, dan bawa ke kedai repair cepat."],["Hos tunjuk beras semula","Save video ni","Tempoh repair masuk air ikut kerosakan, jadi WhatsApp KLIKI dulu. Save video ni sebelum anda cari beras."]],cta:"Save video, WhatsApp dulu"},
-{d:12,w:"Sab",mix:"Trend",sub:"Phone",loc:"SP (base) · shoot 11/12",t:"POV: checkout phone 12.12",
-h:[["Cerita + masa","POV: 12.12, anda checkout phone sebab murah.","POV: 12.12"],["Soalan","12.12 ni nak beli phone online? Tengok ni dulu.","Beli phone 12.12?"],["Kesilapan","Beli phone 12.12 tanpa pegang dulu.","Tak pegang dulu"]],
-b:[["Skit: hos tekan checkout, gembira","12.12 checkout","Murahnya!"],["Skit: tunggu parcel, jam berpusing","Hari ke-5…","(tiada dialog)"],["Buka kotak, muka keliru","Eh, bukan yang ni…","Eh, warna lain pula."],["Hos ke kamera di kedai","Pegang & test dulu","Beli online tak salah. Tapi phone barang mahal, jadi pegang dan test dulu. Di KLIKI boleh test sebelum bayar."],["Phone baru di rak","Phone baru: warranty 1 tahun","Phone baru warranty 1 tahun. Bayar tunai, debit, kredit, DuitNow atau e-wallet."],["Hos pegang phone, jari atas butang checkout","Datang test dulu","Sebelum tekan checkout, datang test dulu."]],cta:"Datang test di kedai",nota:"Jangan sebut atau tunjuk nama platform online."},
-{d:13,w:"Ahd",mix:"Educational",sub:"Buyback",loc:"SP (base) · shoot 13/12",t:"Cara logout iCloud dan Google",
-h:[["Spesifik","Sebelum jual iPhone, buat empat tekan ni.","4 tekan sebelum jual"],["Taruhan","Lupa logout iCloud, pembeli tak boleh guna phone tu langsung.","Phone terkunci"],["Soalan","Tahu cara buang akaun Google dari phone lama?","Buang akaun Google"]],
-b:[["Screen recording iPhone","iPhone: Settings > nama > Sign Out","iPhone: Settings, tekan nama anda, scroll bawah, Sign Out, masukkan password Apple ID."],["Screen recording Android","Android: Settings > Accounts > Remove","Android: Settings, Accounts, pilih akaun Google, Remove account."],["Skrin reset","Lepas tu: reset kilang","Lepas tu buat reset kilang."],["Hos ke kamera","Data selamat, phone tak terkunci","Data anda selamat, dan phone tak terkunci untuk pemilik baru."],["Hos di kaunter","Tak pasti? Staff KLIKI tunjuk","Tak pasti cara? Bawa ke KLIKI, staff tunjuk. Tolak phone dibayar hari yang sama."]],cta:"Save dan share",nota:"Rakam skrin guna phone demo."},
-{d:14,w:"Isn",mix:"Review",sub:"Buyback",loc:"Alor Setar · shoot 5/12",t:"Hos tolak phone sendiri",
-h:[["Spesifik + gelung terbuka","Saya tolak phone saya sendiri di KLIKI. Timer mula sekarang.","Timer: 00:00"],["Soalan","Berapa KLIKI bayar untuk phone "+F("UMUR")+" tahun saya?","Berapa dapat?"],["Cerita","Phone ni teman saya "+F("UMUR")+" tahun. Hari ni saya lepaskan.","Last day phone ni"]],
-b:[["Hos masuk kedai, timer di sudut","Timer: 00:00","Ni phone saya, "+F("MODEL")+", dah "+F("UMUR")+" tahun."],["Staff check phone","Check: skrin, bateri, kamera, butang","Staff check skrin, bateri, kamera dan butang."],["Staff tunjuk harga","Nilai: "+F("RM SEBENAR"),"Dia bagi harga "+F("NILAI SEBENAR")+"."],["Setuju harga, timer berhenti","Timer: "+F("MASA SEBENAR"),"Setuju, dibayar hari yang sama. Proses di kaunter ambil masa "+F("MASA SEBENAR")+"."],["Hos ke kamera","WhatsApp anggaran",F("REAKSI JUJUR HOS")+". Nak cuba? WhatsApp dulu untuk anggaran."]],cta:"WhatsApp anggaran",nota:"Rakam proses sebenar. Semua angka dari hari rakam."},
-{d:15,w:"Sel",mix:"Trend",sub:"Repair",loc:"SP (base) · shoot 15/12",t:"Red flag dan green flag kedai repair",
-h:[["Kontra","Kedai repair buka phone anda tanpa bagi harga dulu? Red flag.","Red flag kedai repair"],["Soalan","Macam mana nak tahu kedai repair tu boleh percaya?","Boleh percaya ke?"],["Identiti","Pernah repair phone, lepas tu rosak benda lain pula?","Repair satu, rosak lain"]],
-b:[["Bendera merah","Red flag: buka dulu, harga kemudian","Red flag: buka phone dulu, harga cakap kemudian."],["Bendera hijau","Green flag: check, terang, harga, baru buat","Green flag: check, terangkan, bagi harga, baru buat."],["Bendera merah","Red flag: tiada warranty","Red flag: tak ada warranty."],["Bendera hijau","Green flag: warranty 1 hingga 3 bulan","Green flag: ada warranty. Di KLIKI 1 hingga 3 bulan ikut jenis repair."],["Bendera merah","Red flag: semua siap 10 minit","Red flag: janji semua siap 10 minit."],["Bendera hijau","Green flag: jujur pasal masa","Green flag: jujur pasal masa. LCD dan bateri siap hari yang sama, yang lain ikut kerosakan."],["Hos ke kamera","Red flag anda?","Anda pernah jumpa red flag apa? Komen."]],cta:"Soalan komen",nota:"Potong laju, bendera bertukar setiap ayat."},
-{d:16,w:"Rab",mix:"Educational",sub:"Repair",loc:"SP (base) · shoot 15/12",t:"Skrin retak sikit, biar je?",
-h:[["Kesilapan","\"Retak sikit je, guna je lah.\" Ayat ni selalu habis dengan tukar LCD.","Retak sikit je?"],["Soalan","Skrin retak sikit, perlu tukar sekarang ke?","Tukar sekarang?"],["Taruhan","Retak kecil ni boleh merebak sampai touch tak jalan.","Retak merebak"]],
-b:[["Lens zoom pada retakan","Retak merebak","Retak kecil boleh merebak, lagi-lagi bila phone panas atau tertekan dalam poket."],["Close-up jari atas kaca","Serpih kaca","Serpih kaca boleh luka jari."],["MG titik air masuk retakan","Air & habuk masuk","Air dan habuk lagi senang masuk ikut retakan."],["Skrin berkelip, touch lari","Sampai LCD: touch lari, skrin hitam","Kalau sampai LCD, touch jadi gila atau skrin hitam."],["Hos di kaunter","Tukar LCD siap hari yang sama","Lagi awal tukar, lagi kurang risiko. Tukar LCD di KLIKI siap hari yang sama. WhatsApp model phone untuk harga."]],cta:"WhatsApp sebut harga"},
-{d:17,w:"Kha",mix:"Promo",sub:"Repair",loc:"SP (base) · shoot 17/12",t:"Tukar bateri sebelum balik kampung",
-h:[["Taruhan + masa","GPS tengah jalan, bateri tinggal 5%.","GPS on, bateri 5%"],["Soalan","Nak balik kampung cuti ni? Bateri phone tahan ke?","Balik kampung?"],["Spesifik","Tukar bateri sementara minum kopi, lebih kurang 30 minit.","Siap sebelum kopi habis"]],
-b:[["POV dashboard kereta, phone 5% dengan GPS","GPS on, bateri 5%","GPS tengah jalan, bateri tinggal 5%.","S"],["CU skrin gelap, Athirah di tepi jalan, muka risau","Jalan mana ni?","Tak tahu simpang mana, nak call keluarga pun tak boleh.","E"],["WS kaunter KLIKI SP","Tukar bateri di KLIKI","Sebelum balik kampung, tukar bateri di KLIKI.","I"],["CU technician tukar bateri (B-roll)","Lebih kurang 30 minit · dari RM99","Lebih kurang 30 minit, siap hari yang sama. Bateri dari RM99.","U"],["MS Athirah ke kamera","Cepat habis? Cepat panas?","Untuk phone yang cas pagi, petang dah habis, atau cepat panas.","W"],["CU technician terang harga, kad warranty","Ada warranty","Technician check dulu dan bagi harga sebelum buat. Ada warranty.","T"],["MS Athirah minum kopi di kedai","Siap sebelum kopi habis","Minum kopi sekejap, phone siap. "+F("SAHKAN: promo bateri jika ada"),"O"],["Logo KLIKI, visual WhatsApp, pill SP · AS · Kelang Lama","WhatsApp untuk harga","WhatsApp KLIKI untuk harga ikut model phone anda.","A"]],cta:"WhatsApp harga bateri",
-ad:{angle:"Problem",teknik:"Drama",talent:"Athirah (hos)",thumb:"Skrin phone 5% atas dashboard kereta. Teks: \"Bateri 5%, GPS on\".",ctas:["WhatsApp KLIKI untuk harga ikut model phone.","Tekan WhatsApp, tanya harga tukar bateri."],shots:["POV dashboard dengan phone 5%","CU skrin gelap, MS Athirah tepi jalan","WS kaunter SP","CU technician tukar bateri","CU kad warranty","MS Athirah minum kopi","Props: kereta, phone prop dengan skrin 5%, cawan kopi"],primary:"GPS tengah jalan, bateri tinggal 5%.\nJangan sampai jadi macam ni cuti ni.\n\nTukar bateri di KLIKI sebelum balik kampung:\n• Lebih kurang 30 minit, siap hari yang sama\n• Bateri dari RM99\n• Harga diberi sebelum kerja dibuat\n• Ada warranty\n\nAda di KLIKI Sungai Petani, Alor Setar dan Kelang Lama.\n\nKlik link WhatsApp di bawah, beritahu model phone anda.",headline:"Tukar bateri, lebih kurang 30 minit",pretext:"Nak tanya harga tukar bateri",test:"Uji hook Taruhan lawan Spesifik, RM20 sehari, 2 hingga 3 hari. Jangan target Pendang. Rujukan KLIKI: repair RM9.09 setiap conversation (Okt), jadi ni iklan penting untuk uji hook video.",semak:["Idea: drama kecil yang semua orang pernah rasa, bukan menakut-nakutkan.","Skrip & footage: babak kereta mesti selamat, rakam masa kereta berhenti.","Host: panik yang lucu di E, tenang di T.","Editing: SFX notifikasi bateri lemah, potong laju di S dan E, logo dan tagline di akhir."]}},
-{d:18,w:"Jum",mix:"Educational",sub:"Phone",loc:"SP (base) · shoot 18/12",t:"5 check sebelum beli iPhone terpakai",
-h:[["Spesifik + gelung terbuka","Lima benda saya check sebelum beli iPhone terpakai. Nombor tiga paling penting.","5 check iPhone terpakai"],["Kesilapan","Beli iPhone terpakai tanpa check iCloud, boleh dapat phone berkunci.","Phone berkunci"],["Identiti","Untuk yang nak beli iPhone terpakai pertama kali.","iPhone terpakai pertama"]],
-b:[["Screen Settings > Battery","1. Battery health","Satu, battery health dalam Settings."],["Hos test Face ID","2. Face ID / Touch ID","Dua, Face ID atau Touch ID jalan."],["Screen Settings > nama","3. Tiada iCloud orang lain","Tiga, paling penting: tiada akaun iCloud orang lain. Kalau ada, phone boleh terkunci."],["Jari sapu bucu skrin","4. Skrin & touch semua bucu","Empat, skrin dan touch smooth sampai bucu."],["Kad warranty","5. Warranty","Lima, ada warranty. iPhone terpakai di KLIKI ada warranty 1 bulan."],["Hos di rak phone","Pindah data untuk pembeli KLIKI","Datang test sendiri sebelum bayar. Beli di KLIKI, kami tolong pindah data."]],cta:"Datang test"},
-{d:19,w:"Sab",mix:"Trend",sub:"Buyback",loc:"Pendang · shoot 6/12",t:"Kemas rumah, jumpa phone lama",
-h:[["Cerita","Kemas rumah hujung tahun, dan jumpa kotak ni.","Kemas rumah, jumpa ni"],["Identiti","Tag kawan yang simpan semua phone lama dalam kotak.","Tag kawan ni"],["Soalan","Hujung tahun ni kemas rumah, phone lama nak buat apa?","Phone lama nak buat apa?"]],
-b:[["Vlog kemas almari","Kemas rumah hujung tahun","(tiada dialog, bunyi kemas)"],["Buka kotak, ada beberapa phone","Eh…","Phone ni dah "+F("UMUR")+" tahun saya tak sentuh."],["Hos ke kamera","Jangan buang dulu","Sebelum buang atau biar berhabuk, bawa ke KLIKI."],["Kaunter Pendang, logo KLIKI besar","Rosak pun boleh, asal boleh hidup","Rosak pun boleh, asalkan masih hidup. Dibayar hari yang sama, KLIKI Pendang pun terima."],["Hos tutup kotak","Tag kawan","Tag kawan yang ada kotak macam ni."]],cta:"Tag kawan",nota:"Babak kemas rumah boleh dirakam di rumah hos."},
-{d:20,w:"Ahd",mix:"Review",sub:"Trade-in",loc:"SP (base) · shoot 20/12",t:"Ikut satu trade-in sampai siap",
-h:[["Transformasi","Masuk dengan phone ni. Keluar dengan phone ni.","Masuk / keluar"],["Spesifik","Saya ikut satu trade-in dari mula sampai bawa balik.","Satu trade-in, penuh"],["Soalan","Trade-in di kedai sebenarnya macam mana?","Trade-in macam mana?"]],
-b:[["Phone lama di tangan","Phone lama: "+F("MODEL"),"Ni phone lama: "+F("MODEL")+"."],["Staff check phone","1. Nilai trade-in: "+F("RM"),"Staff check dan bagi nilai trade-in "+F("NILAI SEBENAR")+"."],["Pilih phone di rak","2. Tolak terus harga","Pilih phone baru, nilai tadi tolak terus."],["Pindah data","3. Pindah data","Pindah data sekali, sebab beli di KLIKI."],["Phone baru dalam beg","4. Bawa balik + warranty","Bawa balik dengan warranty."],["Hos pegang dua phone","WhatsApp anggaran",F("REAKSI HOS")+". WhatsApp untuk anggaran trade-in phone anda."]],cta:"WhatsApp anggaran",nota:"Rakam proses sebenar dengan izin customer, atau hos sendiri yang trade-in."},
-{d:21,w:"Isn",mix:"Educational",sub:"Repair",loc:"Alor Setar · shoot 5/12",t:"Phone panas: biasa atau rosak",
-h:[["Soalan","Phone panas ni biasa atau dah rosak? Ni cara nak beza.","Biasa atau rosak?"],["Kesilapan","Ramai terus nak tukar phone, padahal tutup app je mungkin dah cukup.","Cuba ni dulu"],["Taruhan","Panas walaupun tak buat apa-apa? Yang tu jangan tunggu.","Panas tanpa sebab"]],
-b:[["MG termometer rendah","Biasa","Biasa: panas sikit masa main game lama atau cas laju. Rehat sekejap, okay."],["Screen tutup app","Cuba dulu","Cuba dulu: tutup app belakang, kosongkan storan, update software."],["MG termometer merah","Serius","Serius: panas walaupun tak buat apa-apa, mati sendiri, atau belakang terangkat."],["Hos ke kamera","Bateri atau board","Yang ni boleh jadi bateri atau board. Jangan tunggu."],["Kaunter","WhatsApp tanya dulu","Bawa ke KLIKI, technician check dan terangkan dulu. WhatsApp kalau nak tanya."]],cta:"WhatsApp tanya"},
-{d:22,w:"Sel",mix:"Promo",sub:"Buyback",loc:"Kelang Lama · shoot 12/12",t:"Duit sekolah dari phone lama",
-h:[["Emosi (situasi hidup)","Kasut, beg, buku, yuran. Sekolah nak buka, belanja menimbun.","Sekolah buka, belanja menimbun"],["Identiti","Mak ayah yang tengah kira bajet sekolah, ni untuk anda.","Kira bajet sekolah?"],["Masa","Sekolah nak buka. Duit kasut boleh datang dari laci.","Duit kasut dari laci"]],
-b:[["CU tangan susun kasut, beg dan buku sekolah","Sekolah buka, belanja menimbun","Kasut, beg, buku, yuran. Sekolah nak buka, belanja menimbun.","S"],["MS Athirah kira duit, muka risau","Bajet tak cukup?","Kira punya kira, bajet tak cukup juga.","E"],["CU buka laci, jumpa phone lama, cut ke WS kaunter Kelang Lama","Phone lama jadi duit","Rupanya phone lama dalam laci boleh tolak di KLIKI.","I"],["CU staff check phone","Dibayar hari yang sama","Kami check model dan keadaan, bagi nilai, dibayar hari yang sama. Rosak pun boleh, asalkan masih hidup.","U"],["MS Athirah ke kamera","Ada phone tak guna di rumah?","Sesuai untuk mak ayah yang ada phone lama tak guna di rumah.","W"],["Over-shoulder staff terangkan nilai pada Yana","Semakan depan mata","Semakan buat depan anda, nilai diterangkan sebelum jual.","T"],["Pill promo, footage kedai Kelang Lama",F("SAHKAN: promo") + " · buka setiap hari",F("SAHKAN: promo Disember")+". Kelang Lama buka setiap hari.","O"],["Logo KLIKI, visual WhatsApp, tagline","WhatsApp untuk anggaran","WhatsApp model phone, kami bagi anggaran dulu.","A"]],cta:"WhatsApp anggaran",
-ad:{angle:"Dream + Emotional (situasi hidup)",teknik:"Storytelling",talent:"Athirah (watak ibu), Yana (customer)",thumb:"Kasut sekolah sebelah phone lama atas meja. Teks: \"Duit sekolah dari laci\".",ctas:["WhatsApp model phone, kami bagi anggaran dulu.","Tekan WhatsApp, tanya nilai phone lama anda."],shots:["CU susun kasut, beg, buku","MS kira duit","CU laci dan phone lama","WS kaunter Kelang Lama","CU staff check phone","Over-shoulder staff dan Yana","Props: kasut dan beg sekolah, buku, duit, phone lama"],primary:"Kasut, beg, buku, yuran.\nSekolah nak buka, belanja menimbun.\n\nPhone lama dalam laci tu boleh bantu.\n\nTolak phone di KLIKI:\n• Check model dan keadaan depan anda\n• Rosak pun boleh, asalkan masih boleh hidup\n• Dibayar hari yang sama (dalam 24 jam, tertakluk syarat)\n\nKLIKI Kelang Lama buka setiap hari.\n\n[SAHKAN: promo Disember]\n\nKlik link WhatsApp di bawah, hantar model phone untuk anggaran.",headline:"Duit sekolah dari phone lama",pretext:"Nak tahu nilai phone lama saya",test:"Uji angle Emosi (hari 22) lawan Direct Offer (hari 10) untuk buyback, RM20 sehari setiap satu. Iklan yang menang naik ke RM60, kemudian RM150.",semak:["Idea: situasi sebenar mak ayah, tiada janji nilai tertentu.","Skrip & footage: footage kaunter Kelang Lama sebenar.","Host: Athirah main watak ibu dengan nada lembut di S dan E.","Editing: muzik upbeat bermula di I, teks skrin pendek, logo dan tagline di akhir."]}},
-{d:23,w:"Rab",mix:"Educational",sub:"Trade-in",loc:"SP (base) · shoot 22/12",t:"4 tanda dah sampai masa upgrade",
-h:[["Spesifik","Kalau phone anda ada dua daripada empat tanda ni, dah sampai masa upgrade.","2 dari 4 tanda"],["Kesilapan","Ramai repair berkali-kali sampai kos dah hampir harga phone.","Repair lagi?"],["Soalan","Phone anda patut repair atau tukar terus?","Repair atau tukar?"]],
-b:[["Screen storan penuh","1. Storan sentiasa penuh","Satu, storan sentiasa penuh walaupun dah padam."],["Notis app tak support","2. App tak boleh update","Dua, app penting dah tak boleh update."],["MG timbang kos repair vs nilai phone","3. Kos repair hampir nilai phone","Tiga, kos repair dah hampir sama dengan nilai phone."],["Gambar kabur dari phone lama","4. Kamera tak cukup","Empat, kamera dah tak cukup untuk kerja atau bisnes."],["Kaunter","Trade-in: nilai tolak terus","Ada dua, jangan buang phone tu. Trade-in di KLIKI, nilai tolak terus harga phone baru. WhatsApp untuk anggaran."]],cta:"WhatsApp anggaran"},
-{d:24,w:"Kha",mix:"Educational",sub:"Repair",loc:"SP (base) · shoot 24/12",t:"5 soalan repair setiap hari",
-h:[["Spesifik","Lima soalan ni kami dengar setiap hari di kaunter repair.","5 soalan setiap hari"],["Gelung terbuka","Soalan nombor empat paling ramai risau.","Soalan nombor 4"],["Identiti","Kalau ni kali pertama anda hantar phone repair, tengok ni.","Pertama kali repair?"]],
-b:[["Bubble chat soalan","\"Berapa lama siap?\"","Berapa lama siap? Tukar LCD dan bateri siap hari yang sama. Repair lain ikut kerosakan."],["Bubble chat","\"Ada warranty?\"","Ada warranty? Ada, 1 hingga 3 bulan ikut jenis repair."],["Bubble chat","\"Boleh tahu harga dulu?\"","Boleh tahu harga dulu? Boleh, WhatsApp model dan masalah."],["Bubble chat","\"Data hilang tak?\"","Data hilang tak? "+F("JAWAPAN TECHNICIAN, PERLU SAHKAN")+"."],["Bubble chat","\"Bayar guna apa?\"","Bayar guna apa? Tunai, debit, kredit, DuitNow, e-wallet."],["Hos ke kamera","Soalan anda?","Ada soalan lain? Tulis di komen, kami jawab dalam video seterusnya."]],cta:"Soalan komen"},
-{d:25,w:"Jum",mix:"Promo",sub:"Phone",loc:"Kelang Lama · shoot 12/12",t:"Phone baru untuk mak ayah",
-h:[["Identiti","Mak ayah masih tunggu lama nak buka WhatsApp?","Buka WhatsApp pun lama"],["Masa","Hadiah hujung tahun yang mak ayah guna setiap hari.","Hadiah hujung tahun"],["Transformasi","Dari phone lembap ke phone baru, gambar dan WhatsApp semua ikut.","Lama ke baru, data ikut"]],
-b:[["CU phone lama mak ayah, roda loading WhatsApp","Buka WhatsApp pun lama","Buka WhatsApp pun tunggu lama.","S"],["MS Yana (watak mak) dekatkan phone ke muka, gambar tak keluar","Gambar cucu tak keluar","Nak tengok gambar cucu pun tersangkut.","E"],["WS rak phone KLIKI Kelang Lama","Hadiah phone hujung tahun","Hujung tahun ni, hadiahkan phone dari KLIKI. Ada phone baru dan terpakai, iPhone dan Android.","I"],["CU staff pindah data, split phone lama dan baru","Pindah data untuk pembeli KLIKI","Beli di KLIKI, kami tolong pindah gambar dan WhatsApp dari phone lama.","U"],["MS Athirah ke kamera","Untuk mak ayah","Sesuai untuk mak ayah yang nak WhatsApp, video call dan tengok gambar dengan senang.","W"],["CU kad warranty, mesin bayaran","Phone baru: warranty 1 tahun","Phone baru warranty 1 tahun. Bayar tunai, debit, kredit, DuitNow atau e-wallet.","T"],["Pill promo",F("SAHKAN: promo phone Disember"),"Bulan ni ada "+F("SAHKAN: promo phone Disember")+".","O"],["Logo KLIKI, visual WhatsApp, tagline","WhatsApp bajet anda","WhatsApp KLIKI, beritahu bajet anda, staff cadangkan phone yang sesuai.","A"]],cta:"WhatsApp bajet",
-ad:{angle:"Comparison (phone lama vs baru)",teknik:"Showcase Product",talent:"Athirah (hos), Yana (watak mak)",thumb:"Split skrin: phone lama loading lawan phone baru buka gambar cucu. Teks: \"Hadiah untuk mak ayah\".",ctas:["WhatsApp KLIKI, beritahu bajet anda.","Tekan WhatsApp, tanya phone sesuai untuk mak ayah."],shots:["CU phone lama loading","MS Yana sebagai mak","WS rak phone Kelang Lama","CU pindah data, split lama dan baru","CU kad warranty dan mesin bayaran","Props: phone lama, 2 hingga 3 phone dari stok, kotak hadiah"],primary:"Mak ayah masih tunggu lama nak buka WhatsApp?\nNak tengok gambar cucu pun tersangkut.\n\nHujung tahun ni, hadiahkan phone dari KLIKI:\n• Phone baru dan terpakai, iPhone dan Android\n• Kami tolong pindah gambar dan WhatsApp (untuk pembeli KLIKI)\n• Phone baru warranty 1 tahun\n• Bayar tunai, debit, kredit, DuitNow atau e-wallet\n\n[SAHKAN: promo phone Disember]\n\nKlik link WhatsApp di bawah dan beritahu bajet anda.",headline:"Hadiah phone untuk mak ayah",pretext:"Nak cari phone untuk mak ayah",test:"Uji hook Identiti lawan Transformasi, RM20 sehari, 2 hingga 3 hari. Rujukan KLIKI: beli phone RM4.71 setiap conversation (Okt).",semak:["Idea: satu subjek sahaja (beli phone). Trade-in tak disebut dalam iklan ni.","Skrip & footage: guna phone sebenar dari stok, sahkan model sebelum rakam.","Host: hangat dan mesra, bukan jual keras.","Editing: split skrin di U, muzik lembut, logo dan tagline di akhir."]}},
-{d:26,w:"Sab",mix:"Educational",sub:"Buyback",loc:"SP (base) · shoot 26/12",t:"Kenapa nilai tolak phone lain-lain",
-h:[["Rasa ingin tahu","Dua phone model sama, harga tolak lain. Kenapa?","Model sama, harga lain"],["Spesifik","Lima benda yang tentukan harga tolak phone anda.","5 benda tentukan harga"],["Kesilapan","Ramai ingat model je yang tentukan harga.","Bukan model je"]],
-b:[["Dua phone sama sebelah-menyebelah","Luaran","Keadaan luaran: calar, retak, kemek."],["Screen battery health","Battery health","Battery health."],["Test kamera dan speaker","Semua fungsi","Semua fungsi jalan ke tak: kamera, speaker, Face ID."],["Label storan","Storan","Storan: 128GB dan 256GB lain harga."],["Kotak dan charger","Kotak & aksesori","Kotak dan aksesori lengkap atau tak."],["Dua phone semula, price tag RM ???","WhatsApp gambar & model","Nak tahu nilai phone anda? WhatsApp gambar dan model, kami bagi anggaran."]],cta:"WhatsApp gambar",nota:"Price tag guna RM ???, tiada angka rekaan."},
-{d:27,w:"Ahd",mix:"Review",sub:"Repair",loc:"SP (base) · shoot 27/12",t:"Before dan after repair bulan ni",
-h:[["Transformasi","Datang macam ni. Balik macam ni.","Before / after"],["Soalan","Tiga phone ni, mana paling teruk? Teka sebelum hujung.","Teka mana paling teruk"],["Spesifik","Tiga repair minggu ni, dari rosak sampai siap.","3 repair minggu ni"]],
-b:[["Split before/after, wipe","Phone 1",F("MASALAH SEBENAR")+". Sekarang "+F("HASIL")+"."],["Split before/after","Phone 2",F("MASALAH")+". Sekarang "+F("HASIL")+"."],["Split before/after","Phone 3",F("MASALAH")+". Sekarang "+F("HASIL")+"."],["Kad warranty","Warranty 1 hingga 3 bulan","Semua repair ada warranty, 1 hingga 3 bulan ikut jenis."],["Hos tunjuk 3 jari","Komen 1, 2 atau 3","Mana paling teruk? Komen 1, 2 atau 3. Phone anda pun ada masalah, WhatsApp KLIKI."]],cta:"Komen 1, 2 atau 3",nota:"Kumpul gambar before/after sepanjang bulan dengan izin customer. Sorok data peribadi."},
-{d:28,w:"Isn",mix:"Review",sub:"Buyback",loc:"SP (base) · shoot 28/12",t:"Phone paling ramai tolak tahun 2026",
-h:[["Rasa ingin tahu","Ni phone yang paling ramai tolak di KLIKI tahun ni. Nombor satu mungkin dalam poket anda.","Top 3 tolak phone 2026"],["Soalan","Phone anda masuk senarai ni tak?","Phone anda ada?"],["Spesifik","Kami kira rekod tolak phone setahun. Ni top tiga.","Rekod setahun"]],
-b:[["Countdown 3","Nombor 3",F("MODEL")+"."],["Countdown 2","Nombor 2",F("MODEL")+"."],["Countdown 1, produk sebenar","Nombor 1",F("MODEL")+". Ramai tolak sebab "+F("SEBAB")+"."],["Hos ke kamera","Ada dalam senarai?","Phone anda ada dalam senarai? Komen."],["Kaunter","Dibayar hari yang sama","Nak tolak juga? WhatsApp untuk anggaran, dibayar hari yang sama."]],cta:"Soalan komen",nota:"Semua model dan sebab dari rekod sebenar outlet "+F("DATA PERLU SAHKAN")+"."},
-{d:29,w:"Sel",mix:"Trend",sub:"Trade-in",loc:"SP (base) · shoot 29/12",t:"KLIKI Wrapped 2026",
-h:[["Masa (format Wrapped)","KLIKI Wrapped 2026. Ni tahun kami dalam nombor.","KLIKI Wrapped 2026"],["Rasa ingin tahu","Tahun ni, phone paling ramai trade-in ialah…","Paling ramai trade-in…"],["Identiti","Kalau anda upgrade di KLIKI tahun ni, anda salah seorang dari nombor ni.","Anda dalam nombor ni"]],
-b:[["Kad warna penuh skrin","Paling banyak trade-in","Phone paling banyak di-trade-in: "+F("DATA")+"."],["Kad warna","Upgrade paling popular","Upgrade paling popular: dari "+F("DATA")+" ke "+F("DATA")+"."],["Flip counter (nombor sebenar sahaja)","Customer upgrade 2026","Customer yang upgrade tahun ni: "+F("DATA")+"."],["Kad warna","Outlet paling sibuk","Outlet paling sibuk: "+F("DATA")+"."],["Hos ke kamera","Terima kasih 2026","Terima kasih semua yang percaya KLIKI tahun ni. Tahun depan giliran anda upgrade? WhatsApp untuk anggaran."]],cta:"WhatsApp anggaran",nota:"Semua nombor dari rekod sebenar "+F("DATA PERLU SAHKAN")+". Tiada nombor rekaan."},
-{d:30,w:"Rab",mix:"Promo",sub:"Trade-in",loc:"Kelang Lama · shoot 12/12",t:"Trade-in sebelum tahun baru: bawa 3 benda",
-h:[["Masa","Esok dah 31 Disember. Nak trade-in sebelum tahun baru?","Esok 31 Disember"],["Kesilapan","Ramai datang trade-in tapi lupa satu benda ni.","Jangan lupa ni"],["Spesifik","Tiga benda kena bawa untuk trade-in. Siap dalam 1 minit.","3 benda untuk trade-in"]],
-b:[["CU kalendar diselak dari 30 ke 31 Dis","Esok 31 Disember","Esok dah hari terakhir 2026. Nak trade-in sebelum tahun baru?","S"],["MS Athirah di kaunter, tak ingat password iCloud","Lupa logout, proses lambat","Ramai datang tapi lupa logout akaun, terus proses jadi lambat.","E"],["WS kaunter Kelang Lama","Trade-in di KLIKI","Trade-in di KLIKI, nilai phone lama tolak terus harga phone baru.","I"],["Screen-record Settings > Sign Out","1. Logout iCloud / Google","Sediakan tiga benda. Satu, logout iCloud atau akaun Google.","U"],["CU backup WhatsApp","2. Backup data","Dua, backup gambar dan WhatsApp.","U"],["CU kotak dan charger atas kaunter","3. Kotak & charger","Tiga, bawa kotak dan charger kalau ada. "+F("SAHKAN: perlu bawa IC?"),"U"],["MS Athirah ke kamera","Nak masuk 2027 dengan phone baru?","Sesuai untuk yang dah lama tangguh upgrade dan nak masuk 2027 dengan phone baru.","W"],["Over-shoulder staff check phone dan terang nilai","Nilai diterang dulu","Staff check depan anda dan terangkan nilai sebelum anda setuju. Phone baru warranty 1 tahun.","T"],["Pill promo dan pill \"Hari ni: Kelang Lama buka\"",F("SAHKAN: promo akhir tahun"),"Promo akhir tahun: "+F("SAHKAN")+". Hari ni Rabu, Kelang Lama buka.","O"],["Logo KLIKI, visual WhatsApp, tagline","WhatsApp untuk anggaran","WhatsApp model phone lama untuk anggaran dulu.","A"]],cta:"WhatsApp anggaran trade-in",
-ad:{angle:"Educate (direct response)",teknik:"FAQ",talent:"Athirah (hos)",thumb:"Tiga item atas kaunter: phone, kotak, charger. Teks: \"Bawa 3 benda ni\".",ctas:["WhatsApp model phone lama untuk anggaran dulu.","Tekan WhatsApp, tanya nilai trade-in sebelum datang."],shots:["CU kalendar 30 ke 31","MS Athirah lupa password","WS kaunter Kelang Lama","Screen-record Sign Out dan backup","CU kotak dan charger","Over-shoulder staff check phone","Props: kalendar meja, phone demo, kotak dan charger"],primary:"Esok dah 31 Disember.\nNak masuk 2027 dengan phone baru?\n\nTrade-in di KLIKI, nilai phone lama tolak terus harga phone baru.\n\nSebelum datang, sediakan:\n• Logout iCloud atau akaun Google\n• Backup gambar dan WhatsApp\n• Kotak dan charger kalau ada\n\nHari ni Rabu, KLIKI Kelang Lama buka.\n\n[SAHKAN: promo akhir tahun]\n\nKlik link WhatsApp di bawah, hantar model phone lama untuk anggaran.",headline:"Trade-in sebelum 2027",pretext:"Nak trade-in phone sebelum tahun baru",test:"Iklan tarikh tetap: jalan 30 dan 31 Dis sahaja. Guna winner trade-in dari hari 4 sebagai rujukan. Tiada fasa scale sebab tempoh pendek.",semak:["Idea: urgency benar (hujung tahun), tiada stok atau tarikh tamat rekaan.","Skrip & footage: 10 scene, langkah 1 hingga 3 guna screen-record phone demo.","Host: jelas dan laju di U, setiap langkah satu nafas.","Editing: checklist tick ikut suara, pill outlet buka, logo dan tagline di akhir."]}},
-{d:31,w:"Kha",mix:"Trend",sub:"Buyback",loc:"Pendang · shoot 6/12",t:"Resolusi 2027: kosongkan laci",
-h:[["Cerita + gelung terbuka","Resolusi 2027 saya. Nombor tiga paling senang buat.","Resolusi 2027"],["Identiti","Resolusi tahun baru yang anda boleh siap esok.","Siap esok"],["Soalan","Apa resolusi 2027 anda?","Resolusi anda?"]],
-b:[["Kertas resolusi ditulis tangan","1. Minum air lebih · 2. Tidur awal","Satu, minum air lebih. Dua, tidur awal."],["Tick nombor 3","3. Kosongkan laci phone lama","Tiga, kosongkan laci phone lama. Yang ni paling senang."],["Kaunter Pendang, logo KLIKI besar","Tolak phone, dibayar hari yang sama","Bawa phone lama ke KLIKI, tolak dan dibayar hari yang sama. Rosak pun boleh, asalkan masih hidup."],["Pill 4 outlet","SP · AS · Kelang Lama · Pendang","Semua outlet KLIKI terima."],["Bunga api kecil","Selamat tahun baru","Selamat tahun baru dari KLIKI. Komen resolusi anda."]],cta:"Soalan komen"}
-];
-const SESI=[
-["Base SP","Sungai Petani (base hos)",[1,2,3,4,5,7,9,10,11,12,13,15,16,17,18,20,23,24,26,27,28,29],"Ikut due date","Shoot pada hari post, atau sehari awal kalau hari post jatuh Rabu atau hari turun padang."],
-["Turun padang","Alor Setar · Sab 5 Dis",[8,14,21],"5 Dis","Tarikh sementara. Sebut papan tanda Pro Mobile Fix. Hari 14 proses tolak phone sebenar."],
-["Turun padang","Pendang · Ahd 6 Dis",[6,19,31],"6 Dis","Tarikh sementara. Tiada repair di Pendang. Logo KLIKI besar, jangan tunjuk papan tanda kedai lain."],
-["Turun padang","Kelang Lama · Sab 12 Dis",[22,25,30],"12 Dis","Tarikh sementara. Promo Disember perlu disahkan sebelum shoot."]
-];
-const MIX=["Educational","Trend","Review","Promo"],SUB=["Buyback","Repair","Trade-in","Phone"];
-const TGT={Educational:10,Trend:5,Review:5,Promo:5,Buyback:9,Repair:8,"Trade-in":5,Phone:3};
-const cnt=k=>D.filter(x=>x.mix===k||x.sub===k).length;
-const box=(h,keys)=>`<div class="kbox"><h3>${h}</h3>${keys.map(k=>`<div class="krow"><b>${k}</b><span>target ${TGT[k]} · plan <strong>${cnt(k)}</strong></span></div>`).join("")}</div>`;
-document.getElementById("kpi").innerHTML=box("Content Mix (Strategic)",MIX)+box("Strategic Subject",SUB)+`<div class="kbox"><h3>Content Output</h3><div class="krow"><b>Strategic (talking head)</b><span>target 25 · plan <strong>${D.length}</strong></span></div><div class="krow"><b>POV Customer</b><span>target 25 · berasingan</span></div><div class="krow"><b>Total</b><span>target 50 · plan <strong>${D.length+25}</strong></span></div></div>`;
-document.getElementById("sesi").innerHTML=SESI.map(([k,l,ds,by,n])=>`<div class="kbox"><h3>${k} · ${l}</h3><div class="krow"><b>Video (hari post)</b><span><strong>${ds.join(", ")}</strong></span></div><div class="krow"><b>Tarikh shoot</b><span><strong>${by}</strong></span></div><p class="note" style="margin-top:6px">${n}</p></div>`).join("");
-const strip=h=>{const t=document.createElement("div");t.innerHTML=h;return t.textContent};
-const words=x=>strip([x.h[0][1],...x.b.map(b=>b[2])].join(" ")).replace(/\(tiada dialog[^)]*\)/g,"").split(/\s+/).filter(Boolean).length;
-let fm="Semua",fs="Semua",fst="Semua";
-function mkF(id,arr,set){const el=document.getElementById(id);["Semua",...arr].forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-pressed",v==="Semua");b.onclick=()=>{set(v);el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};el.appendChild(b)})}
-mkF("fMix",MIX,v=>fm=v);mkF("fSub",SUB,v=>fs=v);mkF("fSt",["Belum shoot","Dah shoot","Dah settle"],v=>fst=v);
-const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-function adHTML(a){return `<div class="ad"><div class="adhead"><span class="tag m-Promo">Sedia iklan · SEIUWTOA</span><span class="tag">Angle: ${a.angle}</span><span class="tag">Teknik: ${a.teknik}</span><span class="tag">Talent Spokesperson</span></div>
-  <div class="adgrid">
-    <div><div class="lab">Talent</div>${a.talent}</div>
-    <div><div class="lab">Thumbnail / cover</div>${a.thumb}</div>
-    <div><div class="lab">Pilihan CTA</div><ul>${a.ctas.map(c=>`<li>${c}</li>`).join("")}</ul></div>
-    <div><div class="lab">Shot list</div><ul>${a.shots.map(c=>`<li>${c}</li>`).join("")}</ul></div>
-  </div>
-  <div><div class="lab">Primary text (Meta)</div><pre class="pt">${esc(a.primary)}</pre></div>
-  <div class="adgrid">
-    <div><div class="lab">Headline</div>${a.headline}<div class="lab" style="margin-top:8px">Butang</div>Send WhatsApp Message</div>
-    <div><div class="lab">Pre-text WhatsApp</div>"${a.pretext}"</div>
-    <div><div class="lab">Pelan ujian</div>${a.test}</div>
-  </div>
-  <div><div class="lab">Semakan 4 kategori</div><ul>${a.semak.map(c=>`<li>${c}</li>`).join("")}</ul></div>
-  <button class="copy alt" type="button" data-ad="1">Salin primary text</button>
-</div>`}
-function render(){
-  const L=document.getElementById("list");
-  progress();renderToday();
-  L.innerHTML=D.filter(x=>(fm==="Semua"||x.mix===fm)&&(fs==="Semua"||x.sub===fs)&&(fst==="Semua"||SL[stOf(x.d)]===fst)).slice().sort((a,b)=>sh(a)-sh(b)||a.d-b.d).map((x,i,arr)=>{const g=(i===0||sh(arr[i-1])!==sh(x))?`<div class="gh">Shoot ${HR[new Date(2026,11,sh(x)).getDay()]} ${sh(x)} Dis · ${arr.filter(y=>sh(y)===sh(x)).length} video</div>`:"";const wc=words(x);return g+`
-  <details class="day is-${stOf(x.d)}" id="hari-${x.d}"${OPEN.has(x.d)?" open":""}><summary>
-    <div class="date"><small>${HR[new Date(2026,11,sh(x)).getDay()]}</small><b>${sh(x)}</b><small>Shoot</small></div>
-    <div class="sum"><div class="t">${NM[x.d-1]}</div><div class="tags"><span class="tag m-${x.mix}">${x.mix}</span><span class="tag">Post ${x.w} ${x.d}/12</span><span class="tag">${x.loc.split(" · ")[0]}</span><span class="st st-${stOf(x.d)}">${SL[stOf(x.d)]}</span></div></div>
-    <span class="chev" aria-hidden="true">›</span></summary>
-    <div class="body">
-      <div class="sbar"><button class="go" type="button" data-rec="${x.d}">Mod rakam</button><button class="sbtn s-shoot" type="button" data-sd="${x.d}" data-s="shoot" data-on="${stOf(x.d)==="shoot"?1:0}">Dah shoot</button><button class="sbtn s-settle" type="button" data-sd="${x.d}" data-s="settle" data-on="${stOf(x.d)==="settle"?1:0}">Dah settle</button>${stOf(x.d)!=="belum"?`<button class="sbtn" type="button" data-sd="${x.d}" data-s="belum">Reset</button>`:""}<span class="smeta">${ST[x.d]&&ST[x.d].t&&stOf(x.d)!=="belum"?`${SL[stOf(x.d)]} · ${fmtT(ST[x.d].t)}${ST[x.d].by?" · "+ST[x.d].by:""}`:""}</span></div>
-      <div class="full"><div class="lab">Skrip penuh untuk hos baca · loghat Kedah</div>${K[x.d].map(l=>`<p>${l.replace(/\[([^\]]+)\]/g,'<span class="flag">[$1]</span>')}</p>`).join("")}<button class="copy" type="button" data-k="${x.d}">Salin skrip penuh</button></div>
-      <div><div class="lab">Hook (3 saat pertama)</div><div class="hooks">${x.h.map((h,i)=>`<div class="hk${i?"":" rec"}"><div class="mech">${h[0]}${i?"":'<span class="rectag">Pilihan utama</span>'}</div><div class="say">"${h[1]}"</div><div class="ost">Teks skrin: ${h[2]}</div></div>`).join("")}</div></div>
-      <div><div class="lab">Beat</div><div class="beats"><table><thead><tr><th>#</th><th>Visual</th><th>Teks skrin</th><th>Dialog</th></tr></thead><tbody>
-        ${x.b.map((b,i)=>`<tr${i===x.b.length-1?' class="end"':""}><td class="n">${b[3]?`<span class="sl">${b[3]}</span>`:(i===x.b.length-1?"End":i+1)}</td><td class="v">${b[0]}</td><td class="o">${b[1]}</td><td>${b[2]}</td></tr>`).join("")}
-      </tbody></table></div></div>
-      <div class="stat"><span>±${wc} perkataan</span><span>±${Math.round(wc/2.4)} saat</span><span>CTA: ${x.cta}</span>${x.nota?`<span>Nota: ${x.nota}</span>`:""}</div>
-      ${x.ad?adHTML(x.ad):""}
-      <button class="copy" type="button" data-d="${x.d}">Salin skrip</button>
-    </div></details>`}).join("")||`<p class="note">Tiada video untuk gabungan ni.</p>`;
-}
-const OPEN=new Set();
-document.getElementById("list").addEventListener("toggle",e=>{const d=+e.target.id.slice(5);if(e.target.open)OPEN.add(d);else OPEN.delete(d)},true);
-document.getElementById("list").addEventListener("click",e=>{const rr=e.target.closest("[data-rec]");if(rr){openRec(+rr.dataset.rec);return}const sb=e.target.closest(".sbtn");if(sb){saveST(+sb.dataset.sd,sb.dataset.s);return}
-  const b=e.target.closest(".copy");if(!b)return;
-  if(b.dataset.k){navigator.clipboard.writeText(K[b.dataset.k].join("\n\n")).then(()=>{b.textContent="Disalin";setTimeout(()=>b.textContent="Salin skrip penuh",1500)}).catch(()=>{b.textContent="Tak dapat salin, pilih teks manual"});return}
-  if(b.dataset.ad){const x=D.find(y=>y.d==b.closest("details").id.slice(5));const t=strip(x.ad.primary);navigator.clipboard.writeText(t).then(()=>{b.textContent="Disalin";setTimeout(()=>b.textContent="Salin primary text",1500)}).catch(()=>{b.textContent="Tak dapat salin, pilih teks manual"});return}
-  const x=D.find(y=>y.d==b.dataset.d);
-  const txt=`${x.d} Dis (${x.w}) · ${x.mix} · ${x.sub} · ${x.loc}\n${x.t}\n\nHOOK: ${strip(x.h[0][1])}\n[Teks skrin: ${strip(x.h[0][2])}]\n\n${x.b.map((l,i)=>`${i===x.b.length-1?"END":i+1}. ${strip(l[2])}\n   [Teks skrin: ${strip(l[1])} | Visual: ${strip(l[0])}]`).join("\n")}\n\nHook lain:\n- ${strip(x.h[1][1])}\n- ${strip(x.h[2][1])}`;
-  navigator.clipboard.writeText(txt).then(()=>{b.textContent="Disalin";setTimeout(()=>b.textContent="Salin skrip",1500)}).catch(()=>{b.textContent="Tak dapat salin, pilih teks manual"})});
 
-/* ---- Shoot hari ni ---- */
-const HN=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"];
-function todayDay(){const n=new Date();if(n.getFullYear()===2026&&n.getMonth()===11)return n.getDate();if(n<new Date(2026,11,1))return 0;return 32}
-function tItem(x,late){return `<div class="tcard"><div><div class="tn">${NM[x.d-1]}</div><div class="tm">${late?'<span class="late">Lewat, shoot '+sh(x)+' Dis</span> · ':''}${x.loc.split(" · ")[0]} · post ${x.d}/12 · <span class="st st-${stOf(x.d)}">${SL[stOf(x.d)]}</span></div></div><div class="tbtns"><button class="go" type="button" data-rec="${x.d}">Mod rakam</button><button class="go ghost" type="button" data-open="${x.d}">Buka</button></div></div>`}
-function renderToday(){
-  const t=todayDay(),el=document.getElementById("tdl"),h=document.getElementById("tdh");
-  const late=D.filter(x=>sh(x)<t&&stOf(x.d)==="belum").sort((a,b)=>sh(a)-sh(b));
-  let list=D.filter(x=>sh(x)===t);
-  if(t===0){const f=Math.min(...D.map(sh));list=D.filter(x=>sh(x)===f);h.textContent="Shoot pertama: "+f+" Dis"}
-  else if(t>31){h.textContent="Disember dah habis"}
-  else{const wd=new Date(2026,11,t).getDay();h.textContent=`Shoot hari ni · ${HN[wd]} ${t} Dis`;
-    if(!list.length){const nx=D.map(sh).filter(v=>v>t).sort((a,b)=>a-b)[0];el.innerHTML=(wd===3?'<p class="note" style="margin:0">Hari Rabu, hos cuti.</p>':'<p class="note" style="margin:0">Tiada shoot dijadualkan hari ni.</p>')+(nx?`<p class="note" style="margin:4px 0 0">Shoot seterusnya: ${HN[new Date(2026,11,nx).getDay()]} ${nx} Dis</p>`:"")+late.map(x=>tItem(x,true)).join("");return}}
-  el.innerHTML=list.map(x=>tItem(x,false)).join("")+late.map(x=>tItem(x,true)).join("")||'<p class="note" style="margin:0">Semua siap.</p>';
-}
-document.getElementById("today").addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r)return openRec(+r.dataset.rec);const o=e.target.closest("[data-open]");if(o){fm="Semua";fs="Semua";fst="Semua";document.querySelectorAll(".filters button").forEach(b=>b.setAttribute("aria-pressed",b.textContent==="Semua"));OPEN.add(+o.dataset.open);render();const c=document.getElementById("hari-"+o.dataset.open);if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}});
-/* ---- Mod rakam ---- */
-let RD=0,RI=0,WL=null,RS=+(LS("kskRS")||1);
-const RB=document.getElementById("rb");
-function recPaint(){[...RB.children].forEach((p,i)=>p.classList.toggle("cur",i===RI));const c=RB.children[RI];if(c)c.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("rn").textContent=RI>=K[RD].length-1?"Habis":"Seterusnya ›"}
-async function openRec(d){RD=d;RI=0;const x=D.find(y=>y.d===d);document.getElementById("rt").textContent=NM[d-1];document.getElementById("rl").textContent=`${x.loc.split(" · ")[0]} · shoot ${sh(x)} Dis · ${K[d].length} perenggan`;
-  RB.innerHTML=K[d].map(l=>`<p>${l.replace(/\[([^\]]+)\]/g,'<span class="flag">[$1]</span>')}</p>`).join("");RB.style.zoom=RS;
-  document.getElementById("rec").hidden=false;document.body.style.overflow="hidden";recPaint();
-  try{if("wakeLock" in navigator)WL=await navigator.wakeLock.request("screen")}catch(e){}}
-function closeRec(){document.getElementById("rec").hidden=true;document.body.style.overflow="";try{WL&&WL.release()}catch(e){}WL=null}
-document.getElementById("rx").onclick=closeRec;
-document.getElementById("rn").onclick=()=>{if(RI<K[RD].length-1){RI++;recPaint()}};
-document.getElementById("rp").onclick=()=>{if(RI>0){RI--;recPaint()}};
-document.getElementById("rd").onclick=()=>{saveST(RD,"shoot");closeRec()};
-RB.onclick=e=>{const p=e.target.closest("p");if(!p)return;RI=[...RB.children].indexOf(p);recPaint()};
-document.getElementById("rbg").onclick=()=>{RS=Math.min(1.6,RS+.15);RB.style.zoom=RS;LSS("kskRS",RS)};
-document.getElementById("rsm").onclick=()=>{RS=Math.max(.7,RS-.15);RB.style.zoom=RS;LSS("kskRS",RS)};
-document.addEventListener("keydown",e=>{if(document.getElementById("rec").hidden)return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();document.getElementById("rn").click()}if(e.key==="ArrowLeft")document.getElementById("rp").click();if(e.key==="Escape")closeRec()});
-document.addEventListener("visibilitychange",async()=>{if(!document.hidden&&!document.getElementById("rec").hidden&&!WL){try{WL=await navigator.wakeLock.request("screen")}catch(e){}}});
-const nm=document.getElementById("nama");nm.value=LS("kskNama")||"";nm.addEventListener("change",()=>LSS("kskNama",nm.value.trim()));
-render();
-loadST().then(render);
-setInterval(()=>{if(!document.hidden)loadST().then(render)},60000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadST().then(render)});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-</script>
+<div id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="nameH">
+  <form class="sheet" id="nameForm">
+    <h2 id="nameH">Nama anda</h2>
+    <p>Nama ni keluar sebelah status yang anda tanda, supaya team tahu siapa update.</p>
+    <input id="nameIn" autocomplete="name" placeholder="contoh: Athirah" maxlength="40">
+    <div class="sheet-b"><button type="button" class="btn ghost" id="nameX">Batal</button><button type="submit" class="btn">Simpan</button></div>
+  </form>
+</div>
 
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
 </body>
 </html>

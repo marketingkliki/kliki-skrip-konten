@@ -1,41 +1,45 @@
 # KLIKI Skrip Konten
 
-PWA untuk hos dan team: jadual shoot talking head, skrip penuh loghat Kedah, mod rakam (teleprompter) dan status shoot yang dikongsi.
+PWA untuk hos dan team marketing: jadual shoot talking head, skrip penuh loghat Kedah, mod rakam (teleprompter) dan status shoot yang dikongsi. Guna setiap bulan.
 
-## Apa yang app buat
+Link: https://marketingkliki.github.io/kliki-skrip-konten/
 
-- **Shoot hari ni:** video yang kena shoot hari tu ikut due date ClickUp, berserta video lewat yang belum shoot. Hari Rabu hos cuti.
-- **Mod rakam:** skrin penuh, tulisan besar, satu perenggan pada satu masa. Tekan perenggan atau "Seterusnya". Skrin kekal hidup. Butang A−/A+ ubah saiz tulisan.
-- **Status:** Belum shoot, Dah shoot, Dah settle. Semua staf nampak status yang sama, dengan nama dan masa.
-- **Kalendar:** 31 video ikut tarikh shoot, nama sama dengan task ClickUp (list CONTENT PIPELINE), dengan hook, beat, teks skrin, visual dan bahan iklan SEIUWTOA.
+## Bahagian app
 
-## Setup status dikongsi (sekali sahaja)
+- **Hari ni:** video yang kena shoot hari ni ikut due date ClickUp, video lewat yang belum shoot, dan shoot seterusnya. Hari turun padang tunjuk nota outlet.
+- **Kalendar:** semua video bulan dipilih, dikumpul ikut tarikh shoot. Setiap kad ada status, skrip penuh, 3 pilihan hook, plan footage ikut beat, dan bahan iklan SEIUWTOA untuk video Promo. Penapis Mix, Subjek dan Status.
+- **Progress:** berapa video dah shoot dan dah settle, ikut content mix, subjek dan lokasi, berbanding target.
+- **Panduan:** cara guna, tips masa rakam, jadual turun padang.
+- **Mod rakam:** skrin penuh, tulisan besar, satu perenggan pada satu masa, skrin kekal hidup. Butang "Dah shoot" di hujung.
+- **Nama:** tekan bulatan di kanan atas. Nama keluar sebelah status yang anda tanda.
 
-1. Buat Google Sheet baru, contoh "KLIKI Status Skrip Konten".
-2. Extensions > Apps Script. Padam kod contoh, tampal semua isi `apps-script/Code.gs`, Save.
-3. Deploy > New deployment > jenis **Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy, benarkan akses, salin URL yang berakhir dengan `/exec`.
-4. Tampal URL tu dalam `API_URL` dalam `index.html`, commit dan push.
+## Tambah bulan baru
 
-Sebelum langkah ni, status disimpan dalam phone masing-masing sahaja.
+1. Buat `data/YYYY-MM.json` ikut bentuk `data/2026-12.json`:
+   - `id`, `label`, `targets`, `offDays` (0 = Ahad … 3 = Rabu), `notes`, `sessions` (turun padang: `date`, `label`, `outlet`, `tips`)
+   - `items`: setiap video ada `id` (unik, mula dengan `YYYY-MM-`, contoh `2027-01-05`), `name` (sama dengan nama task ClickUp), `post`, `shoot` (YYYY-MM-DD, sama dengan due date ClickUp), `mix`, `sub`, `outlet` (AOR, PDG, KUL atau kosong untuk base SP), `hooks`, `beats`, `cta`, `note`, `script` (perenggan skrip penuh loghat Kedah) dan `ad` (untuk Promo, atau `null`).
+2. Tambah `{ "id": "YYYY-MM", "label": "Nama Bulan YYYY" }` dalam `data/months.json`.
+3. Commit dan push. App pilih bulan semasa secara automatik; bulan lain boleh dipilih di atas.
 
-Bila ubah `Code.gs`: Deploy > Manage deployments > edit > Version: New version. URL kekal sama.
+Status disimpan ikut `id` video, jadi bulan baru tak bertindih dengan bulan lama.
 
-## Pasang di phone
+## Status dikongsi (Apps Script)
 
-Safari > Share > Add to Home Screen, atau Chrome > menu > Install app.
+- Google Sheet **KLIKI Status Skrip Konten**, tab **Status** (kolum Kunci, Tajuk task, Status, Dikemas kini, Oleh).
+- Apps Script terikat pada sheet tu, kod dalam `apps-script/Code.gs`, di-deploy sebagai Web app (Execute as Me, Anyone). URL dalam `API_URL` di atas `app.js`.
+- Ubah kod: tampal `Code.gs` dalam editor, Save, Deploy > Manage deployments > edit > Version: **New version** > Deploy. URL kekal sama.
 
 ## Keselamatan
 
-Repo ni public, jadi skrip boleh dibaca sesiapa yang ada link. URL Apps Script pun boleh dilihat dalam kod, jadi sesiapa yang jumpa boleh tukar status. Untuk tutup akses: Deploy > Manage deployments > Archive, buat deployment baru dan tukar `API_URL`.
+Repo ni public, jadi skrip boleh dibaca sesiapa yang ada link. URL Apps Script nampak dalam kod, jadi sesiapa yang jumpa boleh tukar status. Untuk tutup akses: Deploy > Manage deployments > Archive, buat deployment baru dan tukar `API_URL`.
 
 ## Struktur
 
 ```
-index.html              app (skrip, kalendar, status, mod rakam), tiada build
-manifest.webmanifest    PWA
-sw.js                   cache app shell; status sentiasa terus dari Apps Script
-icons/                  ikon app
-apps-script/Code.gs     API status (doGet baca, doPost tulis)
+index.html, style.css, app.js   app (vanilla JS, tiada build)
+data/months.json                senarai bulan
+data/YYYY-MM.json               kandungan satu bulan
+sw.js, manifest.webmanifest     PWA (rangkaian dulu, cache bila offline)
+icons/                          ikon dan logo
+apps-script/Code.gs             API status (doGet baca, doPost tulis)
 ```
-
-Kandungan skrip dijana dari `~/Desktop/Claude/2-Video/Plan-Talking-Head-Disember-2026/` (artifact skrip Disember).
