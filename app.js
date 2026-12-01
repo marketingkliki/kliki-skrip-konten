@@ -74,7 +74,7 @@ const locOf = (it) => (it.outlet ? OUTLET[it.outlet] + ' (turun padang)' : it.lo
 function taskCard(it, late) {
   return `<article class="task${late ? ' late' : ''}">
     <div class="tn">${esc(it.name)}</div>
-    <div class="tm">${late ? `<span class="st" style="background:var(--red);color:#fff">Lewat · ${dl(it.shoot)}</span>` : ''}<span class="tag m-${it.mix}">${it.mix}</span><span>${esc(locOf(it))}</span><span>· post ${dl(it.post)}</span>${chip(it.id)}</div>
+    <div class="tm">${late ? `<span class="st st-late">Lewat, shoot ${dl(it.shoot)}</span>` : ''}<span class="tag m-${it.mix}">${it.mix}</span><span>${esc(locOf(it))}</span><span>Post ${dl(it.post)}</span>${chip(it.id)}</div>
     <div class="tb"><button class="btn" type="button" data-rec="${it.id}">Mod rakam</button><button class="btn ghost" type="button" data-open="${it.id}">Skrip & footage</button>${stOf(it.id) === 'belum' ? `<button class="btn ghost" type="button" data-st="${it.id}" data-s="shoot">Dah shoot</button>` : ''}</div>
   </article>`;
 }
@@ -92,12 +92,12 @@ function renderToday() {
   const inMonth = t.slice(0, 7) === M.id;
   const isOff = inMonth && (M.offDays || []).includes(D(t).getDay());
   const doneToday = today.filter((x) => stOf(x.id) !== 'belum').length;
-  let sub = today.length ? `${today.length} video untuk shoot hari ni · ${doneToday} dah siap` : isOff ? 'Hari cuti hos' : inMonth ? 'Tiada shoot dijadualkan hari ni' : `Bulan dipilih: ${M.label}`;
+  let sub = today.length ? `${today.length} video untuk shoot hari ni, ${doneToday} dah siap` : isOff ? 'Hari cuti hos' : inMonth ? 'Tiada shoot dijadualkan hari ni' : `Bulan dipilih: ${M.label}`;
   v.innerHTML = `
-    <div class="today-hero" data-day="${D(t).getDate()}"><span class="kicker" style="color:#FAD02C">Hari ni</span><div class="d">${dlong(t)}</div><div class="s">${esc(sub)}</div>${out ? `<div class="s" style="margin-top:6px"><span class="st st-shoot">${esc(out.label)}</span> ${esc(out.tips || '')}</div>` : ''}</div>
+    <div class="today-hero" data-day="${D(t).getDate()}"><h1 class="d">${dlong(t)}</h1><div class="s">${esc(sub)}</div>${out ? `<div class="s"><span class="st st-shoot">${esc(out.label)}</span> ${esc(out.tips || '')}</div>` : ''}</div>
     ${today.length ? `<div class="sect-t">Shoot hari ni <span class="c">${today.length}</span></div>${today.map((x) => taskCard(x)).join('')}` : ''}
     ${late.length ? `<div class="sect-t">Lewat, belum shoot <span class="c">${late.length}</span></div>${late.map((x) => taskCard(x, true)).join('')}` : ''}
-    ${next.length ? `<div class="sect-t">Shoot seterusnya · ${dl(nextDate)} <span class="c">${next.length}</span></div>${next.map((x) => taskCard(x)).join('')}` : ''}
+    ${next.length ? `<div class="sect-t">Shoot seterusnya, ${dl(nextDate)} <span class="c">${next.length}</span></div>${next.map((x) => taskCard(x)).join('')}` : ''}
     ${!today.length && !late.length && !next.length ? '<div class="card empty"><b>Semua siap</b>Tiada shoot lagi untuk bulan ni.</div>' : ''}`;
 }
 
@@ -110,24 +110,24 @@ function dayCard(it) {
   const hooks = it.hooks.map((h, i) => `<div class="hk${i ? '' : ' rec'}"><div class="mech">${esc(h.mech)}${i ? '' : '<span class="rectag">Pilihan utama</span>'}</div><div class="say">"${fx(h.say)}"</div><div class="ost">Teks skrin: ${fx(h.screen)}</div></div>`).join('');
   const beats = it.beats.map((b, i) => `<tr><td class="n">${b.seiuwtoa ? `<span class="sl">${esc(b.seiuwtoa)}</span>` : i === it.beats.length - 1 ? 'End' : i + 1}</td><td class="v">${fx(b.visual)}</td><td class="o">${fx(b.screen)}</td></tr>`).join('');
   const a = it.ad;
-  const ad = a ? `<div class="ad"><div class="tags"><span class="tag m-Promo">Sedia iklan · SEIUWTOA</span><span class="tag">Angle: ${esc(a.angle)}</span><span class="tag">Teknik: ${esc(a.teknik)}</span></div>
+  const ad = a ? `<div class="ad"><div class="tags"><span class="tag m-Promo">Sedia iklan SEIUWTOA</span><span class="tag">Angle: ${esc(a.angle)}</span><span class="tag">Teknik: ${esc(a.teknik)}</span></div>
     <div class="adgrid"><div><div class="lab">Thumbnail</div>${fx(a.thumb)}</div><div><div class="lab">Pilihan CTA</div><ul>${a.ctas.map((c) => `<li>${fx(c)}</li>`).join('')}</ul></div><div><div class="lab">Shot list</div><ul>${a.shots.map((c) => `<li>${fx(c)}</li>`).join('')}</ul></div></div>
     <div><div class="lab">Primary text (Meta)</div><pre class="pt">${fx(a.primary)}</pre></div>
     <div class="adgrid"><div><div class="lab">Headline</div>${fx(a.headline)}</div><div><div class="lab">Pre-text WhatsApp</div>"${fx(a.pretext)}"</div><div><div class="lab">Pelan ujian</div>${fx(a.test)}</div></div>
     <div><div class="lab">Semakan 4 kategori</div><ul>${a.semak.map((c) => `<li>${fx(c)}</li>`).join('')}</ul></div>
-    <button class="btn sm" type="button" data-copy="ad" data-id="${it.id}" style="justify-self:start;background:var(--red)">Salin primary text</button></div>` : '';
+    <button class="btn sm warn" type="button" data-copy="ad" data-id="${it.id}" style="justify-self:start">Salin primary text</button></div>` : '';
   const d = D(it.shoot);
   return `<details class="day is-${s}" id="c-${it.id}"${OPEN.has(it.id) ? ' open' : ''}>
     <summary><div class="date"><small>${HR[d.getDay()]}</small><b>${d.getDate()}</b><small>Shoot</small></div>
       <div class="sum"><div class="t">${esc(it.name)}</div><div class="tags"><span class="tag m-${it.mix}">${it.mix}</span><span class="tag">Post ${dl(it.post)}</span><span class="tag">${esc(it.outlet ? OUTLET[it.outlet] : 'SP base')}</span>${chip(it.id)}</div></div>
-      <span class="chev" aria-hidden="true">›</span></summary>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
     <div class="body">
       <div class="sbar"><button class="btn sm" type="button" data-rec="${it.id}">Mod rakam</button>
         <button class="sbtn s-shoot" type="button" data-st="${it.id}" data-s="shoot" data-on="${s === 'shoot' ? 1 : 0}">Dah shoot</button>
         <button class="sbtn s-settle" type="button" data-st="${it.id}" data-s="settle" data-on="${s === 'settle' ? 1 : 0}">Dah settle</button>
         ${s !== 'belum' ? `<button class="sbtn" type="button" data-st="${it.id}" data-s="belum">Reset</button>` : ''}
-        <span class="smeta">${st && st.t && s !== 'belum' ? `${SL[s]} · ${fmtT(st.t)}${st.by ? ' · ' + esc(st.by) : ''}` : ''}</span></div>
-      <div class="full"><div class="lab">Skrip penuh untuk hos baca · loghat Kedah · ±${Math.round(words(it) / 2.4)} saat</div>${it.script.map((l) => `<p>${fx(l)}</p>`).join('')}<button class="btn sm" type="button" data-copy="script" data-id="${it.id}" style="justify-self:start;margin-top:4px">Salin skrip penuh</button></div>
+        <span class="smeta">${st && st.t && s !== 'belum' ? `${SL[s]} pada ${fmtT(st.t)}${st.by ? ' oleh ' + esc(st.by) : ''}` : ''}</span></div>
+      <div class="full"><div class="lab">Skrip penuh loghat Kedah, lebih kurang ${Math.round(words(it) / 2.4)} saat</div>${it.script.map((l) => `<p>${fx(l)}</p>`).join('')}<button class="btn sm" type="button" data-copy="script" data-id="${it.id}" style="justify-self:start;margin-top:4px">Salin skrip penuh</button></div>
       <div><div class="lab">Hook (3 saat pertama)</div><div class="hooks">${hooks}</div></div>
       <div><div class="lab">Plan footage ikut beat</div><div class="beats"><table><thead><tr><th>#</th><th>Visual</th><th>Teks skrin</th></tr></thead><tbody>${beats}</tbody></table></div></div>
       <div class="stat"><span>CTA: ${fx(it.cta)}</span><span>Lokasi: ${esc(locOf(it))}</span>${it.note ? `<span>Nota: ${fx(it.note)}</span>` : ''}</div>
@@ -144,11 +144,11 @@ function renderCal() {
   list.forEach((x) => {
     if (x.shoot !== last) {
       last = x.shoot; const n = list.filter((y) => y.shoot === x.shoot).length; const ses = (M.sessions || []).find((s) => s.date === x.shoot);
-      html += `<div class="gh">Shoot ${dl(x.shoot)} · ${n} video${ses ? `<span class="out">${esc(ses.label)}</span>` : ''}</div>`;
+      html += `<div class="gh">Shoot ${dl(x.shoot)}<span class="n">${n} video</span>${ses ? `<span class="out">${esc(ses.label)}</span>` : ''}</div>`;
     }
     html += dayCard(x);
   });
-  v.innerHTML = `<div class="vh"><div><span class="kicker">${esc(M.label)}</span><h1>Kalendar shoot</h1><p>Ikut tarikh shoot, sama dengan due date task ClickUp.</p></div></div>
+  v.innerHTML = `<div class="vh"><div><h1>Kalendar shoot</h1><p>${esc(M.label)}, ikut tarikh shoot yang sama dengan due date task ClickUp.</p></div></div>
     <div class="card fbox">${filterBar('fm', 'Mix', mixes, 'mix')}${filterBar('fs', 'Subjek', subs, 'sub')}${filterBar('fst', 'Status', Object.values(SL), 'st')}</div>
     <div class="list">${html || '<div class="card empty"><b>Tiada video</b>Tukar penapis.</div>'}</div>`;
 }
@@ -156,8 +156,8 @@ function renderCal() {
 /* ---------- Progress ---------- */
 function rowBar(label, arr, target) {
   const t = arr.length, n2 = arr.filter((x) => stOf(x.id) === 'settle').length, n1 = arr.filter((x) => stOf(x.id) === 'shoot').length;
-  return `<div class="krow"><b>${esc(label)}</b><span>${target != null ? `target ${target} · ` : ''}plan <strong>${t}</strong> · siap <strong>${n1 + n2}</strong></span>
-    <div class="mini"><i style="width:${t ? (n2 / t) * 100 : 0}%;background:var(--green)"></i><i style="width:${t ? (n1 / t) * 100 : 0}%;background:#FAD02C"></i></div></div>`;
+  return `<div class="krow"><b>${esc(label)}</b><span>${target != null ? `Target ${target}, ` : ''}plan <strong>${t}</strong>, siap <strong>${n1 + n2}</strong></span>
+    <div class="mini"><i class="b2" style="width:${t ? (n2 / t) * 100 : 0}%"></i><i class="b1" style="width:${t ? (n1 / t) * 100 : 0}%"></i></div></div>`;
 }
 function renderProgress() {
   const v = $('v-progress'); if (!M) { v.innerHTML = ''; return; }
@@ -166,11 +166,11 @@ function renderProgress() {
   const tg = M.targets || {};
   const grp = (key, tmap) => [...new Set(all.map((x) => x[key]))].map((k) => rowBar(k, all.filter((x) => x[key] === k), tmap ? tmap[k] : null)).join('');
   const outs = [...new Set(all.map((x) => x.outlet || ''))].map((o) => rowBar(o ? OUTLET[o] : 'SP (base)', all.filter((x) => (x.outlet || '') === o))).join('');
-  v.innerHTML = `<div class="vh"><div><span class="kicker">${esc(M.label)}</span><h1>Progress</h1></div></div>
+  v.innerHTML = `<div class="vh"><div><h1>Progress</h1><p>${esc(M.label)}</p></div></div>
     <div class="card" style="display:grid;gap:12px">
       <div class="big"><b>${n1 + n2}</b><span>/ ${t} video dah shoot</span></div>
       <div class="bar"><i class="b2" style="width:${(n2 / t) * 100}%"></i><i class="b1" style="width:${(n1 / t) * 100}%"></i></div>
-      <div class="legend"><span><i style="background:var(--green)"></i>${n2} dah settle</span><span><i style="background:#FAD02C"></i>${n1} dah shoot, belum settle</span><span><i style="background:var(--line)"></i>${t - n1 - n2} belum shoot</span></div>
+      <div class="legend"><span><i class="lg-settle"></i>${n2} dah settle</span><span><i class="lg-shoot"></i>${n1} dah shoot, belum settle</span><span><i class="lg-belum"></i>${t - n1 - n2} belum shoot</span></div>
     </div>
     <div class="grid3">
       <div class="card"><div class="lab">Content mix</div>${grp('mix', tg.mix)}</div>
@@ -183,8 +183,8 @@ function renderProgress() {
 /* ---------- Panduan ---------- */
 function renderGuide() {
   const v = $('v-panduan');
-  const ses = M && M.sessions ? M.sessions.map((s) => `<li><b>${dl(s.date)}</b> · ${esc(s.label)}. ${esc(s.tips || '')}</li>`).join('') : '';
-  v.innerHTML = `<div class="vh"><div><span class="kicker">Untuk hos & team</span><h1>Panduan</h1></div></div>
+  const ses = M && M.sessions ? M.sessions.map((s) => `<li><b>${dl(s.date)}</b>: ${esc(s.label)}. ${esc(s.tips || '')}</li>`).join('') : '';
+  v.innerHTML = `<div class="vh"><div><h1>Panduan</h1><p>Untuk hos dan team marketing.</p></div></div>
     <div class="grid3">
       <div class="card"><h3>Cara guna app</h3><ul><li><b>Hari ni</b> tunjuk video yang kena shoot, yang lewat dan yang seterusnya.</li><li><b>Mod rakam</b> jadikan phone teleprompter. Tekan perenggan atau Seterusnya. Skrin kekal hidup.</li><li>Tekan <b>Dah shoot</b> lepas rakam, <b>Dah settle</b> bila video dah siap dan post.</li><li>Tekan bulatan nama di atas untuk isi nama anda.</li></ul></div>
       <div class="card"><h3>Masa rakam</h3><ul><li>Hafal hook dan ayat terakhir. Tengah boleh ikut gaya sendiri.</li><li>Terus cakap hook, tiada salam atau tarik nafas dulu.</li><li>Tenaga lebih sikit dari biasa. Cakap pada seorang orang.</li><li>Ulang ikut beat. Satu ayat gagal 3 kali, ubah ayat tu.</li><li>Fakta, harga dan warranty jangan ubah. Teks kuning [ ] kena isi dulu.</li></ul></div>
@@ -230,11 +230,11 @@ const RB = $('rb');
 function recPaint() {
   [...RB.children].forEach((p, i) => p.classList.toggle('cur', i === RI));
   const c = RB.children[RI]; if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  $('rn').textContent = RI >= RB.children.length - 1 ? 'Habis' : 'Seterusnya ›';
+  $('rn').textContent = RI >= RB.children.length - 1 ? 'Habis' : 'Seterusnya';
 }
 async function openRec(id) {
   const it = byId(id); if (!it) return; RID = id; RI = 0;
-  $('rt').textContent = it.name; $('rl').textContent = `${locOf(it)} · shoot ${dl(it.shoot)} · ±${Math.round(words(it) / 2.4)} saat`;
+  $('rt').textContent = it.name; $('rl').textContent = `Shoot ${dl(it.shoot)} di ${locOf(it)}, lebih kurang ${Math.round(words(it) / 2.4)} saat`;
   RB.innerHTML = it.script.map((l) => `<p>${fx(l)}</p>`).join(''); RB.style.zoom = RS;
   $('rec').hidden = false; document.body.style.overflow = 'hidden'; recPaint();
   try { if ('wakeLock' in navigator) WL = await navigator.wakeLock.request('screen'); } catch (e) {}
