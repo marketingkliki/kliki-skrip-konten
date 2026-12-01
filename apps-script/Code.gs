@@ -4,10 +4,36 @@
  * Deploy > Manage deployments > edit > Version: New version (URL kekal sama).
  * Tiada token: sesiapa yang ada URL /exec boleh baca dan tukar status.
  * Kunci status = id video dalam data/YYYY-MM.json, contoh 2026-12-05.
+ * ClickUp: token peribadi dalam Project Settings > Script Properties, nama CLICKUP_TOKEN.
+ * Tanpa token, status tetap disimpan dalam sheet; ClickUp dilangkau.
  */
 var TAB = 'Status';
 var OK_STATUS = ['belum', 'shoot', 'settle'];
 var KEY_RE = /^\d{4}-\d{2}-[A-Za-z0-9_-]{1,24}$/;
+var CU_RE = /^[a-z0-9]{6,16}$/;
+// Status app -> status ClickUp (list CONTENT PIPELINE). Reset tak sentuh ClickUp.
+var CU_STATUS = { shoot: 'approval to edit (hq)', settle: 'published' };
+
+function clickup_(taskId, s) {
+  var token = PropertiesService.getScriptProperties().getProperty('CLICKUP_TOKEN');
+  var target = CU_STATUS[s];
+  if (!token || !target || !CU_RE.test(taskId || '')) return 'skip';
+  try {
+    var res = UrlFetchApp.fetch('https://api.clickup.com/api/v2/task/' + taskId, {
+      method: 'put', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: token }, payload: JSON.stringify({ status: target })
+    });
+    return res.getResponseCode() === 200 ? 'ok' : 'err ' + res.getResponseCode();
+  } catch (e) { return 'err ' + String(e).slice(0, 80); }
+}
+
+/** Jalankan sekali dari editor untuk minta izin sambungan luar dan uji token (tak ubah apa-apa task). */
+function ujiClickup() {
+  var token = PropertiesService.getScriptProperties().getProperty('CLICKUP_TOKEN');
+  if (!token) { Logger.log('CLICKUP_TOKEN belum diisi dalam Script Properties'); return; }
+  var res = UrlFetchApp.fetch('https://api.clickup.com/api/v2/user', { headers: { Authorization: token }, muteHttpExceptions: true });
+  Logger.log('ClickUp ' + res.getResponseCode() + ': ' + (res.getResponseCode() === 200 ? JSON.parse(res.getContentText()).user.username : res.getContentText()));
+}
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -70,7 +96,8 @@ function doPost(e) {
     for (var i = 1; i < rows.length; i++) { if (key_(rows[i][0]) === k) { row = i + 1; break; } }
     var vals = [[k, title, s, new Date(), by]];
     if (row) sh.getRange(row, 1, 1, 5).setValues(vals); else sh.appendRow(vals[0]);
-    return json_({ ok: true, data: all_() });
+    var cu = clickup_(String(b.cu || ''), s);
+    return json_({ ok: true, data: all_(), clickup: cu });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
   } finally {

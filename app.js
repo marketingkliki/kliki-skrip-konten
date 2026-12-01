@@ -62,9 +62,9 @@ async function saveST(id, s) {
   if (!API_URL) return;
   setSync('', 'Menyimpan');
   try {
-    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: id, s, by, title: it ? it.name : '' }), redirect: 'follow' });
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: id, s, by, title: it ? it.name : '', cu: it && it.clickup ? it.clickup : '' }), redirect: 'follow' });
     const j = await r.json(); if (!j.ok) throw new Error(j.error);
-    ST = j.data || ST; LSS('kskST2', JSON.stringify(ST)); setSync('ok', 'Disimpan'); renderAll();
+    ST = j.data || ST; LSS('kskST2', JSON.stringify(ST)); setSync('ok', j.clickup === 'ok' ? 'Disimpan, ClickUp dikemas kini' : 'Disimpan'); if (j.clickup && j.clickup !== 'ok' && j.clickup !== 'skip') toast('Status disimpan, tapi ClickUp gagal dikemas kini'); renderAll();
   } catch (e) { setSync('err', 'Gagal simpan'); toast('Gagal simpan. Cuba lagi bila ada internet.'); }
 }
 
