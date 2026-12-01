@@ -188,9 +188,18 @@ function renderGuide() {
     <div class="grid3">
       <div class="card"><h3>Cara guna app</h3><ul><li><b>Hari ni</b> tunjuk video yang kena shoot, yang lewat dan yang seterusnya.</li><li><b>Mod rakam</b> jadikan phone teleprompter. Tekan perenggan atau Seterusnya. Skrin kekal hidup.</li><li>Tekan <b>Dah shoot</b> lepas rakam, <b>Dah settle</b> bila video dah siap dan post.</li><li>Tekan bulatan nama di atas untuk isi nama anda.</li></ul></div>
       <div class="card"><h3>Masa rakam</h3><ul><li>Hafal hook dan ayat terakhir. Tengah boleh ikut gaya sendiri.</li><li>Terus cakap hook, tiada salam atau tarik nafas dulu.</li><li>Tenaga lebih sikit dari biasa. Cakap pada seorang orang.</li><li>Ulang ikut beat. Satu ayat gagal 3 kali, ubah ayat tu.</li><li>Fakta, harga dan warranty jangan ubah. Teks kuning [ ] kena isi dulu.</li></ul></div>
+      <div class="card"><h3>Tema paparan</h3><p class="note">Pilih latar yang paling selesa. Tersimpan dalam phone ni.</p><div class="skins">${SKINS.map(([k, l]) => `<button type="button" data-skin="${k}" aria-pressed="${curSkin() === k}">${l}</button>`).join('')}</div></div>
       <div class="card"><h3>Turun padang</h3><ul>${ses || '<li>Tiada sesi bulan ni.</li>'}</ul>${M && M.notes ? M.notes.map((n) => `<p class="note" style="margin-top:8px">${esc(n)}</p>`).join('') : ''}</div>
     </div>
     <p class="note">Pasang di phone: Safari > Share > Add to Home Screen, atau Chrome > Install app.</p>`;
+}
+
+/* ---------- tema ---------- */
+const SKINS = [['biru', 'Biru'], ['putih', 'Putih bersih'], ['lembut', 'Lembut'], ['gelap', 'Gelap']];
+const curSkin = () => document.documentElement.getAttribute('data-mode') || 'biru';
+function setSkin(k) {
+  const r = document.documentElement; r.setAttribute('data-mode', k); r.setAttribute('data-theme', k === 'gelap' ? 'dark' : 'light');
+  LSS('kskTema', k); renderGuide(); route(); toast('Tema ' + SKINS.find((x) => x[0] === k)[1]);
 }
 
 /* ---------- render & route ---------- */
@@ -209,6 +218,7 @@ document.addEventListener('click', (e) => {
   const s = e.target.closest('[data-st]'); if (s) { e.preventDefault(); saveST(s.dataset.st, s.dataset.s); return; }
   const o = e.target.closest('[data-open]');
   if (o) { FILT = { mix: 'Semua', sub: 'Semua', st: 'Semua' }; OPEN.add(o.dataset.open); renderCal(); location.hash = '#kalendar'; setTimeout(() => { const c = $('c-' + o.dataset.open); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
+  const sk = e.target.closest('[data-skin]'); if (sk && sk.tagName === 'BUTTON') { setSkin(sk.dataset.skin); return; }
   const f = e.target.closest('[data-fv]'); if (f) { FILT[f.parentElement.dataset.fk] = f.dataset.fv; renderCal(); return; }
   const c = e.target.closest('[data-copy]');
   if (c) {

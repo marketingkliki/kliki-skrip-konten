@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ms" data-mode="putih" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pilih Tema · Skrip Konten KLIKI</title>
+<meta name="description" content="Banding empat tema latar untuk app Skrip Konten KLIKI.">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap cmp-wrap">
+  <div class="vh"><div><h1>Pilih tema latar</h1><p>Empat contoh skrin sebenar. Boleh tekan tab dalam setiap contoh. Tekan “Guna tema” untuk pakai di phone ni.</p></div><a class="btn ghost" href="./">Balik ke app</a></div>
+  <div class="cmp" id="cmp"></div>
+</main>
+<script>
+(function () {
+  var S = [['biru', 'Biru', 'Bar dan hero biru pekat. Tema asal.'], ['putih', 'Putih bersih', 'Latar putih, biru cuma pada butang dan aksen.'], ['lembut', 'Lembut', 'Latar biru sangat muda, bar biru, hero putih.'], ['gelap', 'Gelap', 'Navy untuk malam atau suka mod gelap.']];
+  var cur; try { cur = localStorage.getItem('kskTema') || 'biru'; } catch (e) { cur = 'biru'; }
+  var el = document.getElementById('cmp');
+  el.innerHTML = S.map(function (x) {
+    return '<figure class="cmp-item"><figcaption><b>' + x[1] + (cur === x[0] ? ' <span class="st st-settle">Dipakai</span>' : '') + '</b><span>' + x[2] + '</span></figcaption>' +
+      '<div class="cmp-row"><iframe title="Tema ' + x[1] + '" loading="lazy" src="index.html?tema=' + x[0] + '#hari-ni"></iframe></div>' +
+      '<button class="btn" type="button" data-k="' + x[0] + '">Guna tema ' + x[1] + '</button></figure>';
+  }).join('');
+  el.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-k]'); if (!b) return;
+    try { localStorage.setItem('kskTema', b.dataset.k); } catch (err) {}
+    location.href = './';
+  });
+})();
+</script>
+</body>
+</html>
