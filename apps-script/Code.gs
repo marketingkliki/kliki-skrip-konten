@@ -14,7 +14,7 @@ var OK_STATUS = ['belum', 'shoot', 'settle'];
 var KEY_RE = /^\d{4}-\d{2}-[A-Za-z0-9_-]{1,24}$/;
 var CU_RE = /^[a-z0-9]{6,16}$/;
 // Status app -> status ClickUp (list CONTENT PIPELINE). Reset tak sentuh ClickUp.
-var CU_STATUS = { shoot: 'approval to edit (hq)', settle: 'published' };
+var CU_STATUS = { shoot: 'shooting (athirah)', settle: 'approval to edit (hq)' };
 var CU_LIST = '1100380000013681'; // list Content Pipeline
 var TZ = 'Asia/Kuala_Lumpur';
 
