@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap">
 <script>(function(){var q=new URLSearchParams(location.search).get('tema'),t;try{t=q||localStorage.getItem('kskTema')}catch(e){t=q}if(['biru','putih','lembut','gelap'].indexOf(t)<0)t='biru';var r=document.documentElement;r.setAttribute('data-mode',t);r.setAttribute('data-theme',t==='gelap'?'dark':'light');var m=document.querySelector('meta[name=color-scheme]');if(m)m.content=t==='gelap'?'dark':'light only'})();</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -60,7 +60,16 @@
   </form>
 </div>
 
+<div id="sbv" hidden role="dialog" aria-modal="true" aria-labelledby="sbvH">
+  <div class="sbv-in">
+    <div class="sbv-h"><div><b id="sbvH"></b><span id="sbvT"></span></div><button type="button" class="btn ghost sm" id="sbvX">Tutup</button></div>
+    <div class="sbv-b"><div class="sbv-f" id="sbvF"></div><div class="sbv-i" id="sbvI"></div></div>
+    <div class="sbv-n"><button type="button" class="btn ghost" id="sbvP">Sebelum</button><button type="button" class="btn" id="sbvN">Seterusnya</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" hidden></div>
+<script src="storyboard.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

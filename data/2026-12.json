@@ -189,7 +189,110 @@
     "WhatsApp dulu nak tau harga. Lain kali phone jatuh, jangan dok kata takpa ja."
    ],
    "ad": null,
-   "clickup": "z8t8qh55df"
+   "clickup": "z8t8qh55df",
+   "sb": [
+    {
+     "k": "Hook",
+     "b": 0,
+     "s": 0,
+     "bg": "kedai",
+     "text": "Expectation",
+     "ts": "pill-hijau",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "phone"
+     },
+     "cam": "Shot sederhana, cahaya cerah, hos tenang"
+    },
+    {
+     "k": "2",
+     "b": 1,
+     "s": 1,
+     "bg": "kedai-merah",
+     "text": "Reality",
+     "ts": "pill-merah",
+     "pos": "atas",
+     "host": {
+      "p": "panik",
+      "f": "dekat",
+      "x": 45,
+      "hold": "phoneKelip"
+     },
+     "cam": "Potong tiba-tiba, zoom masuk laju ke muka",
+     "sfx": "Glitch + bunyi skrin"
+    },
+    {
+     "k": "3",
+     "b": 2,
+     "s": 2,
+     "bg": "kedai-navy",
+     "text": "Kaca *elok*, LCD belum tentu",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "sederhana",
+      "x": 45
+     },
+     "cam": "Hos ke kamera, nada tenang"
+    },
+    {
+     "k": "4",
+     "b": 3,
+     "s": 3,
+     "bg": "meja-repair",
+     "text": "Tukar LCD *siap hari yang sama*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "props": [
+      [
+       "phoneBuka",
+       45,
+       108,
+       1.7
+      ],
+      [
+       "alat",
+       70,
+       128,
+       1.2
+      ],
+      [
+       "tangan",
+       30,
+       132,
+       1.3
+      ]
+     ],
+     "cam": "B-roll technician tukar skrin, dekat"
+    },
+    {
+     "k": "End",
+     "b": 4,
+     "s": 4,
+     "bg": "kedai",
+     "text": "WhatsApp untuk *sebut harga*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "sederhana",
+      "x": 45
+     },
+     "props": [
+      [
+       "jatuh",
+       64,
+       112,
+       1.2
+      ]
+     ],
+     "cam": "Hos jatuhkan phone lagi, sambung balik ke frame pertama (loop)"
+    }
+   ]
   },
   {
    "id": "2026-12-03",
@@ -608,7 +711,165 @@
     "Komen, phone paling lama yang hangpa dok simpan lagi."
    ],
    "ad": null,
-   "clickup": "z8t8qh55dn"
+   "clickup": "z8t8qh55dn",
+   "sb": [
+    {
+     "k": "Hook",
+     "b": -1,
+     "s": 0,
+     "bg": "rumah",
+     "text": "Tell me you're *Malaysian*…",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "dekat",
+      "x": 45
+     },
+     "cam": "Muka dekat, terus cakap tanpa salam"
+    },
+    {
+     "k": "1",
+     "b": 0,
+     "s": 1,
+     "bg": "rumah",
+     "text": "Laci *phone lama*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "sederhana",
+      "x": 30,
+      "hold": "phoneLama"
+     },
+     "props": [
+      [
+       "laci",
+       66,
+       128,
+       1.2
+      ]
+     ],
+     "cam": "Buka laci, keluarkan phone satu-satu"
+    },
+    {
+     "k": "2",
+     "b": 1,
+     "s": 2,
+     "bg": "meja",
+     "text": "Semua rumah ada *laci ni*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "props": [
+      [
+       "phoneLama",
+       22,
+       96,
+       1.3
+      ],
+      [
+       "phone",
+       45,
+       92,
+       1.3
+      ],
+      [
+       "phoneRetak",
+       68,
+       98,
+       1.3
+      ],
+      [
+       "phoneLama",
+       32,
+       128,
+       1.3
+      ],
+      [
+       "phone",
+       58,
+       126,
+       1.3
+      ]
+     ],
+     "cam": "Atas meja dari atas, susun phone"
+    },
+    {
+     "k": "3",
+     "b": 2,
+     "s": 3,
+     "bg": "kedai-navy",
+     "text": "Phone lama jadi *cash*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "sederhana",
+      "x": 45
+     },
+     "props": [
+      [
+       "duit",
+       72,
+       70,
+       1.1
+      ]
+     ],
+     "cam": "Hos ke kamera"
+    },
+    {
+     "k": "4",
+     "b": 3,
+     "s": 4,
+     "bg": "kedai",
+     "text": "Dibayar *hari yang sama*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "gembira",
+      "f": "jauh",
+      "x": 45
+     },
+     "props": [
+      [
+       "kaunter",
+       45,
+       140,
+       1
+      ],
+      [
+       "duit",
+       66,
+       118,
+       0.8
+      ]
+     ],
+     "cam": "Wide di kaunter, serah phone"
+    },
+    {
+     "k": "End",
+     "b": 4,
+     "s": 5,
+     "bg": "rumah",
+     "text": "Phone paling lama *anda?*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "sederhana",
+      "x": 32
+     },
+     "props": [
+      [
+       "laciTutup",
+       66,
+       128,
+       1.2
+      ]
+     ],
+     "cam": "Tutup laci, pandang kamera"
+    }
+   ]
   },
   {
    "id": "2026-12-08",
@@ -1023,7 +1284,148 @@
     "Sebelum tekan checkout, mai test dulu."
    ],
    "ad": null,
-   "clickup": "z8t8qh55dv"
+   "clickup": "z8t8qh55dv",
+   "sb": [
+    {
+     "k": "Hook",
+     "b": -1,
+     "s": 0,
+     "bg": "rumah",
+     "text": "POV: *12.12*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "dekat",
+      "x": 45,
+      "hold": "phone"
+     },
+     "cam": "Dekat, hos atas sofa main phone"
+    },
+    {
+     "k": "1",
+     "b": 0,
+     "s": 1,
+     "bg": "rumah",
+     "text": "12.12 *checkout*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "gembira",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "phone"
+     },
+     "props": [
+      [
+       "checkout",
+       66,
+       58,
+       1
+      ]
+     ],
+     "cam": "Tekan checkout, muka gembira",
+     "sfx": "Ka-ching"
+    },
+    {
+     "k": "2",
+     "b": 1,
+     "s": 2,
+     "bg": "rumah",
+     "text": "Hari ke-5…",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "bosan",
+      "f": "sederhana",
+      "x": 34
+     },
+     "props": [
+      [
+       "jam",
+       70,
+       62,
+       1.2
+      ]
+     ],
+     "cam": "Hos tunggu, jam berpusing (laju)",
+     "sfx": "Tik-tok jam"
+    },
+    {
+     "k": "3",
+     "b": 2,
+     "s": 3,
+     "bg": "rumah",
+     "text": "Eh, *bukan yang ni*…",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "keliru",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "parcel"
+     },
+     "cam": "Buka kotak, muka keliru"
+    },
+    {
+     "k": "4",
+     "b": 3,
+     "s": 4,
+     "bg": "kedai-navy",
+     "text": "*Pegang* & test dulu",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "phone"
+     },
+     "cam": "Hos ke kamera di kedai"
+    },
+    {
+     "k": "5",
+     "b": 4,
+     "s": 5,
+     "bg": "kedai",
+     "text": "Phone baru: *warranty 1 tahun*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "props": [
+      [
+       "rak",
+       45,
+       104,
+       1.5
+      ]
+     ],
+     "cam": "B-roll rak phone baru, gerak perlahan"
+    },
+    {
+     "k": "End",
+     "b": 5,
+     "s": 6,
+     "bg": "kedai",
+     "text": "Datang *test* dulu",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "dekat",
+      "x": 45,
+      "hold": "phone"
+     },
+     "props": [
+      [
+       "checkout",
+       66,
+       62,
+       0.9
+      ]
+     ],
+     "cam": "Jari atas butang checkout, berhenti"
+    }
+   ]
   },
   {
    "id": "2026-12-13",
@@ -1254,7 +1656,143 @@
     "Hangpa pernah jumpa red flag apa? Komen."
    ],
    "ad": null,
-   "clickup": "z8t8qh55dy"
+   "clickup": "z8t8qh55dy",
+   "sb": [
+    {
+     "k": "Hook",
+     "b": -1,
+     "s": 0,
+     "bg": "kedai-navy",
+     "text": "Red flag *kedai repair*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "benderaM"
+     },
+     "cam": "Hos pegang bendera merah, terus cakap"
+    },
+    {
+     "k": "1",
+     "b": 0,
+     "s": 1,
+     "bg": "kad-merah",
+     "text": "Buka dulu, *harga kemudian*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "benderaM"
+     },
+     "lbl": "RED FLAG",
+     "cam": "Potong laju, kad merah",
+     "sfx": "Buzz"
+    },
+    {
+     "k": "2",
+     "b": 1,
+     "s": 2,
+     "bg": "kad-hijau",
+     "text": "Check, terang, harga, *baru buat*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "benderaH"
+     },
+     "lbl": "GREEN FLAG",
+     "sfx": "Ding"
+    },
+    {
+     "k": "3",
+     "b": 2,
+     "s": 3,
+     "bg": "kad-merah",
+     "text": "Tiada *warranty*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "benderaM"
+     },
+     "lbl": "RED FLAG",
+     "sfx": "Buzz"
+    },
+    {
+     "k": "4",
+     "b": 3,
+     "s": 4,
+     "bg": "kad-hijau",
+     "text": "Warranty *1 hingga 3 bulan*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "benderaH"
+     },
+     "lbl": "GREEN FLAG",
+     "sfx": "Ding"
+    },
+    {
+     "k": "5",
+     "b": 4,
+     "s": 5,
+     "bg": "kad-merah",
+     "text": "Semua siap *10 minit*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "benderaM"
+     },
+     "lbl": "RED FLAG",
+     "sfx": "Buzz"
+    },
+    {
+     "k": "6",
+     "b": 5,
+     "s": 6,
+     "bg": "kad-hijau",
+     "text": "*Jujur* pasal masa",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "benderaH"
+     },
+     "lbl": "GREEN FLAG",
+     "sfx": "Ding"
+    },
+    {
+     "k": "End",
+     "b": 6,
+     "s": 7,
+     "bg": "kedai-navy",
+     "text": "Red flag *anda?*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "dekat",
+      "x": 45
+     },
+     "cam": "Dekat, soalan komen"
+    }
+   ]
   },
   {
    "id": "2026-12-16",
@@ -1598,7 +2136,119 @@
     "Tag member yang ada kotak lagu ni."
    ],
    "ad": null,
-   "clickup": "z8t8qh55e3"
+   "clickup": "z8t8qh55e3",
+   "sb": [
+    {
+     "k": "Hook",
+     "b": -1,
+     "s": 0,
+     "bg": "rumah",
+     "text": "Kemas rumah, *jumpa ni*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "terkejut",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "kotak"
+     },
+     "cam": "Pegang kotak, terus ke kamera"
+    },
+    {
+     "k": "1",
+     "b": 0,
+     "s": 1,
+     "bg": "rumah",
+     "text": "Kemas rumah *hujung tahun*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "jauh",
+      "x": 32
+     },
+     "props": [
+      [
+       "almari",
+       70,
+       112,
+       1.1
+      ]
+     ],
+     "cam": "Montaj 3-4 klip kemas almari",
+     "sfx": "Bunyi kemas, tiada dialog"
+    },
+    {
+     "k": "2",
+     "b": 1,
+     "s": 2,
+     "bg": "rumah",
+     "text": "Eh…",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "terkejut",
+      "f": "dekat",
+      "x": 45,
+      "hold": "phoneLama"
+     },
+     "cam": "Dekat, belek phone lama"
+    },
+    {
+     "k": "3",
+     "b": 2,
+     "s": 3,
+     "bg": "kedai-navy",
+     "text": "Jangan *buang* dulu",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "cakap",
+      "f": "sederhana",
+      "x": 45
+     },
+     "cam": "Hos ke kamera"
+    },
+    {
+     "k": "4",
+     "b": 3,
+     "s": 4,
+     "bg": "kedai",
+     "text": "Rosak pun boleh, *asal boleh hidup*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "gembira",
+      "f": "jauh",
+      "x": 45
+     },
+     "props": [
+      [
+       "kaunter",
+       45,
+       140,
+       1
+      ]
+     ],
+     "cam": "Kaunter KLIKI Pendang, logo nampak besar"
+    },
+    {
+     "k": "End",
+     "b": 4,
+     "s": 5,
+     "bg": "rumah",
+     "text": "*Tag* kawan",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "sederhana",
+      "x": 45,
+      "hold": "kotak"
+     },
+     "cam": "Tutup kotak, senyum"
+    }
+   ]
   },
   {
    "id": "2026-12-20",
@@ -2436,7 +3086,132 @@
     "Terima kasih semua yang percaya KLIKI tahun ni. Tahun depan giliran hangpa pulak upgrade? WhatsApp kami untuk anggaran."
    ],
    "ad": null,
-   "clickup": "z8t8qh55f6"
+   "clickup": "z8t8qh55f6",
+   "sb": [
+    {
+     "k": "Hook",
+     "b": -1,
+     "s": 0,
+     "bg": "kad-navy",
+     "text": "KLIKI *Wrapped* 2026",
+     "ts": "kad",
+     "pos": "tengah",
+     "props": [
+      [
+       "bintang",
+       20,
+       40,
+       1
+      ],
+      [
+       "bintang",
+       72,
+       126,
+       0.8
+      ]
+     ],
+     "cam": "Muzik upbeat, kad masuk laju"
+    },
+    {
+     "k": "1",
+     "b": 0,
+     "s": 1,
+     "bg": "kad-biru",
+     "text": "Paling banyak *trade-in*",
+     "ts": "kad",
+     "pos": "atas",
+     "props": [
+      [
+       "phone",
+       45,
+       112,
+       2.2
+      ]
+     ],
+     "sub": "[DATA]"
+    },
+    {
+     "k": "2",
+     "b": 1,
+     "s": 2,
+     "bg": "kad-kuning",
+     "text": "Upgrade paling *popular*",
+     "ts": "kad",
+     "pos": "atas",
+     "props": [
+      [
+       "phoneLama",
+       28,
+       116,
+       1.7
+      ],
+      [
+       "panah",
+       45,
+       116,
+       1
+      ],
+      [
+       "phone",
+       64,
+       116,
+       1.9
+      ]
+     ],
+     "sub": "[DATA] → [DATA]"
+    },
+    {
+     "k": "3",
+     "b": 2,
+     "s": 3,
+     "bg": "kad-navy",
+     "text": "Customer upgrade *2026*",
+     "ts": "kad",
+     "pos": "atas",
+     "props": [
+      [
+       "flip",
+       45,
+       104,
+       1.2
+      ]
+     ],
+     "cam": "Flip counter, nombor sebenar sahaja"
+    },
+    {
+     "k": "4",
+     "b": 3,
+     "s": 4,
+     "bg": "kad-merah",
+     "text": "Outlet paling *sibuk*",
+     "ts": "kad",
+     "pos": "atas",
+     "props": [
+      [
+       "pin",
+       45,
+       112,
+       1.6
+      ]
+     ],
+     "sub": "[DATA]"
+    },
+    {
+     "k": "End",
+     "b": 4,
+     "s": 5,
+     "bg": "kedai-navy",
+     "text": "Terima kasih *2026*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "gembira",
+      "f": "sederhana",
+      "x": 45
+     },
+     "cam": "Hos ke kamera, senyum"
+    }
+   ]
   },
   {
    "id": "2026-12-30",
@@ -2642,7 +3417,131 @@
     "Selamat tahun baru dari KLIKI. Komen resolusi hangpa."
    ],
    "ad": null,
-   "clickup": "z8t8qh55fk"
+   "clickup": "z8t8qh55fk",
+   "sb": [
+    {
+     "k": "Hook",
+     "b": -1,
+     "s": 0,
+     "bg": "rumah",
+     "text": "Resolusi *2027*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "senyum",
+      "f": "dekat",
+      "x": 45,
+      "hold": "kertas"
+     },
+     "cam": "Dekat, pegang kertas resolusi"
+    },
+    {
+     "k": "1",
+     "b": 0,
+     "s": 1,
+     "bg": "meja",
+     "text": "1. Minum air lebih · 2. Tidur awal",
+     "ts": "kecil",
+     "pos": "atas",
+     "props": [
+      [
+       "kertas2",
+       45,
+       108,
+       1.6
+      ]
+     ],
+     "cam": "Dari atas, tangan tulis"
+    },
+    {
+     "k": "2",
+     "b": 1,
+     "s": 2,
+     "bg": "meja",
+     "text": "3. Kosongkan *laci phone lama*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "props": [
+      [
+       "kertas3",
+       45,
+       108,
+       1.6
+      ]
+     ],
+     "cam": "Tick nombor 3",
+     "sfx": "Ding"
+    },
+    {
+     "k": "3",
+     "b": 2,
+     "s": 3,
+     "bg": "kedai",
+     "text": "Tolak phone, *dibayar hari yang sama*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "gembira",
+      "f": "jauh",
+      "x": 45
+     },
+     "props": [
+      [
+       "kaunter",
+       45,
+       140,
+       1
+      ]
+     ],
+     "cam": "Kaunter KLIKI Pendang, logo besar"
+    },
+    {
+     "k": "4",
+     "b": 3,
+     "s": 4,
+     "bg": "kad-biru",
+     "text": "Semua outlet *terima*",
+     "ts": "kad",
+     "pos": "atas",
+     "props": [
+      [
+       "outlet",
+       45,
+       100,
+       1
+      ]
+     ]
+    },
+    {
+     "k": "End",
+     "b": 4,
+     "s": 5,
+     "bg": "kad-navy",
+     "text": "Selamat *tahun baru*",
+     "ts": "tajuk",
+     "pos": "atas",
+     "host": {
+      "p": "gembira",
+      "f": "sederhana",
+      "x": 45
+     },
+     "props": [
+      [
+       "bungaApi",
+       20,
+       58,
+       1
+      ],
+      [
+       "bungaApi",
+       72,
+       46,
+       0.8
+      ]
+     ],
+     "cam": "Bunga api kecil, soalan komen"
+    }
+   ]
   }
  ]
 }

@@ -17,7 +17,8 @@ Link: https://marketingkliki.github.io/kliki-skrip-konten/
 
 1. Buat `data/YYYY-MM.json` ikut bentuk `data/2026-12.json`:
    - `id`, `label`, `targets`, `offDays` (0 = Ahad … 3 = Rabu), `notes`, `sessions` (turun padang: `date`, `label`, `outlet`, `tips`)
-   - `items`: setiap video ada `id` (unik, mula dengan `YYYY-MM-`, contoh `2027-01-05`), `name` (sama dengan nama task ClickUp), `post`, `shoot` (YYYY-MM-DD, sama dengan due date ClickUp), `mix`, `sub`, `outlet` (AOR, PDG, KUL atau kosong untuk base SP), `hooks`, `beats`, `cta`, `note`, `script` (perenggan skrip penuh loghat Kedah) dan `ad` (untuk Promo, atau `null`).
+   - `items`: setiap video ada `id` (unik, mula dengan `YYYY-MM-`, contoh `2027-01-05`), `name` (sama dengan nama task ClickUp), `post`, `shoot` (YYYY-MM-DD, sama dengan due date ClickUp), `mix`, `sub`, `outlet` (AOR, PDG, KUL atau kosong untuk base SP), `hooks`, `beats`, `cta`, `note`, `script` (perenggan skrip penuh loghat Kedah), `ad` (untuk Promo, atau `null`) dan `sb` (storyboard bergambar, pilihan, biasanya untuk Trend).
+   - `sb`: senarai frame `{k, b, s, bg, text, ts, pos, host, props, lbl, sub, cam, sfx}`. `b` = indeks beat (-1 untuk hook), `s` = indeks baris skrip, `*kata*` = kata kunci kuning serif. Latar, pose hos dan prop yang ada tersenarai dalam `storyboard.js`.
 2. Tambah `{ "id": "YYYY-MM", "label": "Nama Bulan YYYY" }` dalam `data/months.json`.
 3. Commit dan push. App pilih bulan semasa secara automatik; bulan lain boleh dipilih di atas.
 
@@ -37,6 +38,7 @@ Repo ni public, jadi skrip boleh dibaca sesiapa yang ada link. URL Apps Script n
 
 ```
 index.html, style.css, app.js   app (vanilla JS, tiada build)
+storyboard.js                   lukisan frame storyboard 9:16 dari medan `sb`
 data/months.json                senarai bulan
 data/YYYY-MM.json               kandungan satu bulan
 sw.js, manifest.webmanifest     PWA (rangkaian dulu, cache bila offline)

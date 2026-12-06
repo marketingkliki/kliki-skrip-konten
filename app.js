@@ -129,6 +129,7 @@ function dayCard(it) {
         <span class="smeta">${st && st.t && s !== 'belum' ? `${SL[s]} pada ${fmtT(st.t)}${st.by ? ' oleh ' + esc(st.by) : ''}` : ''}</span></div>
       <div class="full"><div class="lab">Skrip penuh loghat Kedah, lebih kurang ${Math.round(words(it) / 2.4)} saat</div>${it.script.map((l) => `<p>${fx(l)}</p>`).join('')}<button class="btn sm" type="button" data-copy="script" data-id="${it.id}" style="justify-self:start;margin-top:4px">Salin skrip penuh</button></div>
       <div><div class="lab">Hook (3 saat pertama)</div><div class="hooks">${hooks}</div></div>
+      ${window.SB ? SB.strip(it) : ''}
       <div><div class="lab">Plan footage ikut beat</div><div class="beats"><table><thead><tr><th>#</th><th>Visual</th><th>Teks skrin</th></tr></thead><tbody>${beats}</tbody></table></div></div>
       <div class="stat"><span>CTA: ${fx(it.cta)}</span><span>Lokasi: ${esc(locOf(it))}</span>${it.note ? `<span>Nota: ${fx(it.note)}</span>` : ''}</div>
       ${ad}
@@ -186,7 +187,7 @@ function renderGuide() {
   const ses = M && M.sessions ? M.sessions.map((s) => `<li><b>${dl(s.date)}</b>: ${esc(s.label)}. ${esc(s.tips || '')}</li>`).join('') : '';
   v.innerHTML = `<div class="vh"><div><h1>Panduan</h1><p>Untuk hos dan team marketing.</p></div></div>
     <div class="grid3">
-      <div class="card"><h3>Cara guna app</h3><ul><li><b>Hari ni</b> tunjuk video yang kena shoot, yang lewat dan yang seterusnya.</li><li><b>Mod rakam</b> jadikan phone teleprompter. Tekan perenggan atau Seterusnya. Skrin kekal hidup.</li><li>Tekan <b>Dah shoot</b> lepas rakam, <b>Dah settle</b> bila video dah siap dan post.</li><li>Tekan bulatan nama di atas untuk isi nama anda.</li></ul></div>
+      <div class="card"><h3>Cara guna app</h3><ul><li><b>Hari ni</b> tunjuk video yang kena shoot, yang lewat dan yang seterusnya.</li><li><b>Mod rakam</b> jadikan phone teleprompter. Tekan perenggan atau Seterusnya. Skrin kekal hidup.</li><li>Video <b>Trend</b> ada <b>storyboard</b> bergambar: setiap frame tunjuk rupa video siap. Tekan frame untuk lihat besar dan baca arahan kamera.</li><li>Tekan <b>Dah shoot</b> lepas rakam, <b>Dah settle</b> bila video dah siap dan post.</li><li>Tekan bulatan nama di atas untuk isi nama anda.</li></ul></div>
       <div class="card"><h3>Masa rakam</h3><ul><li>Hafal hook dan ayat terakhir. Tengah boleh ikut gaya sendiri.</li><li>Terus cakap hook, tiada salam atau tarik nafas dulu.</li><li>Tenaga lebih sikit dari biasa. Cakap pada seorang orang.</li><li>Ulang ikut beat. Satu ayat gagal 3 kali, ubah ayat tu.</li><li>Fakta, harga dan warranty jangan ubah. Teks kuning [ ] kena isi dulu.</li></ul></div>
       <div class="card"><h3>Tema paparan</h3><p class="note">Pilih latar yang paling selesa. Tersimpan dalam phone ni.</p><div class="skins">${SKINS.map(([k, l]) => `<button type="button" data-skin="${k}" aria-pressed="${curSkin() === k}">${l}</button>`).join('')}</div></div>
       <div class="card"><h3>Turun padang</h3><ul>${ses || '<li>Tiada sesi bulan ni.</li>'}</ul>${M && M.notes ? M.notes.map((n) => `<p class="note" style="margin-top:8px">${esc(n)}</p>`).join('') : ''}</div>
@@ -216,6 +217,7 @@ window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); })
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
   const r = e.target.closest('[data-rec]'); if (r) { openRec(r.dataset.rec); return; }
+  const sb = e.target.closest('[data-sb]'); if (sb) { SB.open(byId(sb.dataset.sb), +sb.dataset.i); return; }
   const s = e.target.closest('[data-st]'); if (s) { e.preventDefault(); saveST(s.dataset.st, s.dataset.s); return; }
   const o = e.target.closest('[data-open]');
   if (o) { FILT = { mix: 'Semua', sub: 'Semua', st: 'Semua' }; OPEN.add(o.dataset.open); renderCal(); location.hash = '#kalendar'; setTimeout(() => { const c = $('c-' + o.dataset.open); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
