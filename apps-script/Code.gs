@@ -6,15 +6,17 @@
  * Kunci status = id video dalam data/YYYY-MM.json, contoh 2026-12-05.
  * ClickUp: token peribadi dalam Project Settings > Script Properties, nama CLICKUP_TOKEN.
  * Tanpa token, status tetap disimpan dalam sheet; ClickUp dilangkau.
- * Tarikh shoot: doGet?ids=<id task ClickUp, dipisah koma> pulangkan due date setiap task
- * (yyyy-MM-dd waktu Malaysia) dari list Content Pipeline, cache 5 minit.
+ * Dua hala: doGet?ids=<id task ClickUp, dipisah koma> pulangkan due date (yyyy-MM-dd waktu Malaysia)
+ * dan status setiap task dari list Content Pipeline (cache 5 minit). App ikut status ClickUp.
  */
 var TAB = 'Status';
 var OK_STATUS = ['belum', 'shoot', 'settle'];
 var KEY_RE = /^\d{4}-\d{2}-[A-Za-z0-9_-]{1,24}$/;
 var CU_RE = /^[a-z0-9]{6,16}$/;
-// Status app -> status ClickUp (list CONTENT PIPELINE). Reset tak sentuh ClickUp.
-var CU_STATUS = { shoot: 'shooting (athirah)', settle: 'approval to edit (hq)' };
+// Status app -> status ClickUp (list CONTENT PIPELINE). Reset dalam app pulangkan ke approval to shoot.
+var CU_STATUS = { belum: 'approval to shoot (gm/hq)', shoot: 'shooting (athirah)', settle: 'approval to edit (hq)' };
+// Status ClickUp yang dikira "Dah settle" dalam app. Status lain sebelum shooting = Belum shoot.
+var CU_SETTLE = ['approval to edit (hq)', 'editing', 'approval to post (hq)', 'revision', 'approved', 'published'];
 var CU_LIST = '1100380000013681'; // list Content Pipeline
 var TZ = 'Asia/Kuala_Lumpur';
 
@@ -44,10 +46,10 @@ function ujiClickup() {
   Logger.log('ClickUp ' + res.getResponseCode() + ': ' + (res.getResponseCode() === 200 ? JSON.parse(res.getContentText()).user.username : res.getContentText()));
 }
 
-/** Due date semua task dalam list Content Pipeline: { idTask: 'yyyy-MM-dd' }. Cache 5 minit. */
-function dueAll_() {
+/** Due date dan status semua task dalam list Content Pipeline: { idTask: { d: 'yyyy-MM-dd', s: 'status ClickUp' } }. Cache 5 minit. */
+function cuAll_() {
   var cache = CacheService.getScriptCache();
-  var hit = cache.get('due');
+  var hit = cache.get('cu');
   if (hit) return JSON.parse(hit);
   var token = token_();
   if (!token) return null;
@@ -58,31 +60,46 @@ function dueAll_() {
     if (res.getResponseCode() !== 200) return null;
     var j = JSON.parse(res.getContentText());
     (j.tasks || []).forEach(function (t) {
-      if (t.due_date) out[t.id] = Utilities.formatDate(new Date(Number(t.due_date)), TZ, 'yyyy-MM-dd');
+      out[t.id] = {
+        d: t.due_date ? Utilities.formatDate(new Date(Number(t.due_date)), TZ, 'yyyy-MM-dd') : '',
+        s: t.status && t.status.status ? String(t.status.status).toLowerCase() : ''
+      };
     });
     if (j.last_page || !(j.tasks || []).length) break;
   }
-  try { cache.put('due', JSON.stringify(out), 300); } catch (e) {}
+  try { cache.put('cu', JSON.stringify(out), 300); } catch (e) {}
   return out;
 }
 
-function due_(idsParam) {
+/** Status ClickUp -> status app. */
+function toApp_(st) {
+  if (st === 'shooting (athirah)') return 'shoot';
+  if (CU_SETTLE.indexOf(st) >= 0) return 'settle';
+  return st ? 'belum' : '';
+}
+
+/** Untuk id yang diminta: { due: { id: tarikh }, cust: { id: status app } }, atau null kalau ClickUp tak dapat dibaca. */
+function cu_(idsParam) {
   var ids = String(idsParam || '').split(',').filter(function (x) { return CU_RE.test(x); }).slice(0, 200);
   if (!ids.length) return undefined;
   try {
-    var all = dueAll_();
+    var all = cuAll_();
     if (!all) return null;
-    var out = {};
-    ids.forEach(function (id) { if (all[id]) out[id] = all[id]; });
-    return out;
+    var due = {}, cust = {};
+    ids.forEach(function (id) {
+      var t = all[id]; if (!t) return;
+      if (t.d) due[id] = t.d;
+      var a = toApp_(t.s); if (a) cust[id] = a;
+    });
+    return { due: due, cust: cust };
   } catch (e) { return null; }
 }
 
-/** Jalankan dari editor untuk uji bacaan due date ClickUp. */
+/** Jalankan dari editor untuk uji bacaan due date dan status ClickUp. */
 function ujiDueDate() {
-  CacheService.getScriptCache().remove('due');
-  var all = dueAll_();
-  Logger.log(all ? Object.keys(all).length + ' task ada due date. Contoh: ' + JSON.stringify(all).slice(0, 200) : 'Gagal baca ClickUp (semak CLICKUP_TOKEN)');
+  CacheService.getScriptCache().remove('cu');
+  var all = cuAll_();
+  Logger.log(all ? Object.keys(all).length + ' task dibaca. Contoh: ' + JSON.stringify(all).slice(0, 300) : 'Gagal baca ClickUp (semak CLICKUP_TOKEN)');
 }
 
 function json_(obj) {
@@ -125,7 +142,10 @@ function all_() {
 }
 
 function doGet(e) {
-  try { return json_({ ok: true, data: all_(), due: due_(e && e.parameter && e.parameter.ids) }); }
+  try {
+    var cu = cu_(e && e.parameter && e.parameter.ids);
+    return json_({ ok: true, data: all_(), due: cu ? cu.due : cu, cust: cu ? cu.cust : cu });
+  }
   catch (err) { return json_({ ok: false, error: String(err) }); }
 }
 
@@ -147,6 +167,7 @@ function doPost(e) {
     var vals = [[k, title, s, new Date(), by]];
     if (row) sh.getRange(row, 1, 1, 5).setValues(vals); else sh.appendRow(vals[0]);
     var cu = clickup_(String(b.cu || ''), s);
+    if (cu === 'ok') { try { CacheService.getScriptCache().remove('cu'); } catch (x) {} }
     return json_({ ok: true, data: all_(), clickup: cu });
   } catch (err) {
     return json_({ ok: false, error: String(err) });

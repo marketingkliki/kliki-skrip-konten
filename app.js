@@ -7,7 +7,7 @@ const HN = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
 const BL = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
 const OUTLET = { AOR: 'Alor Setar', PDG: 'Pendang', KUL: 'Kelang Lama', SGP: 'Sungai Petani' };
 
-let MONTHS = [], M = null, ST = {}, DUE = {}, FILT = { mix: 'Semua', sub: 'Semua', st: 'Semua' };
+let MONTHS = [], M = null, ST = {}, DUE = {}, CUST = {}, SHEET = {}, FILT = { mix: 'Semua', sub: 'Semua', st: 'Semua' };
 const OPEN = new Set();
 const $ = (id) => document.getElementById(id);
 const LS = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -57,30 +57,47 @@ function applyDue() {
     s.date = top || s.date0;
   });
 }
+/* Status ikut ClickUp bila ada (dua hala); sheet jadi sandaran dan simpan masa/nama. */
+function applyCU() {
+  ST = Object.assign({}, SHEET);
+  items().forEach((x) => {
+    const c = x.clickup && CUST[x.clickup]; if (!c || !SL[c]) return;
+    const sh = SHEET[x.id];
+    if (!sh || sh.s !== c) ST[x.id] = { s: c, t: '', by: 'ClickUp' };
+  });
+}
 async function loadST() {
-  try { ST = JSON.parse(LS('kskST2') || '{}'); } catch (e) { ST = {}; }
+  try { SHEET = JSON.parse(LS('kskST2') || '{}'); } catch (e) { SHEET = {}; }
   try { DUE = JSON.parse(LS('kskDue') || '{}'); } catch (e) { DUE = {}; }
-  applyDue();
+  try { CUST = JSON.parse(LS('kskCU') || '{}'); } catch (e) { CUST = {}; }
+  applyDue(); applyCU();
   if (!API_URL) { setSync('err', 'Status dalam phone ni sahaja'); return; }
   try {
     const ids = items().map((x) => x.clickup).filter(Boolean).join(',');
     const r = await fetch(API_URL + '?t=' + Date.now() + (ids ? '&ids=' + ids : ''), { redirect: 'follow' });
     const j = await r.json(); if (!j.ok) throw new Error(j.error);
-    ST = j.data || {}; LSS('kskST2', JSON.stringify(ST));
+    SHEET = j.data || {}; LSS('kskST2', JSON.stringify(SHEET));
+    if (j.cust && typeof j.cust === 'object') { ids.split(',').forEach((id) => { if (!j.cust[id]) delete CUST[id]; }); CUST = Object.assign(CUST, j.cust); LSS('kskCU', JSON.stringify(CUST)); }
+    applyCU();
     if (j.due && typeof j.due === 'object') { ids.split(',').forEach((id) => { if (!j.due[id]) delete DUE[id]; }); DUE = Object.assign(DUE, j.due); LSS('kskDue', JSON.stringify(DUE)); applyDue(); }
     setSync('ok', 'Sync ' + new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' }));
   } catch (e) { setSync('err', 'Offline, status terakhir'); }
 }
 async function saveST(id, s) {
   const it = byId(id); const by = LS('kskNama') || '';
-  ST[id] = { s, t: new Date().toISOString(), by }; LSS('kskST2', JSON.stringify(ST)); renderAll();
+  const prevCU = it && it.clickup ? CUST[it.clickup] : undefined;
+  SHEET[id] = { s, t: new Date().toISOString(), by }; LSS('kskST2', JSON.stringify(SHEET));
+  if (it && it.clickup) CUST[it.clickup] = s;
+  applyCU(); renderAll();
   if (s !== 'belum') toast(`${SL[s]}: ${it ? it.name : id}`);
   if (!API_URL) return;
   setSync('', 'Menyimpan');
   try {
     const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: id, s, by, title: it ? it.name : '', cu: it && it.clickup ? it.clickup : '' }), redirect: 'follow' });
     const j = await r.json(); if (!j.ok) throw new Error(j.error);
-    ST = j.data || ST; LSS('kskST2', JSON.stringify(ST)); setSync('ok', j.clickup === 'ok' ? 'Disimpan, ClickUp dikemas kini' : 'Disimpan'); if (j.clickup && j.clickup !== 'ok' && j.clickup !== 'skip') toast('Status disimpan, tapi ClickUp gagal dikemas kini'); renderAll();
+    SHEET = j.data || SHEET; LSS('kskST2', JSON.stringify(SHEET));
+    if (it && it.clickup) { if (j.clickup === 'ok') CUST[it.clickup] = s; else if (prevCU) CUST[it.clickup] = prevCU; else delete CUST[it.clickup]; LSS('kskCU', JSON.stringify(CUST)); }
+    applyCU(); setSync('ok', j.clickup === 'ok' ? 'Disimpan, ClickUp dikemas kini' : 'Disimpan'); if (j.clickup && j.clickup !== 'ok' && j.clickup !== 'skip') toast('Status disimpan, tapi ClickUp gagal dikemas kini'); renderAll();
   } catch (e) { setSync('err', 'Gagal simpan'); toast('Gagal simpan. Cuba lagi bila ada internet.'); }
 }
 
@@ -142,7 +159,7 @@ function dayCard(it) {
         <button class="sbtn s-shoot" type="button" data-st="${it.id}" data-s="shoot" data-on="${s === 'shoot' ? 1 : 0}">Dah shoot</button>
         <button class="sbtn s-settle" type="button" data-st="${it.id}" data-s="settle" data-on="${s === 'settle' ? 1 : 0}">Dah settle</button>
         ${s !== 'belum' ? `<button class="sbtn" type="button" data-st="${it.id}" data-s="belum">Reset</button>` : ''}
-        <span class="smeta">${st && st.t && s !== 'belum' ? `${SL[s]} pada ${fmtT(st.t)}${st.by ? ' oleh ' + esc(st.by) : ''}` : ''}</span></div>
+        <span class="smeta">${st && st.t && s !== 'belum' ? `${SL[s]} pada ${fmtT(st.t)}${st.by ? ' oleh ' + esc(st.by) : ''}` : st && st.by === 'ClickUp' ? 'Ikut status ClickUp' : ''}</span></div>
       <div class="full"><div class="lab">Skrip penuh loghat Kedah, lebih kurang ${Math.round(words(it) / 2.4)} saat</div>${it.script.map((l) => `<p>${fx(l)}</p>`).join('')}<button class="btn sm" type="button" data-copy="script" data-id="${it.id}" style="justify-self:start;margin-top:4px">Salin skrip penuh</button></div>
       <div><div class="lab">Hook (3 saat pertama)</div><div class="hooks">${hooks}</div></div>
       ${window.SB ? SB.strip(it) : ''}
@@ -231,7 +248,7 @@ function renderGuide() {
   const ses = M && M.sessions ? M.sessions.map((s) => `<li><b>${dl(s.date)}</b>: ${esc(s.label)}. ${esc(s.tips || '')}</li>`).join('') : '';
   v.innerHTML = `<div class="vh"><div><h1>Panduan</h1><p>Untuk hos dan team marketing.</p></div></div>
     <div class="grid3">
-      <div class="card"><h3>Cara guna app</h3><ul><li><b>Hari ni</b> tunjuk video yang kena shoot, yang lewat dan yang seterusnya.</li><li><b>Mod rakam</b> jadikan phone teleprompter. Tekan perenggan atau Seterusnya. Skrin kekal hidup.</li><li>Video <b>Trend</b> ada <b>storyboard</b> bergambar: setiap frame tunjuk rupa video siap. Tekan frame untuk lihat besar dan baca arahan kamera.</li><li>Tekan <b>Dah shoot</b> lepas rakam (ClickUp jadi shooting), <b>Dah settle</b> bila footage dah siap dihantar untuk edit (ClickUp jadi approval to edit).</li><li>Tekan bulatan nama di atas untuk isi nama anda.</li></ul></div>
+      <div class="card"><h3>Cara guna app</h3><ul><li><b>Hari ni</b> tunjuk video yang kena shoot, yang lewat dan yang seterusnya.</li><li><b>Mod rakam</b> jadikan phone teleprompter. Tekan perenggan atau Seterusnya. Skrin kekal hidup.</li><li>Video <b>Trend</b> ada <b>storyboard</b> bergambar: setiap frame tunjuk rupa video siap. Tekan frame untuk lihat besar dan baca arahan kamera.</li><li>Tekan <b>Dah shoot</b> lepas rakam (ClickUp jadi shooting), <b>Dah settle</b> bila footage dah siap dihantar untuk edit (ClickUp jadi approval to edit). Status dua hala: tukar dalam ClickUp, app ikut dalam masa lebih kurang 5 minit.</li><li>Tekan bulatan nama di atas untuk isi nama anda.</li></ul></div>
       <div class="card"><h3>Masa rakam</h3><ul><li>Hafal hook dan ayat terakhir. Tengah boleh ikut gaya sendiri.</li><li>Terus cakap hook, tiada salam atau tarik nafas dulu.</li><li>Tenaga lebih sikit dari biasa. Cakap pada seorang orang.</li><li>Ulang ikut beat. Satu ayat gagal 3 kali, ubah ayat tu.</li><li>Fakta, harga dan warranty jangan ubah. Teks kuning [ ] kena isi dulu.</li></ul></div>
       <div class="card"><h3>Tema paparan</h3><p class="note">Pilih latar yang paling selesa. Tersimpan dalam phone ni.</p><div class="skins">${SKINS.map(([k, l]) => `<button type="button" data-skin="${k}" aria-pressed="${curSkin() === k}">${l}</button>`).join('')}</div></div>
       <div class="card"><h3>Turun padang</h3><ul>${ses || '<li>Tiada sesi bulan ni.</li>'}</ul>${M && M.notes ? M.notes.map((n) => `<p class="note" style="margin-top:8px">${esc(n)}</p>`).join('') : ''}</div>
