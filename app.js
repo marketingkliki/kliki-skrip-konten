@@ -63,7 +63,7 @@ function applyCU() {
   items().forEach((x) => {
     const c = x.clickup && CUST[x.clickup]; if (!c || !SL[c]) return;
     const sh = SHEET[x.id];
-    if (!sh || sh.s !== c) ST[x.id] = { s: c, t: '', by: 'ClickUp' };
+    if (sh ? sh.s !== c : c !== 'belum') ST[x.id] = { s: c, t: '', by: 'ClickUp' };
   });
 }
 async function loadST() {
