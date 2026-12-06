@@ -135,23 +135,51 @@ function dayCard(it) {
       ${ad}
     </div></details>`;
 }
+let CALV = LS('kskCalV') || 'grid', CALDAY = null;
+const shortName = (n) => n.split(' (')[0];
+const ABBR = { Buyback: 'BB', Repair: 'RP', 'Trade-in': 'TI', Phone: 'PH' };
+const abbr = (n) => { const m = shortName(n).match(/^(.*?)\s*(\d+)$/); return m ? (ABBR[m[1]] || m[1].slice(0, 2)) + m[2] : shortName(n); };
+function calGrid(list) {
+  const [y, m] = M.id.split('-').map(Number), first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate(), t = todayISO();
+  const iso = (d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  let cells = '';
+  for (let i = 0; i < first.getDay(); i++) cells += '<div class="cd pad"></div>';
+  for (let d = 1; d <= days; d++) {
+    const k = iso(d), vids = list.filter((x) => x.shoot === k), ses = (M.sessions || []).find((s) => s.date === k);
+    const off = (M.offDays || []).includes(new Date(y, m - 1, d).getDay());
+    const done = vids.length && vids.every((x) => stOf(x.id) !== 'belum');
+    const cls = ['cd', k === t ? 'today' : '', k === CALDAY ? 'sel' : '', off ? 'off' : '', vids.length ? 'has' : '', ses ? 'ses' : '', done ? 'done' : ''].filter(Boolean).join(' ');
+    const chips = vids.map((x) => `<span class="cv m-${x.mix} cs-${stOf(x.id)}" title="${esc(x.name)}"><i></i><span class="ab">${esc(abbr(x.name))}</span><span class="fn">${esc(shortName(x.name))}</span></span>`).join('');
+    cells += `<button type="button" class="${cls}" data-cday="${k}" aria-pressed="${k === CALDAY}" aria-label="${dl(k)}, ${vids.length} video${ses ? ', ' + esc(ses.label) : ''}${off ? ', hos cuti' : ''}">
+      <span class="dn">${d}</span>${ses ? `<span class="tp"><span class="fn">${esc(OUTLET[ses.outlet] || ses.outlet)}</span><span class="ab">${esc(ses.outlet)}</span></span>` : off ? '<span class="tp offt">Cuti</span>' : ''}<span class="cvs">${chips}</span></button>`;
+  }
+  return `<div class="cal card"><div class="cal-h">${HR.map((h) => `<span>${h}</span>`).join('')}</div><div class="cal-g">${cells}</div>
+    <div class="cal-k"><span><i class="kd m-Educational"></i>Edu</span><span><i class="kd m-Trend"></i>Trend</span><span><i class="kd m-Review"></i>Review</span><span><i class="kd m-Promo"></i>Promo</span><span><i class="kd kt"></i>Turun padang</span><span><i class="kd ko"></i>Dah shoot</span></div></div>`;
+}
+function dayGroup(list, k) {
+  const ses = (M.sessions || []).find((s) => s.date === k), n = list.length;
+  return `<div class="gh">Shoot ${dl(k)}<span class="n">${n} video</span>${ses ? `<span class="out">${esc(ses.label)}</span>` : ''}</div>${list.map(dayCard).join('')}`;
+}
 function renderCal() {
   const v = $('v-kalendar');
   if (!M) { v.innerHTML = ''; return; }
   const mixes = [...new Set(items().map((x) => x.mix))], subs = [...new Set(items().map((x) => x.sub))];
   const list = items().filter((x) => (FILT.mix === 'Semua' || x.mix === FILT.mix) && (FILT.sub === 'Semua' || x.sub === FILT.sub) && (FILT.st === 'Semua' || SL[stOf(x.id)] === FILT.st))
     .slice().sort((a, b) => a.shoot.localeCompare(b.shoot) || a.post.localeCompare(b.post));
-  let html = '', last = '';
-  list.forEach((x) => {
-    if (x.shoot !== last) {
-      last = x.shoot; const n = list.filter((y) => y.shoot === x.shoot).length; const ses = (M.sessions || []).find((s) => s.date === x.shoot);
-      html += `<div class="gh">Shoot ${dl(x.shoot)}<span class="n">${n} video</span>${ses ? `<span class="out">${esc(ses.label)}</span>` : ''}</div>`;
-    }
-    html += dayCard(x);
-  });
-  v.innerHTML = `<div class="vh"><div><h1>Kalendar shoot</h1><p>${esc(M.label)}, ikut tarikh shoot yang sama dengan due date task ClickUp.</p></div></div>
+  const dates = [...new Set(list.map((x) => x.shoot))];
+  if (!CALDAY || !CALDAY.startsWith(M.id)) { const t = todayISO(); CALDAY = t.startsWith(M.id) ? (dates.find((d) => d >= t) || t) : dates[0] || M.id + '-01'; }
+  let body;
+  if (CALV === 'grid') {
+    const day = list.filter((x) => x.shoot === CALDAY), ses = (M.sessions || []).find((s) => s.date === CALDAY);
+    const off = (M.offDays || []).includes(D(CALDAY).getDay());
+    body = calGrid(list) + `<div class="list" id="calDay">${day.length ? dayGroup(day, CALDAY) : `<div class="gh">${dl(CALDAY)}${ses ? `<span class="out">${esc(ses.label)}</span>` : ''}</div><div class="card empty"><b>Tiada shoot</b>${off ? 'Hos cuti hari ni.' : 'Pilih tarikh lain yang ada video.'}</div>`}</div>`;
+  } else {
+    body = `<div class="list">${dates.map((k) => dayGroup(list.filter((x) => x.shoot === k), k)).join('') || '<div class="card empty"><b>Tiada video</b>Tukar penapis.</div>'}</div>`;
+  }
+  v.innerHTML = `<div class="vh"><div><h1>Kalendar shoot</h1><p>${esc(M.label)}, ikut tarikh shoot yang sama dengan due date task ClickUp.</p></div>
+      <div class="seg" role="group" aria-label="Paparan"><button type="button" data-calv="grid" aria-pressed="${CALV === 'grid'}">Kalendar</button><button type="button" data-calv="list" aria-pressed="${CALV === 'list'}">Senarai</button></div></div>
     <div class="card fbox">${filterBar('fm', 'Mix', mixes, 'mix')}${filterBar('fs', 'Subjek', subs, 'sub')}${filterBar('fst', 'Status', Object.values(SL), 'st')}</div>
-    <div class="list">${html || '<div class="card empty"><b>Tiada video</b>Tukar penapis.</div>'}</div>`;
+    ${body}`;
 }
 
 /* ---------- Progress ---------- */
@@ -220,7 +248,9 @@ document.addEventListener('click', (e) => {
   const sb = e.target.closest('[data-sb]'); if (sb) { SB.open(byId(sb.dataset.sb), +sb.dataset.i); return; }
   const s = e.target.closest('[data-st]'); if (s) { e.preventDefault(); saveST(s.dataset.st, s.dataset.s); return; }
   const o = e.target.closest('[data-open]');
-  if (o) { FILT = { mix: 'Semua', sub: 'Semua', st: 'Semua' }; OPEN.add(o.dataset.open); renderCal(); location.hash = '#kalendar'; setTimeout(() => { const c = $('c-' + o.dataset.open); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
+  if (o) { FILT = { mix: 'Semua', sub: 'Semua', st: 'Semua' }; OPEN.add(o.dataset.open); const oi = byId(o.dataset.open); if (oi) CALDAY = oi.shoot; renderCal(); location.hash = '#kalendar'; setTimeout(() => { const c = $('c-' + o.dataset.open); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
+  const cv = e.target.closest('[data-calv]'); if (cv) { CALV = cv.dataset.calv; LSS('kskCalV', CALV); renderCal(); return; }
+  const cd = e.target.closest('[data-cday]'); if (cd) { CALDAY = cd.dataset.cday; renderCal(); const L = $('calDay'); if (L && window.innerWidth < 900) L.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const sk = e.target.closest('[data-skin]'); if (sk && sk.tagName === 'BUTTON') { setSkin(sk.dataset.skin); return; }
   const f = e.target.closest('[data-fv]'); if (f) { FILT[f.parentElement.dataset.fk] = f.dataset.fv; renderCal(); return; }
   const c = e.target.closest('[data-copy]');

@@ -7,7 +7,7 @@ Link: https://marketingkliki.github.io/kliki-skrip-konten/
 ## Bahagian app
 
 - **Hari ni:** video yang kena shoot hari ni ikut due date ClickUp, video lewat yang belum shoot, dan shoot seterusnya. Hari turun padang tunjuk nota outlet.
-- **Kalendar:** semua video bulan dipilih, dikumpul ikut tarikh shoot. Setiap kad ada status, skrip penuh, 3 pilihan hook, plan footage ikut beat, dan bahan iklan SEIUWTOA untuk video Promo. Penapis Mix, Subjek dan Status.
+- **Kalendar:** grid bulan (tekan tarikh untuk lihat video hari tu, warna ikut content mix, kuning = turun padang) atau Senarai. Setiap kad ada status, skrip penuh, 3 pilihan hook, plan footage ikut beat, dan bahan iklan SEIUWTOA untuk video Promo. Penapis Mix, Subjek dan Status.
 - **Progress:** berapa video dah shoot dan dah settle, ikut content mix, subjek dan lokasi, berbanding target.
 - **Panduan:** cara guna, tips masa rakam, jadual turun padang.
 - **Mod rakam:** skrin penuh, tulisan besar, satu perenggan pada satu masa, skrin kekal hidup. Butang "Dah shoot" di hujung.
