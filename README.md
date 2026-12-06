@@ -30,6 +30,10 @@ Status disimpan ikut `id` video, jadi bulan baru tak bertindih dengan bulan lama
 - Apps Script terikat pada sheet tu, kod dalam `apps-script/Code.gs`, di-deploy sebagai Web app (Execute as Me, Anyone). URL dalam `API_URL` di atas `app.js`.
 - Ubah kod: tampal `Code.gs` dalam editor, Save, Deploy > Manage deployments > edit > Version: **New version** > Deploy. URL kekal sama.
 
+## Tarikh shoot dari ClickUp
+
+App hantar id task ClickUp bulan semasa ke Apps Script (`doGet?ids=...`). Apps Script baca due date semua task dalam list Content Pipeline (cache 5 minit) dan pulangkan tarikh dalam waktu Malaysia. App guna tarikh tu sebagai tarikh shoot, dan tarikh turun padang ikut tarikh shoot paling banyak bagi outlet tu. Kalau ClickUp tak dapat dibaca, app guna `shoot` dalam data bulan. Tukar due date dalam ClickUp, app ikut dalam masa lebih kurang 5 minit.
+
 ## Keselamatan
 
 Repo ni public, jadi skrip boleh dibaca sesiapa yang ada link. URL Apps Script nampak dalam kod, jadi sesiapa yang jumpa boleh tukar status. Untuk tutup akses: Deploy > Manage deployments > Archive, buat deployment baru dan tukar `API_URL`.

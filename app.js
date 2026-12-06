@@ -7,7 +7,7 @@ const HN = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
 const BL = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
 const OUTLET = { AOR: 'Alor Setar', PDG: 'Pendang', KUL: 'Kelang Lama', SGP: 'Sungai Petani' };
 
-let MONTHS = [], M = null, ST = {}, FILT = { mix: 'Semua', sub: 'Semua', st: 'Semua' };
+let MONTHS = [], M = null, ST = {}, DUE = {}, FILT = { mix: 'Semua', sub: 'Semua', st: 'Semua' };
 const OPEN = new Set();
 const $ = (id) => document.getElementById(id);
 const LS = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -38,20 +38,36 @@ async function loadMonths() {
   let pick = MONTHS.find((m) => m.id === t) || MONTHS.filter((m) => m.id <= t).pop() || MONTHS[0];
   if (saved && MONTHS.some((m) => m.id === saved) && !MONTHS.some((m) => m.id === t)) pick = MONTHS.find((m) => m.id === saved);
   if (pick) { sel.value = pick.id; await loadMonth(pick.id); }
-  sel.onchange = () => { LSS('kskMonth', sel.value); loadMonth(sel.value); };
+  sel.onchange = () => { LSS('kskMonth', sel.value); loadMonth(sel.value).then(loadST).then(renderAll); };
 }
 async function loadMonth(id) {
-  try { M = await (await fetch(`data/${id}.json`, { cache: 'no-cache' })).json(); }
+  try { M = await (await fetch(`data/${id}.json`, { cache: 'no-cache' })).json(); M.items.forEach((x) => { x.shoot0 = x.shoot; }); }
   catch (e) { M = null; toast('Tak dapat buka data bulan ni'); }
-  OPEN.clear(); renderAll();
+  OPEN.clear(); applyDue(); renderAll();
+}
+/* Tarikh shoot ikut due date ClickUp terkini (melalui Apps Script); data bulan jadi sandaran. */
+function applyDue() {
+  if (!M) return;
+  M.items.forEach((x) => { const d = x.clickup && DUE[x.clickup]; x.shoot = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : x.shoot0; });
+  // Tarikh turun padang ikut tarikh shoot yang paling banyak bagi outlet tu.
+  (M.sessions || []).forEach((s) => {
+    if (!s.date0) s.date0 = s.date;
+    const c = {}; M.items.filter((x) => x.outlet === s.outlet).forEach((x) => { c[x.shoot] = (c[x.shoot] || 0) + 1; });
+    const top = Object.keys(c).sort((a, b) => c[b] - c[a] || a.localeCompare(b))[0];
+    s.date = top || s.date0;
+  });
 }
 async function loadST() {
   try { ST = JSON.parse(LS('kskST2') || '{}'); } catch (e) { ST = {}; }
+  try { DUE = JSON.parse(LS('kskDue') || '{}'); } catch (e) { DUE = {}; }
+  applyDue();
   if (!API_URL) { setSync('err', 'Status dalam phone ni sahaja'); return; }
   try {
-    const r = await fetch(API_URL + '?t=' + Date.now(), { redirect: 'follow' });
+    const ids = items().map((x) => x.clickup).filter(Boolean).join(',');
+    const r = await fetch(API_URL + '?t=' + Date.now() + (ids ? '&ids=' + ids : ''), { redirect: 'follow' });
     const j = await r.json(); if (!j.ok) throw new Error(j.error);
     ST = j.data || {}; LSS('kskST2', JSON.stringify(ST));
+    if (j.due && typeof j.due === 'object') { ids.split(',').forEach((id) => { if (!j.due[id]) delete DUE[id]; }); DUE = Object.assign(DUE, j.due); LSS('kskDue', JSON.stringify(DUE)); applyDue(); }
     setSync('ok', 'Sync ' + new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' }));
   } catch (e) { setSync('err', 'Offline, status terakhir'); }
 }
@@ -176,7 +192,7 @@ function renderCal() {
   } else {
     body = `<div class="list">${dates.map((k) => dayGroup(list.filter((x) => x.shoot === k), k)).join('') || '<div class="card empty"><b>Tiada video</b>Tukar penapis.</div>'}</div>`;
   }
-  v.innerHTML = `<div class="vh"><div><h1>Kalendar shoot</h1><p>${esc(M.label)}, ikut tarikh shoot yang sama dengan due date task ClickUp.</p></div>
+  v.innerHTML = `<div class="vh"><div><h1>Kalendar shoot</h1><p>${esc(M.label)}, tarikh shoot ikut due date task ClickUp (dikemas kini sendiri).</p></div>
       <div class="seg" role="group" aria-label="Paparan"><button type="button" data-calv="grid" aria-pressed="${CALV === 'grid'}">Kalendar</button><button type="button" data-calv="list" aria-pressed="${CALV === 'list'}">Senarai</button></div></div>
     <div class="card fbox">${filterBar('fm', 'Mix', mixes, 'mix')}${filterBar('fs', 'Subjek', subs, 'sub')}${filterBar('fst', 'Status', Object.values(SL), 'st')}</div>
     ${body}`;
